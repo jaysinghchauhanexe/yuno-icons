@@ -50,7 +50,7 @@ export function App() {
 
 Most icon libraries either lack the icons you need or force you to mix different packs with mismatched sizes, stroke weights, and styles. **Yuno icons** solves both:
 
-- **One Hub, 15,000+ Free Icons** — Live-powered by Iconify across consistent MIT/Apache 24px stroke packs (`lucide`, `tabler`, `feather`, `iconoir`, `heroicons`, `mynaui`) via batched JSON loading.
+- **One Hub, 15,000+ Free Icons** — Self-contained MIT/Apache 24px stroke icons (`*Lu`, `*Ta`, `*Fe`, `*Ic`, `*Hi`, `*My`) served locally with batched loading.
 - **Strict Design-System Consistency** — Tune **Size** (`16` / `20` / `24` / `32`), **Stroke** (`1`–`3`), **Variant** (`Outline` / `Filled`), **Color**, **Border Radius**, and **Bg Color** across every icon.
 - **Dark & Light Themes** — Powered by global CSS design tokens (`--yuno-*`) with an instant header toggle.
 - **One-Click Styled Export** — Click any icon to copy its complete standalone styled `<svg>` (or download SVG / PNG).

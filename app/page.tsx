@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { IconType } from "react-icons";
-import { FaFigma } from "react-icons/fa";
+import { FaFigma, FaGithub } from "react-icons/fa";
 import {
   FiCheck,
   FiChevronDown,
@@ -39,10 +39,10 @@ import {
 } from "./utils/exportIcon";
 import {
   fetchAllHubIconIds,
-  fetchIconifySvg,
+  fetchIconSvg,
   fetchTotalFreeIcons,
-  searchIconify,
-} from "./utils/iconify";
+  searchIcons,
+} from "./utils/iconHub";
 
 const YunoMarkIcon: IconType = ({ size = 18, className = "", style }) => {
   const color = style?.color;
@@ -106,6 +106,20 @@ export default function Home() {
   const [borderRadius, setBorderRadius] = useState<number>(13);
   const [isFilled, setIsFilled] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
+  const [githubStars, setGithubStars] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch("https://api.github.com/repos/jaysinghchauhanexe/yuno-icons-style")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { stargazers_count?: number } | null) => {
+        if (typeof data?.stargazers_count === "number") {
+          setGithubStars(data.stargazers_count);
+        }
+      })
+      .catch(() => {
+        // Ignore network errors
+      });
+  }, []);
   const [categoryLimits, setCategoryLimits] = useState<Record<string, number>>({});
   const [searchLimit, setSearchLimit] = useState(60);
   const [remoteIcons, setRemoteIcons] = useState<string[]>([]);
@@ -247,7 +261,7 @@ export default function Home() {
     const controller = new AbortController();
     setRemoteLoading(true);
     const timer = setTimeout(() => {
-      searchIconify(trimmed, 300, controller.signal)
+      searchIcons(trimmed, 300, controller.signal)
         .then((res) => {
           setRemoteIcons(res.icons);
           setRemoteTotal(res.total);
@@ -267,7 +281,7 @@ export default function Home() {
   }, [query]);
 
   const handleCopyRemoteIcon = async (iconId: string, idx: number) => {
-    const rawSvg = await fetchIconifySvg(iconId);
+    const rawSvg = await fetchIconSvg(iconId);
     if (!rawSvg) return;
     const ok = await copyRemoteStyledSvg(rawSvg, selectedStyle, idx, {
       iconSize,
@@ -327,6 +341,27 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-2.5">
+            {/* GitHub Star Button */}
+            <motion.a
+              href="https://github.com/jaysinghchauhanexe/yuno-icons-style"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileTap={{ scale: 0.94 }}
+              transition={HAPTIC_SPRING}
+              aria-label="Star on GitHub"
+              className="flex h-9 cursor-pointer items-center overflow-hidden rounded-[10px] border border-white/20 bg-white/10 text-[12px] font-medium text-white/90 backdrop-blur-md transition hover:border-white/35 hover:bg-white/15"
+            >
+              <span className="flex items-center gap-1.5 px-3">
+                <FaGithub size={14} />
+                <span className="hidden sm:inline">Star</span>
+              </span>
+              {githubStars !== null && (
+                <span className="flex h-full items-center border-l border-white/15 bg-black/20 px-2.5 font-mono text-[11px] text-white/85 lining-nums tabular-nums">
+                  {githubStars.toLocaleString()}
+                </span>
+              )}
+            </motion.a>
+
             {/* Figma Plugin (Coming soon tooltip) */}
             <div className="group relative">
               <motion.button

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchIconifySvg } from "../utils/iconify";
+import { fetchIconSvg } from "../utils/iconHub";
 import type { IconStyleId } from "./StyledIconBadge";
 
 const PASTEL_GRADIENTS = [
@@ -59,7 +59,7 @@ export function RemoteIconBadge({
 
   useEffect(() => {
     let active = true;
-    fetchIconifySvg(iconId).then((svg) => {
+    fetchIconSvg(iconId).then((svg) => {
       if (active) setRawSvg(svg);
     });
     return () => {

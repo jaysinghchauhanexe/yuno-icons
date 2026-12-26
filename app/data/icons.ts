@@ -33,7 +33,10 @@ export const ICON_CATEGORIES: ("All" | IconCategory)[] = [
 ];
 
 export function inferCategory(name: string): IconCategory {
-  const n = name.toLowerCase();
+  const n = name
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
   if (
     /(?:^|[:_-])(arrow|arrows|chevron|chevrons|caret|corner|move|swap|refresh|rotate|repeat|shuffle|undo|redo|expand|collapse|minimize|maximize|external|logout|login|upload|download)(?:$|[:_-])/.test(
       n

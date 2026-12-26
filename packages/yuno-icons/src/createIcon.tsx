@@ -16,13 +16,6 @@ export function createYunoIcon(
     colorIndex = 0,
     className,
   }: YunoIconProps) {
-    const resolvedColor =
-      variant && color === "currentColor"
-        ? theme === "light"
-          ? "#171717"
-          : "#ffffff"
-        : color;
-
     const glyph = (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -30,7 +23,7 @@ export function createYunoIcon(
         height={size}
         viewBox={viewBox}
         fill="none"
-        stroke={resolvedColor}
+        stroke={color}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -45,7 +38,7 @@ export function createYunoIcon(
     return variant({
       size,
       strokeWidth,
-      color: resolvedColor,
+      color,
       bgColor,
       radius: radius ?? defaultRadius,
       theme,
