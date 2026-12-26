@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { IconType } from "react-icons";
 import { FaFigma, FaGithub } from "react-icons/fa";
 import {
@@ -21,6 +21,7 @@ import {
 } from "react-icons/fi";
 import { ColorPickerPopover } from "./components/ColorPickerPopover";
 import { RemoteIconBadge } from "./components/RemoteIconBadge";
+import { StepperInput } from "./components/StepperInput";
 import {
   StyledIconBadge,
   type IconStyleId,
@@ -33,9 +34,8 @@ import {
 } from "./data/icons";
 import {
   copyRemoteStyledSvg,
-  copyStyledIconSvg,
-  downloadStyledIconPng,
-  downloadStyledIconSvg,
+  downloadRemoteStyledPng,
+  downloadRemoteStyledSvg,
 } from "./utils/exportIcon";
 import {
   fetchAllHubIconIds,
@@ -106,10 +106,114 @@ export default function Home() {
   const [borderRadius, setBorderRadius] = useState<number>(13);
   const [isFilled, setIsFilled] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
+  const [prefsLoaded, setPrefsLoaded] = useState(false);
   const [githubStars, setGithubStars] = useState<number | null>(null);
 
+  const PREFS_KEY = "yuno-icons-prefs-v1";
+
+  // Restore saved preferences on mount (client-only to avoid hydration mismatch)
   useEffect(() => {
-    fetch("https://api.github.com/repos/jaysinghchauhanexe/yuno-icons-style")
+    let hasSavedTheme = false;
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as Partial<{
+          selectedStyle: IconStyleId;
+          category: CategoryType;
+          iconSize: number;
+          strokeWidth: number;
+          iconColor: string;
+          bgColor: string | null;
+          borderRadius: number;
+          isFilled: boolean;
+          isDarkMode: boolean;
+        }>;
+        if (saved.selectedStyle) setSelectedStyle(saved.selectedStyle);
+        if (saved.category) setCategory(saved.category);
+        if (typeof saved.iconSize === "number") setIconSize(saved.iconSize);
+        if (typeof saved.strokeWidth === "number") setStrokeWidth(saved.strokeWidth);
+        if (typeof saved.iconColor === "string") setIconColor(saved.iconColor);
+        if (saved.bgColor === null || typeof saved.bgColor === "string") {
+          setBgColor(saved.bgColor);
+        }
+        if (typeof saved.borderRadius === "number") setBorderRadius(saved.borderRadius);
+        if (typeof saved.isFilled === "boolean") setIsFilled(saved.isFilled);
+        if (typeof saved.isDarkMode === "boolean") {
+          setIsDarkMode(saved.isDarkMode);
+          hasSavedTheme = true;
+        }
+      }
+    } catch {
+      // Ignore corrupt storage
+    } finally {
+      if (!hasSavedTheme && typeof window !== "undefined") {
+        setIsDarkMode(window.matchMedia("(prefers-color-scheme: dark)").matches);
+      }
+      setPrefsLoaded(true);
+    }
+  }, []);
+
+  // Persist user selections to localStorage
+  useEffect(() => {
+    if (!prefsLoaded) return;
+    try {
+      localStorage.setItem(
+        PREFS_KEY,
+        JSON.stringify({
+          selectedStyle,
+          category,
+          iconSize,
+          strokeWidth,
+          iconColor,
+          bgColor,
+          borderRadius,
+          isFilled,
+          isDarkMode,
+        })
+      );
+    } catch {
+      // Ignore quota errors
+    }
+  }, [
+    prefsLoaded,
+    selectedStyle,
+    category,
+    iconSize,
+    strokeWidth,
+    iconColor,
+    bgColor,
+    borderRadius,
+    isFilled,
+    isDarkMode,
+  ]);
+
+  const hasCustomFilters =
+    selectedStyle !== "pastel" ||
+    category !== "All" ||
+    iconSize !== 24 ||
+    strokeWidth !== 2 ||
+    borderRadius !== 13 ||
+    isFilled !== false ||
+    iconColor.toLowerCase() !== "#ffffff" ||
+    bgColor !== null;
+
+  const handleResetFilters = useCallback(() => {
+    setSelectedStyle("pastel");
+    setCategory("All");
+    setIconSize(24);
+    setStrokeWidth(2);
+    setBorderRadius(13);
+    setIsFilled(false);
+    setIconColor("#ffffff");
+    setBgColor(null);
+    if (typeof document !== "undefined") {
+      document.documentElement.style.removeProperty("--yuno-live-icon-color");
+      document.documentElement.style.removeProperty("--yuno-live-bg-color");
+    }
+  }, []);
+
+  useEffect(() => {
+    fetch("https://api.github.com/repos/jaysinghchauhanexe/yuno-icons")
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { stargazers_count?: number } | null) => {
         if (typeof data?.stargazers_count === "number") {
@@ -166,20 +270,28 @@ export default function Home() {
     return counts;
   }, [activeRemoteSource]);
 
+  const handleIconColorChange = useCallback((next: string) => {
+    startTransition(() => setIconColor(next));
+  }, []);
+
+  const handleBgColorChange = useCallback((next: string) => {
+    startTransition(() => setBgColor(next));
+  }, []);
+
   const showBgColorFilter = selectedStyle !== "plain";
   const effectiveIconColor =
     !isDarkMode &&
-    (selectedStyle === "plain" ||
-      selectedStyle === "spotlight" ||
-      selectedStyle === "obsidian") &&
-    iconColor.toLowerCase() === "#ffffff"
+      (selectedStyle === "plain" ||
+        selectedStyle === "spotlight" ||
+        selectedStyle === "obsidian") &&
+      iconColor.toLowerCase() === "#ffffff"
       ? "#171717"
       : iconColor;
 
   const filteredRemoteIcons = useMemo(() => {
     return activeRemoteSource.filter((iconId) => {
-      const isItemFilled = /(?:^|[:_-])(fill|filled|solid)(?:$|[_-])/.test(
-        iconId.toLowerCase()
+      const isItemFilled = /(Fill|Filled|Solid)(?:Lu|Ta|Fe|Ic|Hi|My)?$/.test(
+        iconId
       );
       if (isFilled !== isItemFilled) return false;
       if (category !== "All" && inferCategory(iconId) !== category) return false;
@@ -286,7 +398,7 @@ export default function Home() {
     const ok = await copyRemoteStyledSvg(rawSvg, selectedStyle, idx, {
       iconSize,
       strokeWidth,
-      iconColor,
+      iconColor: effectiveIconColor,
       bgColor,
       borderRadius,
     });
@@ -294,6 +406,45 @@ export default function Home() {
       setCopiedIcon(iconId);
       setTimeout(() => setCopiedIcon(null), 1400);
     }
+  };
+
+  const handleCopyJsx = async (iconId: string) => {
+    const styleName = selectedStyle === "chrome" ? "diamond" : selectedStyle;
+    const snippet =
+      selectedStyle === "plain"
+        ? `<${iconId} />`
+        : `<${iconId} variant={${styleName}} />`;
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setCopiedIcon(`${iconId}:jsx`);
+      setTimeout(() => setCopiedIcon(null), 1400);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleDownloadRemoteSvg = async (iconId: string, idx: number) => {
+    const rawSvg = await fetchIconSvg(iconId);
+    if (!rawSvg) return;
+    await downloadRemoteStyledSvg(rawSvg, selectedStyle, idx, iconId, {
+      iconSize,
+      strokeWidth,
+      iconColor: effectiveIconColor,
+      bgColor,
+      borderRadius,
+    });
+  };
+
+  const handleDownloadRemotePng = async (iconId: string, idx: number) => {
+    const rawSvg = await fetchIconSvg(iconId);
+    if (!rawSvg) return;
+    await downloadRemoteStyledPng(rawSvg, selectedStyle, idx, iconId, {
+      iconSize,
+      strokeWidth,
+      iconColor: effectiveIconColor,
+      bgColor,
+      borderRadius,
+    });
   };
 
   const handleCopyCommand = async () => {
@@ -308,26 +459,36 @@ export default function Home() {
 
   return (
     <main
-      className={`min-h-screen px-4 pb-20 pt-5 transition-colors duration-200 sm:px-7 ${
-        isDarkMode ? "bg-[#0f0f0f] text-white" : "light-theme bg-[#f5f5f4] text-[#171717]"
-      }`}
+      className={`min-h-screen px-4 pb-20 pt-5 transition-colors duration-200 sm:px-7 ${isDarkMode ? "bg-[#0f0f0f] text-white" : "light-theme bg-[#f5f5f4] text-[#171717]"
+        }`}
     >
       {/* Hero Banner */}
       <section
-        className={`hero-section relative mx-auto max-w-[120rem] overflow-hidden rounded-[20px] bg-[#1a0a05] ${
+        className={`hero-section relative mx-auto max-w-[120rem] overflow-hidden rounded-[20px] ${isDarkMode
+            ? "bg-[#1a0a05] shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+            : "border border-black/[0.06] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
+          }`}
+        style={
           isDarkMode
-            ? "shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
-            : "shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
-        }`}
+            ? undefined
+            : {
+              backgroundImage:
+                "radial-gradient(ellipse 85% 95% at 50% 108%, rgba(242, 86, 29, 0.56) 0%, rgba(255, 166, 102, 0.32) 42%, rgba(255, 248, 243, 0) 76%), linear-gradient(180deg, #ffffff 0%, #fff8f3 50%, #ffeadb 100%)",
+
+            }
+        }
       >
-        {/* Background gradient image */}
-        <img
-          src="/hero-bg.jpg"
-          alt=""
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-        />
-        {/* Subtle dark top vignette + grid + grain */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/10" />
+        {/* Background gradient image (dark mode only) */}
+        {isDarkMode && (
+          <>
+            <img
+              src="/hero-bg.jpg"
+              alt=""
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/10" />
+          </>
+        )}
         <div className="hero-grid-overlay pointer-events-none absolute inset-0" />
         <div className="hero-grain pointer-events-none absolute inset-0" />
 
@@ -335,50 +496,15 @@ export default function Home() {
         <header className="relative z-10 mx-auto flex max-w-[100rem] items-center justify-between px-6 pt-6 sm:px-10 sm:pt-7">
           <div className="flex items-center gap-3">
             <YunoLogo size="md" />
-            <span className="font-serif text-[17px] font-normal tracking-[-0.01em] text-white">
+            <span
+              className={`font-serif text-[17px] font-normal tracking-[-0.01em] ${isDarkMode ? "text-white" : "text-[#171717]"
+                }`}
+            >
               Yuno icons
             </span>
           </div>
 
           <div className="flex items-center gap-2.5">
-            {/* GitHub Star Button */}
-            <motion.a
-              href="https://github.com/jaysinghchauhanexe/yuno-icons-style"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileTap={{ scale: 0.94 }}
-              transition={HAPTIC_SPRING}
-              aria-label="Star on GitHub"
-              className="flex h-9 cursor-pointer items-center overflow-hidden rounded-[10px] border border-white/20 bg-white/10 text-[12px] font-medium text-white/90 backdrop-blur-md transition hover:border-white/35 hover:bg-white/15"
-            >
-              <span className="flex items-center gap-1.5 px-3">
-                <FaGithub size={14} />
-                <span className="hidden sm:inline">Star</span>
-              </span>
-              {githubStars !== null && (
-                <span className="flex h-full items-center border-l border-white/15 bg-black/20 px-2.5 font-mono text-[11px] text-white/85 lining-nums tabular-nums">
-                  {githubStars.toLocaleString()}
-                </span>
-              )}
-            </motion.a>
-
-            {/* Figma Plugin (Coming soon tooltip) */}
-            <div className="group relative">
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.94 }}
-                transition={HAPTIC_SPRING}
-                aria-label="Figma Plugin (Coming soon)"
-                className="flex h-9 cursor-pointer items-center gap-2 rounded-[10px] border border-white/20 bg-white/10 px-3 text-[12px] font-medium text-white/90 backdrop-blur-md transition hover:border-white/35 hover:bg-white/15"
-              >
-                <FaFigma size={13} />
-                <span className="hidden sm:inline">Figma Plugin</span>
-              </motion.button>
-              <span className="pointer-events-none absolute left-1/2 top-11 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-white/15 bg-[#141414] px-2.5 py-1 text-[11px] text-white/85 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
-                Coming soon
-              </span>
-            </div>
-
             {/* Dark / Light Mode Toggle */}
             <motion.button
               type="button"
@@ -387,10 +513,79 @@ export default function Home() {
               onClick={() => setIsDarkMode((d) => !d)}
               aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
               title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] border border-white/20 bg-white/10 text-white/90 backdrop-blur-md transition hover:border-white/35 hover:bg-white/15"
+              className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] border backdrop-blur-md transition ${isDarkMode
+                  ? "border-white/20 bg-white/10 text-white/90 hover:border-white/35 hover:bg-white/15"
+                  : "border-black/10 bg-white/75 text-[#171717] hover:border-black/20 hover:bg-white"
+                }`}
             >
               {isDarkMode ? <FiSun size={15} /> : <FiMoon size={15} />}
             </motion.button>
+
+            {/* GitHub Star Button */}
+            <motion.a
+              href="https://github.com/jaysinghchauhanexe/yuno-icons"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileTap={{ scale: 0.94 }}
+              transition={HAPTIC_SPRING}
+              aria-label="Star on GitHub"
+              className={`flex h-9 cursor-pointer items-center overflow-hidden rounded-[10px] border text-[12px] font-medium backdrop-blur-md transition ${isDarkMode
+                  ? "border-white/20 bg-white/10 text-white/90 hover:border-white/35 hover:bg-white/15"
+                  : "border-black/10 bg-white/75 text-[#171717] hover:border-black/20 hover:bg-white"
+                }`}
+            >
+              <span className="flex items-center gap-1.5 px-3">
+                <FaGithub size={14} />
+                <span className="hidden sm:inline">Star</span>
+              </span>
+              {githubStars !== null && (
+                <span
+                  className={`flex h-full items-center border-l px-2.5 font-mono text-[11px] lining-nums tabular-nums ${isDarkMode
+                      ? "border-white/15 bg-black/20 text-white/85"
+                      : "border-black/10 bg-black/[0.04] text-[#171717]/80"
+                    }`}
+                >
+                  {githubStars.toLocaleString()}
+                </span>
+              )}
+            </motion.a>
+
+            {/* Figma Plugin (Spotlight style, Coming soon tooltip) */}
+            <div className="group relative">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={HAPTIC_SPRING}
+                aria-label="Figma Plugin (Coming soon)"
+                className="relative flex h-9 cursor-pointer items-center gap-2 overflow-hidden rounded-[10px] border border-white/15 bg-[#0e0e0e] px-3 text-[12px] font-medium text-white/90 transition hover:bg-[#1a1a1a]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[12px] overflow-hidden rounded-b-[10px]"
+                >
+                  <span
+                    className="spotlight-shimmer absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(ellipse 72% 95% at 50% 0%, transparent 0%, rgba(255,255,255,0.03) 48%, rgba(255,255,255,0.22) 80%, rgba(255,255,255,0.42) 100%)",
+                    }}
+                  />
+                  <span
+                    className="absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, rgba(14,14,14,0.92) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,14,14,0.92) 1px, transparent 1px)",
+                      backgroundSize: "4px 4px",
+                    }}
+                  />
+                </span>
+                <FaFigma size={13} className="relative z-10" />
+                <span className="relative z-10 hidden sm:inline">Figma Plugin</span>
+              </motion.button>
+              <span className="pointer-events-none absolute left-1/2 top-11 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-white/15 bg-[#141414] px-2.5 py-1 text-[11px] text-white/85 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+                Coming soon
+              </span>
+            </div>
           </div>
         </header>
 
@@ -398,40 +593,81 @@ export default function Home() {
         <div className="relative z-10 flex flex-col items-center px-6 pb-20 pt-14 text-center sm:pb-24 sm:pt-16">
           <div className="frozen-glass mb-5 inline-flex items-center gap-2 rounded-[8px] p-1 pr-2.5">
             <YunoLogo size="sm" />
-            <span className="text-[11px] font-semibold tracking-[0.01em] text-white/90">
+            <span
+              className={`text-[11px] font-semibold tracking-[0.01em] ${isDarkMode ? "text-white/90" : "text-[#171717]/85"
+                }`}
+            >
               Because they deserve this.
             </span>
           </div>
 
-          <h1 className="max-w-[680px] font-serif text-[36px] font-normal leading-[1.12] tracking-[-0.015em] text-[#faf6f3] sm:text-[46px]">
-            The only tool you will ever
-            <br />
-            need for your icons
+          <h1
+            aria-label="The only tool you will ever need for your icons"
+            className={`max-w-[680px] font-serif text-[36px] font-normal leading-[1.12] tracking-[-0.015em] sm:text-[46px] ${isDarkMode ? "text-[#faf6f3]" : "text-[#171717]"
+              }`}
+          >
+            {["The only tool you will ever", "need for your icons"].map(
+              (line, lineIdx) => {
+                const lineOffset = lineIdx === 0 ? 0 : 28;
+                return (
+                  <span key={line} aria-hidden="true" className="block">
+                    {Array.from(line).map((char, charIdx) => (
+                      <motion.span
+                        key={`${lineIdx}-${charIdx}`}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.42,
+                          delay: (lineOffset + charIdx) * 0.022,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="inline-block"
+                      >
+                        {char === " " ? "\u00A0" : char}
+                      </motion.span>
+                    ))}
+                  </span>
+                );
+              }
+            )}
           </h1>
 
-          {/* Install command pill */}
-          <div className="mt-8 inline-flex items-center gap-3 rounded-[12px] border border-white/20 bg-white/10 py-1.5 pl-4 pr-1.5 backdrop-blur-md">
-            <code className="font-mono text-[13px] text-white/95 sm:text-[14px]">
-              <span className="mr-1.5 text-white/45">$</span>
+          {/* Install command pill (entire field is clickable to copy) */}
+          <motion.button
+            type="button"
+            onClick={handleCopyCommand}
+            whileTap={{ scale: 0.97 }}
+            transition={HAPTIC_SPRING}
+            aria-label="Copy install command"
+            className={`mt-8 inline-flex cursor-pointer items-center gap-3 rounded-[12px] border py-1.5 pl-4 pr-1.5 backdrop-blur-md transition ${isDarkMode
+                ? "border-white/20 bg-white/10 hover:border-white/35 hover:bg-white/15"
+                : "border-black/10 bg-white/75 shadow-[0_4px_16px_rgba(242,86,29,0.08)] hover:border-black/20 hover:bg-white"
+              }`}
+          >
+            <code
+              className={`font-mono text-[13px] sm:text-[14px] ${isDarkMode ? "text-white/95" : "text-[#171717]"
+                }`}
+            >
+              <span
+                className={`mr-1.5 ${isDarkMode ? "text-white/45" : "text-black/40"
+                  }`}
+              >
+                $
+              </span>
               {INSTALL_COMMAND}
             </code>
-            <motion.button
-              type="button"
-              onClick={handleCopyCommand}
-              whileTap={{ scale: 0.92 }}
-              transition={HAPTIC_SPRING}
-              aria-label="Copy install command"
-              className="relative flex h-9 w-9 cursor-pointer items-center justify-center overflow-hidden rounded-[8px] border border-white/15 bg-[#0e0e0e] text-white/90 transition hover:bg-[#1a1a1a]"
+            <span
+              className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-[8px] border border-white/15 bg-[#0e0e0e] text-white/90"
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[12px] overflow-hidden rounded-b-[8px]"
               >
                 <span
-                  className="absolute inset-0"
+                  className="spotlight-shimmer absolute inset-0"
                   style={{
-                    background:
-                      "radial-gradient(ellipse 72% 95% at 50% 0%, transparent 0%, rgba(255,255,255,0.03) 48%, rgba(255,255,255,0.18) 80%, rgba(255,255,255,0.34) 100%)",
+                    backgroundImage:
+                      "radial-gradient(ellipse 72% 95% at 50% 0%, transparent 0%, rgba(255,255,255,0.03) 48%, rgba(255,255,255,0.22) 80%, rgba(255,255,255,0.42) 100%)",
                   }}
                 />
                 <span
@@ -448,8 +684,8 @@ export default function Home() {
               ) : (
                 <FiCopy size={15} className="relative z-10" />
               )}
-            </motion.button>
-          </div>
+            </span>
+          </motion.button>
         </div>
       </section>
 
@@ -457,18 +693,16 @@ export default function Home() {
       <div className="mx-auto mt-10 max-w-[86.25rem]">
         {/* Filter & Search Toolbar */}
         <section
-          className={`mb-8 flex flex-wrap items-center gap-3 rounded-[14px] border px-4 py-2.5 lining-nums tabular-nums transition-colors ${
-            isDarkMode
+          className={`mb-8 flex flex-wrap items-center gap-3 rounded-[14px] border px-4 py-2.5 lining-nums tabular-nums transition-colors ${isDarkMode
               ? "border-white/10 bg-[#141414]"
               : "border-black/10 bg-white shadow-sm"
-          }`}
+            }`}
         >
           {/* Custom Category Dropdown */}
           <div ref={categoryRef} className="relative flex items-center gap-2.5">
             <span
-              className={`text-[11px] font-medium tracking-wider uppercase ${
-                isDarkMode ? "text-white/40" : "text-black/45"
-              }`}
+              className={`text-[11px] font-medium tracking-wider uppercase ${isDarkMode ? "text-white/40" : "text-black/45"
+                }`}
             >
               Category
             </span>
@@ -479,11 +713,10 @@ export default function Home() {
               onClick={() => setCategoryOpen((o) => !o)}
               aria-haspopup="listbox"
               aria-expanded={categoryOpen}
-              className={`flex min-w-[106px] cursor-pointer items-center justify-between gap-2 rounded-[8px] border px-3 py-1.5 text-[12px] transition ${
-                isDarkMode
+              className={`flex min-w-[106px] cursor-pointer items-center justify-between gap-2 rounded-[8px] border px-3 py-1.5 text-[12px] transition ${isDarkMode
                   ? "border-white/10 bg-[#1a1a1a] text-white/90 hover:border-white/25"
                   : "border-black/10 bg-[#f4f4f5] text-[#171717] hover:border-black/25"
-              }`}
+                }`}
             >
               <span>
                 {category === "All" && totalHubIcons > 0
@@ -539,68 +772,26 @@ export default function Home() {
           <span className="hidden h-5 w-px bg-white/10 sm:block" />
 
           {/* Size */}
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-medium tracking-wider text-white/40 uppercase">
-              Size
-            </span>
-            <div className="flex items-center rounded-[8px] border border-white/10 bg-[#1a1a1a] p-0.5">
-              {[16, 20, 24, 32].map((s) => (
-                <motion.button
-                  key={s}
-                  type="button"
-                  whileTap={{ scale: 0.92 }}
-                  transition={HAPTIC_SPRING}
-                  onClick={() => setIconSize(s)}
-                  className={`cursor-pointer rounded-[6px] px-2 py-1 text-[11px] font-medium transition ${iconSize === s
-                    ? "bg-white text-[#101010]"
-                    : "text-white/60 hover:text-white"
-                    }`}
-                >
-                  {s}
-                </motion.button>
-              ))}
-            </div>
-          </div>
+          <StepperInput
+            label="Size"
+            value={iconSize}
+            min={12}
+            max={48}
+            step={1}
+            onChange={setIconSize}
+          />
 
           <span className="hidden h-5 w-px bg-white/10 sm:block" />
 
           {/* Stroke */}
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-medium tracking-wider text-white/40 uppercase">
-              Stroke
-            </span>
-            <div className="flex items-center gap-1 rounded-[8px] border border-white/10 bg-[#1a1a1a] px-1.5 py-1">
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.88 }}
-                transition={HAPTIC_SPRING}
-                onClick={() =>
-                  setStrokeWidth((w) => Math.max(1, Number((w - 0.25).toFixed(2))))
-                }
-                aria-label="Decrease stroke width"
-                className="flex h-5 w-5 cursor-pointer items-center justify-center rounded text-white/65 hover:bg-white/10 hover:text-white"
-              >
-                −
-              </motion.button>
-              <span className="w-8 text-center font-mono text-[11px] text-white/85">
-                {strokeWidth}
-              </span>
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.88 }}
-                transition={HAPTIC_SPRING}
-                onClick={() =>
-                  setStrokeWidth((w) => Math.min(3, Number((w + 0.25).toFixed(2))))
-                }
-                aria-label="Increase stroke width"
-                className="flex h-5 w-5 cursor-pointer items-center justify-center rounded text-white/65 hover:bg-white/10 hover:text-white"
-              >
-                +
-              </motion.button>
-            </div>
-          </div>
-
-          <span className="hidden h-5 w-px bg-white/10 sm:block" />
+          <StepperInput
+            label="Stroke"
+            value={strokeWidth}
+            min={0.5}
+            max={4}
+            step={0.25}
+            onChange={setStrokeWidth}
+          />
 
           <span className="hidden h-5 w-px bg-white/10 sm:block" />
 
@@ -619,11 +810,10 @@ export default function Home() {
                     whileTap={{ scale: 0.92 }}
                     transition={HAPTIC_SPRING}
                     onClick={() => setIsFilled(variant === "Filled")}
-                    className={`cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition ${
-                      active
+                    className={`cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition ${active
                         ? "bg-white text-[#101010]"
                         : "text-white/60 hover:text-white"
-                    }`}
+                      }`}
                   >
                     {variant}
                   </motion.button>
@@ -637,56 +827,55 @@ export default function Home() {
           <ColorPickerPopover
             label="Color"
             value={iconColor}
-            onChange={setIconColor}
+            onChange={handleIconColorChange}
+            isDarkMode={isDarkMode}
+            liveCssVar="--yuno-live-icon-color"
           />
 
           {/* Bg Color & Radius (for all styles except Plain) */}
           {showBgColorFilter && (
             <>
               <span className="hidden h-5 w-px bg-white/10 sm:block" />
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-medium tracking-wider text-white/40 uppercase">
-                  Radius
-                </span>
-                <div className="flex items-center gap-1 rounded-[8px] border border-white/10 bg-[#1a1a1a] px-1.5 py-1">
-                  <motion.button
-                    type="button"
-                    whileTap={{ scale: 0.88 }}
-                    transition={HAPTIC_SPRING}
-                    onClick={() => setBorderRadius((r) => Math.max(0, r - 2))}
-                    aria-label="Decrease border radius"
-                    className="flex h-5 w-5 cursor-pointer items-center justify-center rounded text-white/65 hover:bg-white/10 hover:text-white"
-                  >
-                    −
-                  </motion.button>
-                  <span className="w-7 text-center font-mono text-[11px] text-white/85">
-                    {borderRadius}
-                  </span>
-                  <motion.button
-                    type="button"
-                    whileTap={{ scale: 0.88 }}
-                    transition={HAPTIC_SPRING}
-                    onClick={() => setBorderRadius((r) => Math.min(32, r + 2))}
-                    aria-label="Increase border radius"
-                    className="flex h-5 w-5 cursor-pointer items-center justify-center rounded text-white/65 hover:bg-white/10 hover:text-white"
-                  >
-                    +
-                  </motion.button>
-                </div>
-              </div>
+              <StepperInput
+                label="Radius"
+                value={borderRadius}
+                min={0}
+                max={32}
+                step={1}
+                onChange={setBorderRadius}
+              />
               <span className="hidden h-5 w-px bg-white/10 sm:block" />
               <ColorPickerPopover
                 label="Bg Color"
                 value={bgColor ?? "#242424"}
-                onChange={setBgColor}
-                onReset={() => setBgColor(null)}
-                showReset={Boolean(bgColor)}
+                onChange={handleBgColorChange}
+                isDarkMode={isDarkMode}
+                liveCssVar="--yuno-live-bg-color"
               />
             </>
           )}
 
+          {hasCustomFilters && (
+            <>
+              <span className="hidden h-5 w-px bg-white/10 sm:block" />
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={HAPTIC_SPRING}
+                onClick={handleResetFilters}
+                className={`cursor-pointer rounded-[8px] border px-2.5 py-1 text-[11px] font-medium transition ${
+                  isDarkMode
+                    ? "border-white/15 bg-white/5 text-white/75 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                    : "border-black/15 bg-black/[0.04] text-[#171717]/75 hover:border-black/25 hover:bg-black/[0.08] hover:text-[#171717]"
+                }`}
+              >
+                Reset
+              </motion.button>
+            </>
+          )}
+
           {/* Search input with Cmd+K */}
-          <div className="ml-auto flex min-w-[200px] flex-1 items-center gap-2 rounded-[9px] border border-white/10 bg-[#1a1a1a] px-3 py-1.5 transition focus-within:border-white/30 sm:max-w-[280px]">
+          <div className="ml-auto flex min-w-[150px] flex-1 items-center gap-2 rounded-[9px] border border-white/10 bg-[#1a1a1a] px-3 py-1.5 transition focus-within:border-white/30 sm:max-w-[210px]">
             <FiSearch size={14} className="shrink-0 text-white/45" />
             <input
               ref={searchInputRef}
@@ -727,17 +916,15 @@ export default function Home() {
         <section>
           <div className="mb-4 flex items-center justify-between">
             <h2
-              className={`flex flex-wrap items-center gap-2 font-serif text-xl font-normal ${
-                isDarkMode ? "text-[#d4d4d4]" : "text-[#262626]"
-              }`}
+              className={`flex flex-wrap items-center gap-2 font-serif text-xl font-normal ${isDarkMode ? "text-[#d4d4d4]" : "text-[#262626]"
+                }`}
             >
               <span>Choose from</span>
               <span
-                className={`relative inline-flex items-center justify-center overflow-hidden rounded-[7px] border px-2.5 py-0.5 font-sans text-[14px] font-medium lining-nums tabular-nums ${
-                  isDarkMode
+                className={`relative inline-flex items-center justify-center overflow-hidden rounded-[7px] border px-2.5 py-0.5 font-sans text-[14px] font-medium lining-nums tabular-nums ${isDarkMode
                     ? "border-white/15 bg-[#0e0e0e] text-white"
                     : "border-black/15 bg-white text-[#171717] shadow-sm"
-                }`}
+                  }`}
               >
                 <span
                   aria-hidden="true"
@@ -765,11 +952,10 @@ export default function Home() {
               </span>
               <span>different styles of</span>
               <span
-                className={`relative inline-flex items-center justify-center overflow-hidden rounded-[7px] border px-2.5 py-0.5 font-sans text-[14px] font-medium lining-nums tabular-nums ${
-                  isDarkMode
+                className={`relative inline-flex items-center justify-center overflow-hidden rounded-[7px] border px-2.5 py-0.5 font-sans text-[14px] font-medium lining-nums tabular-nums ${isDarkMode
                     ? "border-white/15 bg-[#0e0e0e] text-white"
                     : "border-black/15 bg-white text-[#171717] shadow-sm"
-                }`}
+                  }`}
               >
                 <span
                   aria-hidden="true"
@@ -996,87 +1182,143 @@ export default function Home() {
                     const groupItems = group.items.slice(0, limit);
                     const remaining = group.items.length - groupItems.length;
                     return (
-                    <div key={group.category}>
-                      <h3
-                        className={`mb-3.5 flex items-baseline gap-2 font-serif text-[17px] font-normal ${
-                          isDarkMode ? "text-white" : "text-[#171717]"
-                        }`}
+                      <div
+                        key={group.category}
+                        style={{
+                          contentVisibility: "auto",
+                          containIntrinsicSize: "auto 480px",
+                        }}
                       >
-                        <span>{group.category}</span>
-                        <span
-                          className={`text-[13px] font-normal lining-nums tabular-nums ${
-                            isDarkMode ? "text-white/35" : "text-black/40"
-                          }`}
+                        <h3
+                          className={`mb-3.5 flex items-baseline gap-2 font-serif text-[17px] font-normal ${isDarkMode ? "text-white" : "text-[#171717]"
+                            }`}
                         >
-                          {group.items.length.toLocaleString()}
-                        </span>
-                      </h3>
-                      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-6">
-                        {groupItems.map((iconId, idx) => {
-                          const isCopied = copiedIcon === iconId;
-                          return (
-                            <div
-                              key={iconId}
-                              className={`group relative flex h-[126px] flex-col items-center justify-center gap-3 rounded-[10px] border px-2 transition ${
-                                isDarkMode
-                                  ? "border-white/10 bg-[#141414] hover:border-white/25 hover:bg-[#191919]"
-                                  : "border-black/10 bg-white hover:border-black/25 hover:bg-[#fafafa]"
+                          <span>{group.category}</span>
+                          <span
+                            className={`text-[13px] font-normal lining-nums tabular-nums ${isDarkMode ? "text-white/35" : "text-black/40"
                               }`}
-                            >
-                              <motion.button
-                                type="button"
-                                whileTap={{ scale: 0.93 }}
-                                transition={HAPTIC_SPRING}
-                                onClick={() => handleCopyRemoteIcon(iconId, idx)}
-                                title="Click to copy styled SVG"
-                                className="flex cursor-pointer flex-col items-center justify-center gap-3"
-                              >
-                                <div className="transition-transform duration-150 group-hover:scale-105">
-                                  <RemoteIconBadge
-                                    iconId={iconId}
-                                    styleId={selectedStyle}
-                                    colorIndex={idx}
-                                    customIconSize={iconSize}
-                                    customStrokeWidth={strokeWidth}
-                                    customColor={effectiveIconColor}
-                                    customBgColor={bgColor}
-                                    customRadius={borderRadius}
-                                    isDarkMode={isDarkMode}
-                                  />
-                                </div>
-                                <span
-                                  className={`max-w-full truncate text-[10px] transition ${
-                                    isDarkMode
-                                      ? "text-white/35 group-hover:text-white/65"
-                                      : "text-black/45 group-hover:text-black/75"
-                                  }`}
-                                >
-                                  {isCopied ? "SVG Copied!" : iconId}
-                                </span>
-                              </motion.button>
-                            </div>
-                          );
-                        })}
-                      </div>
-                      {remaining > 0 && (
-                        <div className="mt-4 flex justify-center">
-                          <motion.button
-                            type="button"
-                            whileTap={{ scale: 0.96 }}
-                            transition={HAPTIC_SPRING}
-                            onClick={() =>
-                              setCategoryLimits((prev) => ({
-                                ...prev,
-                                [group.category]: limit + 24,
-                              }))
-                            }
-                            className="cursor-pointer rounded-[10px] border border-white/10 bg-[#141414] px-4 py-1.5 text-[12px] text-white/65 transition hover:border-white/25 hover:text-white lining-nums tabular-nums"
                           >
-                            Show more in {group.category} ({remaining.toLocaleString()} more)
-                          </motion.button>
+                            {group.items.length.toLocaleString()}
+                          </span>
+                        </h3>
+                        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-6">
+                          {groupItems.map((iconId, idx) => {
+                            const isCopied = copiedIcon === iconId;
+                            return (
+                              <div
+                                key={iconId}
+                                className={`group relative flex h-[126px] flex-col items-center justify-center gap-3 rounded-[10px] border px-2 transition ${isDarkMode
+                                    ? "border-white/10 bg-[#141414] hover:border-white/25 hover:bg-[#191919]"
+                                    : "border-black/10 bg-white hover:border-black/25 hover:bg-[#fafafa]"
+                                  }`}
+                              >
+                                <motion.button
+                                  type="button"
+                                  whileTap={{ scale: 0.93 }}
+                                  transition={HAPTIC_SPRING}
+                                  onClick={() => handleCopyRemoteIcon(iconId, idx)}
+                                  title="Click to copy styled SVG"
+                                  className="flex cursor-pointer flex-col items-center justify-center gap-3"
+                                >
+                                  <div className="transition-transform duration-150 group-hover:scale-105">
+                                    <RemoteIconBadge
+                                      iconId={iconId}
+                                      styleId={selectedStyle}
+                                      colorIndex={idx}
+                                      customIconSize={iconSize}
+                                      customStrokeWidth={strokeWidth}
+                                      customColor={effectiveIconColor}
+                                      customBgColor={bgColor}
+                                      customRadius={borderRadius}
+                                      isDarkMode={isDarkMode}
+                                    />
+                                  </div>
+                                  <span
+                                    className={`max-w-full truncate text-[10px] transition ${isDarkMode
+                                        ? "text-white/35 group-hover:text-white/65"
+                                        : "text-black/45 group-hover:text-black/75"
+                                      }`}
+                                  >
+                                    {copiedIcon === `${iconId}:jsx`
+                                      ? "JSX Copied!"
+                                      : isCopied
+                                        ? "SVG Copied!"
+                                        : iconId}
+                                  </span>
+                                </motion.button>
+
+                                {/* Hover actions: Copy SVG, Copy JSX, Download SVG, Download PNG */}
+                                <div className="absolute right-1.5 top-1.5 flex items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                                  <motion.button
+                                    type="button"
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={HAPTIC_SPRING}
+                                    onClick={() => handleCopyRemoteIcon(iconId, idx)}
+                                    title="Copy SVG"
+                                    aria-label={`Copy ${iconId} SVG`}
+                                    className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[5px] border border-white/10 bg-[#222] text-white/75 transition hover:border-white/30 hover:text-white"
+                                  >
+                                    {isCopied ? <FiCheck size={11} className="text-emerald-400" /> : <FiCopy size={11} />}
+                                  </motion.button>
+                                  <motion.button
+                                    type="button"
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={HAPTIC_SPRING}
+                                    onClick={() => handleCopyJsx(iconId)}
+                                    title="Copy JSX"
+                                    aria-label={`Copy ${iconId} JSX`}
+                                    className="flex h-6 cursor-pointer items-center justify-center rounded-[5px] border border-white/10 bg-[#222] px-1.5 text-[9px] font-medium text-white/75 transition hover:border-white/30 hover:text-white"
+                                  >
+                                    JSX
+                                  </motion.button>
+                                  <motion.button
+                                    type="button"
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={HAPTIC_SPRING}
+                                    onClick={() => handleDownloadRemoteSvg(iconId, idx)}
+                                    title="Download SVG"
+                                    aria-label={`Download ${iconId} SVG`}
+                                    className="flex h-6 cursor-pointer items-center justify-center rounded-[5px] border border-white/10 bg-[#222] px-1.5 text-[9px] font-medium text-white/75 transition hover:border-white/30 hover:text-white"
+                                  >
+                                    <FiDownload size={9} className="mr-0.5" />
+                                    SVG
+                                  </motion.button>
+                                  <motion.button
+                                    type="button"
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={HAPTIC_SPRING}
+                                    onClick={() => handleDownloadRemotePng(iconId, idx)}
+                                    title="Download PNG"
+                                    aria-label={`Download ${iconId} PNG`}
+                                    className="flex h-6 cursor-pointer items-center justify-center rounded-[5px] border border-white/10 bg-[#222] px-1.5 text-[9px] font-medium text-white/75 transition hover:border-white/30 hover:text-white"
+                                  >
+                                    <FiDownload size={9} className="mr-0.5" />
+                                    PNG
+                                  </motion.button>
+                                </div>
+                              </div>
+                            );
+                          })}
                         </div>
-                      )}
-                    </div>
+                        {remaining > 0 && (
+                          <div className="mt-4 flex justify-center">
+                            <motion.button
+                              type="button"
+                              whileTap={{ scale: 0.96 }}
+                              transition={HAPTIC_SPRING}
+                              onClick={() =>
+                                setCategoryLimits((prev) => ({
+                                  ...prev,
+                                  [group.category]: limit + 24,
+                                }))
+                              }
+                              className="cursor-pointer rounded-[10px] border border-white/10 bg-[#141414] px-4 py-1.5 text-[12px] text-white/65 transition hover:border-white/25 hover:text-white lining-nums tabular-nums"
+                            >
+                              Show more in {group.category} ({remaining.toLocaleString()} more)
+                            </motion.button>
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>

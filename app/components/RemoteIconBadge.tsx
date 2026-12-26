@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { fetchIconSvg } from "../utils/iconHub";
 import type { IconStyleId } from "./StyledIconBadge";
 
@@ -44,7 +44,7 @@ interface RemoteIconBadgeProps {
   isDarkMode?: boolean;
 }
 
-export function RemoteIconBadge({
+export const RemoteIconBadge = memo(function RemoteIconBadge({
   iconId,
   styleId,
   colorIndex = 0,
@@ -67,15 +67,50 @@ export function RemoteIconBadge({
     };
   }, [iconId]);
 
-  const sizeSpec = SIZE_MAP[customIconSize] ?? SIZE_MAP[24];
-  const boxSize = sizeSpec.box;
+  const sizeSpec = SIZE_MAP[customIconSize];
+  const dynamicBox = Math.round(customIconSize * 2.15);
+  const boxSize = sizeSpec ? sizeSpec.box : "";
+  const boxInlineStyle = sizeSpec
+    ? undefined
+    : {
+        width: `${dynamicBox}px`,
+        height: `${dynamicBox}px`,
+        borderRadius: `${Math.round(dynamicBox * 0.25)}px`,
+      };
+  const effectiveOuterRadius =
+    customRadius ?? (sizeSpec ? parseInt(sizeSpec.box.match(/rounded-\[(\d+)px\]/)?.[1] ?? "13", 10) : Math.round(dynamicBox * 0.25));
+  const innerRadiusStyle = {
+    borderRadius: `${Math.max(0, effectiveOuterRadius - 2)}px`,
+  };
   const radiusStyle =
-    customRadius !== undefined ? { borderRadius: `${customRadius}px` } : undefined;
+    customRadius !== undefined
+      ? { ...boxInlineStyle, borderRadius: `${customRadius}px` }
+      : boxInlineStyle;
+  const circleClass = sizeSpec ? sizeSpec.circle : "";
+  const circleStyle = sizeSpec
+    ? undefined
+    : {
+        width: `${Math.round(dynamicBox * 0.77)}px`,
+        height: `${Math.round(dynamicBox * 0.77)}px`,
+      };
+  const gridHClass = sizeSpec ? sizeSpec.gridH : "h-[15px]";
   const hasCustomBg = Boolean(customBgColor);
-  const bgTint = customBgColor ?? "#ffffff";
+  const bgTint = hasCustomBg
+    ? `var(--yuno-live-bg-color, ${customBgColor})`
+    : "#ffffff";
+  const liveIconColor = `var(--yuno-live-icon-color, ${customColor})`;
+
+  const svgHtml = useMemo(() => {
+    if (!rawSvg) return null;
+    const normalized = rawSvg
+      .replace(/width="[^"]*"/i, `width="${customIconSize}"`)
+      .replace(/height="[^"]*"/i, `height="${customIconSize}"`)
+      .replace(/stroke-width="[^"]*"/gi, `stroke-width="${customStrokeWidth}"`);
+    return { __html: normalized };
+  }, [rawSvg, customIconSize, customStrokeWidth]);
 
   const renderGlyph = (color: string) => {
-    if (!rawSvg) {
+    if (!svgHtml) {
       return (
         <span
           className="relative z-10 rounded bg-white/10"
@@ -83,16 +118,11 @@ export function RemoteIconBadge({
         />
       );
     }
-    const themed = rawSvg
-      .replace(/width="[^"]*"/i, `width="${customIconSize}"`)
-      .replace(/height="[^"]*"/i, `height="${customIconSize}"`)
-      .replace(/stroke-width="[^"]*"/gi, `stroke-width="${customStrokeWidth}"`)
-      .replace(/currentColor/g, color);
     return (
       <span
         className="relative z-10 inline-flex shrink-0 items-center justify-center"
         style={{ width: customIconSize, height: customIconSize, color }}
-        dangerouslySetInnerHTML={{ __html: themed }}
+        dangerouslySetInnerHTML={svgHtml}
       />
     );
   };
@@ -100,7 +130,7 @@ export function RemoteIconBadge({
   if (styleId === "plain") {
     return (
       <span className={`relative inline-flex shrink-0 items-center justify-center ${boxSize}`}>
-        {renderGlyph(customColor)}
+        {renderGlyph(liveIconColor)}
       </span>
     );
   }
@@ -114,6 +144,8 @@ export function RemoteIconBadge({
         }`}
         style={{
           ...radiusStyle,
+          boxShadow:
+            "inset 0 2px 3px rgba(255,255,255,0.42), inset 0 -2px 4px rgba(0,0,0,0.18), 0 3px 8px rgba(0,0,0,0.14)",
           ...(hasCustomBg
             ? {
                 background: `linear-gradient(to bottom, color-mix(in srgb, ${bgTint} 68%, #ffffff), color-mix(in srgb, ${bgTint} 92%, #000000))`,
@@ -121,8 +153,11 @@ export function RemoteIconBadge({
             : {}),
         }}
       >
-        <span className="pointer-events-none absolute inset-[2px] rounded-[7px] border border-white/25" />
-        {renderGlyph(customColor)}
+        <span
+          className="pointer-events-none absolute inset-[2px] border border-white/25"
+          style={innerRadiusStyle}
+        />
+        {renderGlyph(liveIconColor)}
       </span>
     );
   }
@@ -136,14 +171,14 @@ export function RemoteIconBadge({
     const uid = `rcr-${iconId.replace(/[^a-z0-9]/gi, "")}-${colorIndex}`;
     const stops = (
       <>
-        <stop offset="0" stopColor={activeHex} stopOpacity="0.06" />
-        <stop offset="0.2" stopColor={activeHex} stopOpacity="0.161" />
-        <stop offset="0.5" stopColor={activeHex} stopOpacity="0.268" />
-        <stop offset="0.6" stopColor={activeHex} stopOpacity="0.421" />
-        <stop offset="0.7" stopColor={activeHex} stopOpacity="0.574" />
-        <stop offset="0.8" stopColor={activeHex} stopOpacity="0.729" />
-        <stop offset="0.9" stopColor={activeHex} stopOpacity="0.871" />
-        <stop offset="1" stopColor={activeHex} stopOpacity="1" />
+        <stop offset="0" style={{ stopColor: activeHex }} stopOpacity="0.06" />
+        <stop offset="0.2" style={{ stopColor: activeHex }} stopOpacity="0.161" />
+        <stop offset="0.5" style={{ stopColor: activeHex }} stopOpacity="0.268" />
+        <stop offset="0.6" style={{ stopColor: activeHex }} stopOpacity="0.421" />
+        <stop offset="0.7" style={{ stopColor: activeHex }} stopOpacity="0.574" />
+        <stop offset="0.8" style={{ stopColor: activeHex }} stopOpacity="0.729" />
+        <stop offset="0.9" style={{ stopColor: activeHex }} stopOpacity="0.871" />
+        <stop offset="1" style={{ stopColor: activeHex }} stopOpacity="1" />
       </>
     );
     return (
@@ -181,7 +216,7 @@ export function RemoteIconBadge({
         className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${boxSize}`}
         style={radiusStyle}
       >
-        <span className={`pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden rounded-b-[13px] ${sizeSpec.gridH}`}>
+        <span className={`pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden rounded-b-[13px] ${gridHClass}`}>
           <span
             className="absolute inset-0"
             style={{
@@ -202,7 +237,7 @@ export function RemoteIconBadge({
             }}
           />
         </span>
-        {renderGlyph(customColor)}
+        {renderGlyph(liveIconColor)}
       </span>
     );
   }
@@ -223,8 +258,11 @@ export function RemoteIconBadge({
               "radial-gradient(circle at 50% 50%, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.12) 45%, transparent 78%)",
           }}
         />
-        <span className="pointer-events-none absolute inset-[2px] rounded-[10px] border border-white/35" />
-        {renderGlyph(customColor)}
+        <span
+          className="pointer-events-none absolute inset-[2px] border border-white/35"
+          style={innerRadiusStyle}
+        />
+        {renderGlyph(liveIconColor)}
       </span>
     );
   }
@@ -248,8 +286,9 @@ export function RemoteIconBadge({
       }}
     >
       <span
-        className={`pointer-events-none absolute rounded-full ${sizeSpec.circle}`}
+        className={`pointer-events-none absolute rounded-full ${circleClass}`}
         style={{
+          ...circleStyle,
           background: hasCustomBg
             ? isDarkMode
               ? `radial-gradient(circle at 50% 50%, color-mix(in srgb, ${bgTint} 50%, rgba(16,16,16,0.85)) 40%, color-mix(in srgb, ${bgTint} 70%, rgba(36,36,36,0.75)) 100%)`
@@ -262,7 +301,7 @@ export function RemoteIconBadge({
             : "inset 1px 1px 2px rgba(255,255,255,1), inset -1px -1px 2px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.06)",
         }}
       />
-      {renderGlyph(customColor)}
+      {renderGlyph(liveIconColor)}
     </span>
   );
-}
+});

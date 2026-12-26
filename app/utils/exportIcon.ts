@@ -215,6 +215,37 @@ export function buildStyledSvgFromParts(
 </svg>`;
 }
 
+async function renderSvgToPngBlob(
+  svg: string,
+  size: number,
+  scale = 4
+): Promise<Blob | null> {
+  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = (e) => reject(e);
+      img.src = url;
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = size * scale;
+    canvas.height = size * scale;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob((b) => resolve(b), "image/png")
+    );
+  } catch {
+    return null;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 export async function copyRemoteStyledSvg(
   rawSvg: string,
   styleId: IconStyleId,
@@ -226,12 +257,111 @@ export async function copyRemoteStyledSvg(
   const innerMatch = rawSvg.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
   const inner = innerMatch ? innerMatch[1] : "";
   const svg = buildStyledSvgFromParts(viewBox, inner, styleId, colorIndex, options);
+  const iconSize = options.iconSize ?? 24;
+  const size =
+    styleId === "plain"
+      ? iconSize
+      : iconSize === 16
+        ? 36
+        : iconSize === 20
+          ? 44
+          : iconSize === 32
+            ? 64
+            : 52;
+
+  // Write BOTH text/plain (SVG code for Figma/VS Code) and image/png (for Canva/PowerPoint/Slack)
+  if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+    try {
+      const pngScale = Math.max(8, Math.ceil(1024 / size));
+      const pngPromise = renderSvgToPngBlob(svg, size, pngScale);
+      const pngBlob = await pngPromise;
+      if (pngBlob) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/plain": new Blob([svg], { type: "text/plain" }),
+            "image/png": pngBlob,
+          }),
+        ]);
+        return true;
+      }
+    } catch {
+      // Fall back to plain text SVG copy below
+    }
+  }
+
   try {
     await navigator.clipboard.writeText(svg);
     return true;
   } catch {
     return false;
   }
+}
+
+export async function downloadRemoteStyledSvg(
+  rawSvg: string,
+  styleId: IconStyleId,
+  colorIndex: number,
+  name: string,
+  options: StyledExportOptions = {}
+) {
+  const viewBoxMatch = rawSvg.match(/viewBox="([^"]+)"/);
+  const viewBox = viewBoxMatch ? viewBoxMatch[1] : "0 0 24 24";
+  const innerMatch = rawSvg.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
+  const inner = innerMatch ? innerMatch[1] : "";
+  const svg = buildStyledSvgFromParts(viewBox, inner, styleId, colorIndex, options);
+  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${sanitizeFilename(name)}-${styleId}.svg`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+export async function downloadRemoteStyledPng(
+  rawSvg: string,
+  styleId: IconStyleId,
+  colorIndex: number,
+  name: string,
+  options: StyledExportOptions = {},
+  scale = 4
+) {
+  const viewBoxMatch = rawSvg.match(/viewBox="([^"]+)"/);
+  const viewBox = viewBoxMatch ? viewBoxMatch[1] : "0 0 24 24";
+  const innerMatch = rawSvg.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
+  const inner = innerMatch ? innerMatch[1] : "";
+  const svg = buildStyledSvgFromParts(viewBox, inner, styleId, colorIndex, options);
+  const iconSize = options.iconSize ?? 24;
+  const size =
+    iconSize === 16 ? 36 : iconSize === 20 ? 44 : iconSize === 32 ? 64 : 52;
+  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  await new Promise<void>((resolve, reject) => {
+    img.onload = () => resolve();
+    img.onerror = (e) => reject(e);
+    img.src = url;
+  });
+
+  const canvas = document.createElement("canvas");
+  canvas.width = size * scale;
+  canvas.height = size * scale;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const pngUrl = canvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = pngUrl;
+    a.download = `${sanitizeFilename(name)}-${styleId}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  URL.revokeObjectURL(url);
 }
 
 export function buildStyledIconSvg(
