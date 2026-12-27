@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { useYunoTheme } from "../components/ThemeProvider";
 
 const NAV_GROUPS = [
   {
@@ -40,25 +41,11 @@ const NAV_GROUPS = [
 ];
 
 export default function DocsPage() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const { isDarkMode, toggleTheme } = useYunoTheme();
   const [githubStars, setGithubStars] = useState<number | null>(null);
   const [activeId, setActiveId] = useState("introduction");
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("yuno-icons-prefs-v1");
-      if (raw) {
-        const saved = JSON.parse(raw) as { isDarkMode?: boolean };
-        if (typeof saved.isDarkMode === "boolean") {
-          setIsDarkMode(saved.isDarkMode);
-        }
-      } else {
-        setIsDarkMode(window.matchMedia("(prefers-color-scheme: dark)").matches);
-      }
-    } catch {
-      // Ignore
-    }
-
     fetch("https://api.github.com/repos/jaysinghchauhanexe/yuno-icons")
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { stargazers_count?: number } | null) => {
@@ -101,7 +88,7 @@ export default function DocsPage() {
     >
       <SiteHeader
         isDarkMode={isDarkMode}
-        onToggleTheme={() => setIsDarkMode((d) => !d)}
+        onToggleTheme={toggleTheme}
         githubStars={githubStars}
       />
 

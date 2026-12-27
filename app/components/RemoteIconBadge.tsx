@@ -230,7 +230,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
         <stop offset="1" style={{ stopColor: activeHex }} stopOpacity="1" />
       </>
     );
-    return (
+    return wrapWithLabel(
       <span
         className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${boxSize}`}
         style={radiusStyle}
@@ -260,7 +260,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
   }
 
   if (styleId === "spotlight") {
-    return (
+    return wrapWithLabel(
       <span
         className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${boxSize}`}
         style={radiusStyle}
@@ -301,7 +301,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
     const bg = hasCustomBg
       ? `conic-gradient(from 135deg at 50% 50%, color-mix(in srgb, ${bgTint} 65%, #fff) 0deg, ${bgTint} 35deg, color-mix(in srgb, ${bgTint} 70%, #000) 95deg, ${bgTint} 140deg, color-mix(in srgb, ${bgTint} 65%, #fff) 180deg, ${bgTint} 225deg, color-mix(in srgb, ${bgTint} 55%, #000) 285deg, ${bgTint} 332deg, color-mix(in srgb, ${bgTint} 65%, #fff) 360deg)`
       : METALLIC_PALETTES[colorIndex % METALLIC_PALETTES.length];
-    return (
+    return wrapWithLabel(
       <span
         className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden border border-white/45 shadow-[inset_0_1px_2px_rgba(255,255,255,0.55),inset_0_-1px_3px_rgba(0,0,0,0.25),0_2px_6px_rgba(0,0,0,0.16)] ${boxSize}`}
         style={{ background: bg, ...radiusStyle }}

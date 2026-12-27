@@ -154,9 +154,12 @@ export function IconExplorer({
   useEffect(() => {
     if (!prefsLoaded) return;
     try {
+      const existingRaw = localStorage.getItem(PREFS_KEY);
+      const existing = existingRaw ? (JSON.parse(existingRaw) as Record<string, unknown>) : {};
       localStorage.setItem(
         PREFS_KEY,
         JSON.stringify({
+          ...existing,
           selectedStyle,
           category,
           iconSize,
@@ -165,7 +168,7 @@ export function IconExplorer({
           bgColor,
           borderRadius,
           isFilled,
-                  })
+        })
       );
     } catch {
       // Ignore quota errors
@@ -900,7 +903,11 @@ export function IconExplorer({
                       return (
                         <div
                           key={iconId}
-                          className="group relative flex h-[126px] flex-col items-center justify-center gap-3 rounded-[10px] border border-white/10 bg-[#141414] px-2 transition hover:border-white/25 hover:bg-[#191919]"
+                          className={`group relative flex h-[126px] flex-col items-center justify-center gap-3 rounded-[10px] border px-2 transition ${
+                            isDarkMode
+                              ? "border-white/10 bg-[#141414] hover:border-white/25 hover:bg-[#191919]"
+                              : "border-black/10 bg-white hover:border-black/25 hover:bg-[#fafafa]"
+                          }`}
                         >
                           <motion.button
                             type="button"
@@ -917,15 +924,86 @@ export function IconExplorer({
                                 colorIndex={idx}
                                 customIconSize={iconSize}
                                 customStrokeWidth={strokeWidth}
-                                customColor={iconColor}
+                                customColor={effectiveIconColor}
                                 customBgColor={bgColor}
                                 customRadius={borderRadius}
+                                isDarkMode={isDarkMode}
+                                label={
+                                  copiedIcon === `${iconId}:jsx`
+                                    ? "JSX Copied!"
+                                    : isCopied
+                                      ? "SVG Copied!"
+                                      : iconId
+                                }
                               />
                             </div>
-                            <span className="max-w-full truncate text-[10px] text-white/35 transition group-hover:text-white/65">
-                              {isCopied ? "SVG Copied!" : iconId}
-                            </span>
                           </motion.button>
+
+                          {/* Hover actions: Copy SVG, Copy JSX, Download SVG, Download PNG */}
+                          <div className="absolute right-1.5 top-1.5 flex items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                            <motion.button
+                              type="button"
+                              whileTap={{ scale: 0.9 }}
+                              transition={HAPTIC_SPRING}
+                              onClick={() => handleCopyRemoteIcon(iconId, idx)}
+                              title="Copy SVG"
+                              aria-label={`Copy ${iconId} SVG`}
+                              className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded-[5px] border transition ${
+                                isDarkMode
+                                  ? "border-white/10 bg-[#222] text-white/75 hover:border-white/30 hover:text-white"
+                                  : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:border-black/25 hover:text-[#171717]"
+                              }`}
+                            >
+                              {isCopied ? <FiCheck size={11} className="text-emerald-500" /> : <FiCopy size={11} />}
+                            </motion.button>
+                            <motion.button
+                              type="button"
+                              whileTap={{ scale: 0.9 }}
+                              transition={HAPTIC_SPRING}
+                              onClick={() => handleCopyJsx(iconId)}
+                              title="Copy JSX"
+                              aria-label={`Copy ${iconId} JSX`}
+                              className={`flex h-6 cursor-pointer items-center justify-center rounded-[5px] border px-1.5 text-[9px] font-medium transition ${
+                                isDarkMode
+                                  ? "border-white/10 bg-[#222] text-white/75 hover:border-white/30 hover:text-white"
+                                  : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:border-black/25 hover:text-[#171717]"
+                              }`}
+                            >
+                              JSX
+                            </motion.button>
+                            <motion.button
+                              type="button"
+                              whileTap={{ scale: 0.9 }}
+                              transition={HAPTIC_SPRING}
+                              onClick={() => handleDownloadRemoteSvg(iconId, idx)}
+                              title="Download SVG"
+                              aria-label={`Download ${iconId} SVG`}
+                              className={`flex h-6 cursor-pointer items-center justify-center rounded-[5px] border px-1.5 text-[9px] font-medium transition ${
+                                isDarkMode
+                                  ? "border-white/10 bg-[#222] text-white/75 hover:border-white/30 hover:text-white"
+                                  : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:border-black/25 hover:text-[#171717]"
+                              }`}
+                            >
+                              <FiDownload size={9} className="mr-0.5" />
+                              SVG
+                            </motion.button>
+                            <motion.button
+                              type="button"
+                              whileTap={{ scale: 0.9 }}
+                              transition={HAPTIC_SPRING}
+                              onClick={() => handleDownloadRemotePng(iconId, idx)}
+                              title="Download PNG"
+                              aria-label={`Download ${iconId} PNG`}
+                              className={`flex h-6 cursor-pointer items-center justify-center rounded-[5px] border px-1.5 text-[9px] font-medium transition ${
+                                isDarkMode
+                                  ? "border-white/10 bg-[#222] text-white/75 hover:border-white/30 hover:text-white"
+                                  : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:border-black/25 hover:text-[#171717]"
+                              }`}
+                            >
+                              <FiDownload size={9} className="mr-0.5" />
+                              PNG
+                            </motion.button>
+                          </div>
                         </div>
                       );
                     })}
@@ -933,7 +1011,9 @@ export function IconExplorer({
                   {visibleCount < filteredRemoteIcons.length && (
                     <div
                       ref={loadMoreRef}
-                      className="mt-6 py-4 text-center text-[12px] text-white/35 lining-nums tabular-nums"
+                      className={`mt-6 py-4 text-center text-[12px] lining-nums tabular-nums ${
+                        isDarkMode ? "text-white/35" : "text-black/45"
+                      }`}
                     >
                       Loading more ({visibleCount} of {filteredRemoteIcons.length})...
                     </div>
@@ -1015,9 +1095,13 @@ export function IconExplorer({
                                     onClick={() => handleCopyRemoteIcon(iconId, idx)}
                                     title="Copy SVG"
                                     aria-label={`Copy ${iconId} SVG`}
-                                    className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[5px] border border-white/10 bg-[#222] text-white/75 transition hover:border-white/30 hover:text-white"
+                                    className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded-[5px] border transition ${
+                                      isDarkMode
+                                        ? "border-white/10 bg-[#222] text-white/75 hover:border-white/30 hover:text-white"
+                                        : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:border-black/25 hover:text-[#171717]"
+                                    }`}
                                   >
-                                    {isCopied ? <FiCheck size={11} className="text-emerald-400" /> : <FiCopy size={11} />}
+                                    {isCopied ? <FiCheck size={11} className="text-emerald-500" /> : <FiCopy size={11} />}
                                   </motion.button>
                                   <motion.button
                                     type="button"
@@ -1026,7 +1110,11 @@ export function IconExplorer({
                                     onClick={() => handleCopyJsx(iconId)}
                                     title="Copy JSX"
                                     aria-label={`Copy ${iconId} JSX`}
-                                    className="flex h-6 cursor-pointer items-center justify-center rounded-[5px] border border-white/10 bg-[#222] px-1.5 text-[9px] font-medium text-white/75 transition hover:border-white/30 hover:text-white"
+                                    className={`flex h-6 cursor-pointer items-center justify-center rounded-[5px] border px-1.5 text-[9px] font-medium transition ${
+                                      isDarkMode
+                                        ? "border-white/10 bg-[#222] text-white/75 hover:border-white/30 hover:text-white"
+                                        : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:border-black/25 hover:text-[#171717]"
+                                    }`}
                                   >
                                     JSX
                                   </motion.button>
@@ -1037,7 +1125,11 @@ export function IconExplorer({
                                     onClick={() => handleDownloadRemoteSvg(iconId, idx)}
                                     title="Download SVG"
                                     aria-label={`Download ${iconId} SVG`}
-                                    className="flex h-6 cursor-pointer items-center justify-center rounded-[5px] border border-white/10 bg-[#222] px-1.5 text-[9px] font-medium text-white/75 transition hover:border-white/30 hover:text-white"
+                                    className={`flex h-6 cursor-pointer items-center justify-center rounded-[5px] border px-1.5 text-[9px] font-medium transition ${
+                                      isDarkMode
+                                        ? "border-white/10 bg-[#222] text-white/75 hover:border-white/30 hover:text-white"
+                                        : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:border-black/25 hover:text-[#171717]"
+                                    }`}
                                   >
                                     <FiDownload size={9} className="mr-0.5" />
                                     SVG
@@ -1049,7 +1141,11 @@ export function IconExplorer({
                                     onClick={() => handleDownloadRemotePng(iconId, idx)}
                                     title="Download PNG"
                                     aria-label={`Download ${iconId} PNG`}
-                                    className="flex h-6 cursor-pointer items-center justify-center rounded-[5px] border border-white/10 bg-[#222] px-1.5 text-[9px] font-medium text-white/75 transition hover:border-white/30 hover:text-white"
+                                    className={`flex h-6 cursor-pointer items-center justify-center rounded-[5px] border px-1.5 text-[9px] font-medium transition ${
+                                      isDarkMode
+                                        ? "border-white/10 bg-[#222] text-white/75 hover:border-white/30 hover:text-white"
+                                        : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:border-black/25 hover:text-[#171717]"
+                                    }`}
                                   >
                                     <FiDownload size={9} className="mr-0.5" />
                                     PNG

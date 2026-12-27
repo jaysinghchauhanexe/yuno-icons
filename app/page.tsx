@@ -6,10 +6,10 @@ import { CheckLu, CopyLu } from "yuno-icons";
 import { IconExplorer } from "./components/IconExplorer";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { useYunoTheme } from "./components/ThemeProvider";
 import { YunoLogo } from "./components/YunoLogo";
 
 const INSTALL_COMMAND = "npm add yuno-icons";
-const PREFS_KEY = "yuno-icons-prefs-v1";
 
 const HAPTIC_SPRING = {
   type: "spring" as const,
@@ -19,30 +19,12 @@ const HAPTIC_SPRING = {
 };
 
 export default function Home() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const { isDarkMode, toggleTheme } = useYunoTheme();
   const [copiedCommand, setCopiedCommand] = useState(false);
   const [githubStars, setGithubStars] = useState<number | null>(null);
   const [totalHubIcons, setTotalHubIcons] = useState<number>(0);
 
   useEffect(() => {
-    let hasSavedTheme = false;
-    try {
-      const raw = localStorage.getItem(PREFS_KEY);
-      if (raw) {
-        const saved = JSON.parse(raw) as { isDarkMode?: boolean };
-        if (typeof saved.isDarkMode === "boolean") {
-          setIsDarkMode(saved.isDarkMode);
-          hasSavedTheme = true;
-        }
-      }
-    } catch {
-      // Ignore corrupt storage
-    } finally {
-      if (!hasSavedTheme) {
-        setIsDarkMode(window.matchMedia("(prefers-color-scheme: dark)").matches);
-      }
-    }
-
     fetch("https://api.github.com/repos/jaysinghchauhanexe/yuno-icons")
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { stargazers_count?: number } | null) => {
@@ -52,23 +34,6 @@ export default function Home() {
       })
       .catch(() => {});
   }, []);
-
-  const handleToggleTheme = () => {
-    setIsDarkMode((prev) => {
-      const next = !prev;
-      try {
-        const raw = localStorage.getItem(PREFS_KEY);
-        const saved = raw ? JSON.parse(raw) : {};
-        localStorage.setItem(
-          PREFS_KEY,
-          JSON.stringify({ ...saved, isDarkMode: next })
-        );
-      } catch {
-        // Ignore quota errors
-      }
-      return next;
-    });
-  };
 
   const handleCopyCommand = async () => {
     try {
@@ -120,7 +85,7 @@ export default function Home() {
 
         <SiteHeader
           isDarkMode={isDarkMode}
-          onToggleTheme={handleToggleTheme}
+          onToggleTheme={toggleTheme}
           githubStars={githubStars}
         />
 
