@@ -14,7 +14,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-icons": "^5.7.0",
-    "yuno-icons": "file:packages/yuno-icons"
+    "yuno-icons": "^0.1.2"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
