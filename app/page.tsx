@@ -53,6 +53,13 @@ export default function Home() {
           : "light-theme bg-[#f5f5f4] text-[#171717]"
       }`}
     >
+      <SiteHeader
+        isDarkMode={isDarkMode}
+        onToggleTheme={toggleTheme}
+        githubStars={githubStars}
+        inHero
+      />
+
       {/* Hero Banner */}
       <section
         className={`hero-section relative mx-auto max-w-[120rem] overflow-hidden rounded-[20px] ${
@@ -69,29 +76,24 @@ export default function Home() {
               }
         }
       >
-        {/* Background gradient image (dark mode only) */}
-        {isDarkMode && (
-          <>
-            <img
-              src="/hero-bg.jpg"
-              alt=""
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/10" />
-          </>
-        )}
+        {/* Background image (dark mode) — kept mounted so theme toggles don't re-decode; HeroShaderBg.tsx kept on disk */}
+        <img
+          src="/hero-bg.jpg"
+          alt=""
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center ${
+            isDarkMode ? "opacity-100" : "invisible opacity-0"
+          }`}
+        />
+        <div
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/10 ${
+            isDarkMode ? "opacity-100" : "invisible opacity-0"
+          }`}
+        />
         <div className="hero-grid-overlay pointer-events-none absolute inset-0" />
         <div className="hero-grain pointer-events-none absolute inset-0" />
 
-        <SiteHeader
-          isDarkMode={isDarkMode}
-          onToggleTheme={toggleTheme}
-          githubStars={githubStars}
-          inHero
-        />
-
         {/* Hero Center Content */}
-        <div className="relative z-10 flex flex-col items-center px-5 pb-14 pt-12 text-center sm:px-6 sm:pb-24 sm:pt-16">
+        <div className="relative z-10 flex flex-col items-center px-5 pb-14 pt-28 text-center sm:px-6 sm:pb-24 sm:pt-32">
           <div className="frozen-glass mb-4 inline-flex items-center gap-2 rounded-[8px] p-1 pr-2.5 sm:mb-5">
             <YunoLogo size="sm" />
             <span
