@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FaFigma, FaGithub } from "react-icons/fa";
-import { FiArrowUpRight, FiPackage } from "react-icons/fi";
+import {
+  ArrowUpRightLu,
+  BrandFigmaTa,
+  BrandGithubTa,
+  CheckLu,
+  CopyLu,
+  MailLu,
+  PackageLu,
+} from "yuno-icons";
 import { YunoLogo } from "./YunoLogo";
 
 interface SiteFooterProps {
@@ -13,10 +20,21 @@ interface SiteFooterProps {
 
 export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
   const [year, setYear] = useState(2026);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText("npm add yuno-icons");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
 
   return (
     <footer className="mx-auto mt-20 max-w-[86.25rem]">
@@ -79,14 +97,26 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
                 </li>
                 <li>
                   <Link
-                    href="/test"
+                    href="/explore"
                     className={`transition ${
                       isDarkMode
                         ? "text-white/70 hover:text-white"
                         : "text-black/70 hover:text-black"
                     }`}
                   >
-                    Style Showcase
+                    Explore Icons
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/docs"
+                    className={`transition ${
+                      isDarkMode
+                        ? "text-white/70 hover:text-white"
+                        : "text-black/70 hover:text-black"
+                    }`}
+                  >
+                    Documentation
                   </Link>
                 </li>
                 <li>
@@ -95,7 +125,7 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
                       isDarkMode ? "text-white/45" : "text-black/45"
                     }`}
                   >
-                    <FaFigma size={12} />
+                    <BrandFigmaTa size={13} />
                     Figma Plugin
                     <span
                       className={`rounded px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wide ${
@@ -131,9 +161,9 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
                         : "text-black/70 hover:text-black"
                     }`}
                   >
-                    <FiPackage size={13} />
+                    <PackageLu size={13} />
                     npm package
-                    <FiArrowUpRight size={12} className="opacity-50" />
+                    <ArrowUpRightLu size={12} className="opacity-50" />
                   </a>
                 </li>
                 <li>
@@ -147,9 +177,22 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
                         : "text-black/70 hover:text-black"
                     }`}
                   >
-                    <FaGithub size={13} />
+                    <BrandGithubTa size={14} />
                     GitHub
-                    <FiArrowUpRight size={12} className="opacity-50" />
+                    <ArrowUpRightLu size={12} className="opacity-50" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:work@jaysinghchauhan.com"
+                    className={`inline-flex items-center gap-1.5 transition ${
+                      isDarkMode
+                        ? "text-white/70 hover:text-white"
+                        : "text-black/70 hover:text-black"
+                    }`}
+                  >
+                    <MailLu size={13} />
+                    work@jaysinghchauhan.com
                   </a>
                 </li>
               </ul>
@@ -163,15 +206,26 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
               >
                 Install
               </h4>
-              <code
-                className={`inline-flex items-center rounded-[9px] border px-3 py-1.5 font-mono text-[12px] ${
+              <button
+                type="button"
+                onClick={handleCopy}
+                title="Copy install command"
+                aria-label="Copy npm add yuno-icons"
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-[9px] border px-3 py-1.5 font-mono text-[12px] transition ${
                   isDarkMode
-                    ? "border-white/10 bg-[#1a1a1a] text-white/85"
-                    : "border-black/10 bg-[#f4f4f5] text-[#171717]"
+                    ? "border-white/10 bg-[#1a1a1a] text-white/85 hover:border-white/25 hover:text-white"
+                    : "border-black/10 bg-[#f4f4f5] text-[#171717] hover:border-black/25"
                 }`}
               >
-                <span className="mr-1.5 opacity-45">$</span>npm add yuno-icons
-              </code>
+                <span>
+                  <span className="mr-1.5 opacity-45">$</span>npm add yuno-icons
+                </span>
+                {copied ? (
+                  <CheckLu size={12} className="text-emerald-500" />
+                ) : (
+                  <CopyLu size={12} className="opacity-50" />
+                )}
+              </button>
             </div>
           </div>
         </div>
@@ -190,7 +244,7 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
           <p>
             Built by{" "}
             <a
-              href="https://github.com/jaysinghchauhanexe"
+              href="https://jaysinghchauhan.com"
               target="_blank"
               rel="noopener noreferrer"
               className={`font-medium transition ${
@@ -199,7 +253,7 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
                   : "text-black/70 hover:text-black"
               }`}
             >
-              jaysinghchauhanexe
+              Jay Singh Chauhan
             </a>
           </p>
         </div>

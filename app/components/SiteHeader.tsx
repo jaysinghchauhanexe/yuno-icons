@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { FaFigma, FaGithub } from "react-icons/fa";
-import { FiMoon, FiSun } from "react-icons/fi";
+import { BrandFigmaTa, BrandGithubTa, MoonLu, SunLu } from "yuno-icons";
 import { YunoLogo } from "./YunoLogo";
 
 const HAPTIC_SPRING = {
@@ -79,7 +78,7 @@ export function SiteHeader({
             : "border-black/10 bg-white/75 text-[#171717] hover:border-black/20 hover:bg-white"
             }`}
         >
-          {isDarkMode ? <FiSun size={15} /> : <FiMoon size={15} />}
+          {isDarkMode ? <SunLu size={15} /> : <MoonLu size={15} />}
         </motion.button>
 
         {/* GitHub Star Button */}
@@ -96,7 +95,7 @@ export function SiteHeader({
             }`}
         >
           <span className="flex items-center gap-1.5 px-3">
-            <FaGithub size={14} />
+            <BrandGithubTa size={15} />
             <span className="hidden sm:inline">Star</span>
           </span>
           {githubStars !== null && (
@@ -140,7 +139,7 @@ export function SiteHeader({
                 }}
               />
             </span>
-            <FaFigma size={13} className="relative z-10" />
+            <BrandFigmaTa size={14} className="relative z-10" />
             <span className="relative z-10 hidden sm:inline">Figma Plugin</span>
           </motion.button>
           <span className="pointer-events-none absolute left-1/2 top-11 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-white/15 bg-[#141414] px-2.5 py-1 text-[11px] text-white/85 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">

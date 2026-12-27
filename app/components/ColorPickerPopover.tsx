@@ -2,8 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiCheck, FiRotateCcw } from "react-icons/fi";
-import { TbColorPicker } from "react-icons/tb";
+import { CheckLu, PipetteLu, RotateCcwLu } from "yuno-icons";
 
 const PRESET_COLORS = [
   "#ffffff",
@@ -391,7 +390,7 @@ export function ColorPickerPopover({
                     color: "var(--yuno-text-muted)",
                   }}
                 >
-                  <TbColorPicker size={13} />
+                  <PipetteLu size={13} />
                 </button>
               )}
               <div
@@ -453,7 +452,7 @@ export function ColorPickerPopover({
                     style={{ backgroundColor: preset }}
                   >
                     {isSelected && (
-                      <FiCheck
+                      <CheckLu
                         size={12}
                         className={
                           preset.toLowerCase() === "#ffffff"
@@ -508,7 +507,7 @@ export function ColorPickerPopover({
                 className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] transition hover:opacity-100"
                 style={{ color: "var(--yuno-text-subtle)" }}
               >
-                <FiRotateCcw size={12} />
+                <RotateCcwLu size={12} />
               </button>
             </div>
           </motion.div>

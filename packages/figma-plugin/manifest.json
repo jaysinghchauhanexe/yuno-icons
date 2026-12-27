@@ -1,0 +1,14 @@
+{
+  "name": "Yuno icons",
+  "id": "yuno-icons-figma-plugin",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma", "figjam"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["*"],
+    "devAllowedDomains": ["http://localhost:3000"],
+    "reasoning": "Fetches icon metadata, intent search results, and SVG bodies from the user-configured Yuno icons API endpoint."
+  }
+}

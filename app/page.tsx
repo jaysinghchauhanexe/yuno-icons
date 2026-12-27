@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { FiCheck, FiCopy } from "react-icons/fi";
+import { CheckLu, CopyLu } from "yuno-icons";
 import { IconExplorer } from "./components/IconExplorer";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
@@ -214,9 +214,9 @@ export default function Home() {
                 />
               </span>
               {copiedCommand ? (
-                <FiCheck size={15} className="relative z-10 text-emerald-400" />
+                <CheckLu size={15} className="relative z-10 text-emerald-400" />
               ) : (
-                <FiCopy size={15} className="relative z-10" />
+                <CopyLu size={15} className="relative z-10" />
               )}
             </span>
           </motion.button>

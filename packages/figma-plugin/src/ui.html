@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yuno icons</title>
+    <style>
+      :root {
+        --bg: #0f0f0f;
+        --surface: #141414;
+        --elevated: #181818;
+        --input: #1a1a1a;
+        --border: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --text: #f5f5f5;
+        --muted: rgba(255, 255, 255, 0.65);
+        --subtle: rgba(255, 255, 255, 0.45);
+        --scrollbar: rgba(255, 255, 255, 0.18);
+        --scrollbar-hover: rgba(255, 255, 255, 0.3);
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f5f5f4;
+          --surface: #ffffff;
+          --elevated: #ffffff;
+          --input: #f4f4f5;
+          --border: rgba(0, 0, 0, 0.1);
+          --border-strong: rgba(0, 0, 0, 0.2);
+          --text: #171717;
+          --muted: rgba(23, 23, 23, 0.7);
+          --subtle: rgba(23, 23, 23, 0.45);
+          --scrollbar: rgba(0, 0, 0, 0.18);
+          --scrollbar-hover: rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 12px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .app {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+        padding: 12px;
+        gap: 10px;
+        overflow: hidden;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .logo {
+        position: relative;
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #ffa964 0%, #e85d1a 100%);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .logo::before {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        pointer-events: none;
+      }
+
+      .logo img {
+        position: relative;
+        z-index: 1;
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .title {
+        font-family: Georgia, serif;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .count {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px;
+        color: var(--subtle);
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+
+      .icon-btn {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      .icon-btn:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .settings-panel {
+        display: none;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--elevated);
+        gap: 6px;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+
+      .settings-panel.open {
+        display: flex;
+      }
+
+      .settings-row {
+        display: flex;
+        gap: 6px;
+      }
+
+      .settings-row input {
+        flex: 1;
+        min-width: 0;
+        height: 28px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--input);
+        color: var(--text);
+        padding: 0 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        outline: none;
+      }
+
+      .btn-primary {
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 7px;
+        border: none;
+        background: var(--text);
+        color: var(--bg);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .search-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .search-wrap svg {
+        position: absolute;
+        left: 10px;
+        color: var(--subtle);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--input);
+        color: var(--text);
+        padding: 0 28px 0 32px;
+        font-size: 12px;
+        outline: none;
+      }
+
+      .search-input::placeholder {
+        color: var(--subtle);
+      }
+
+      .search-input:focus {
+        border-color: var(--border-strong);
+      }
+
+      .clear-btn {
+        position: absolute;
+        right: 6px;
+        width: 22px;
+        height: 22px;
+        border: none;
+        background: transparent;
+        color: var(--subtle);
+        cursor: pointer;
+        display: none;
+        place-items: center;
+      }
+
+      .styles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .style-pill {
+        height: 28px;
+        min-width: 0;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 120ms, background 120ms, color 120ms;
+      }
+
+      .style-pill:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .style-pill.active {
+        border-color: var(--border-strong);
+        background: var(--text);
+        color: var(--bg);
+      }
+
+      .status {
+        font-size: 11px;
+        color: var(--subtle);
+        min-height: 15px;
+        flex-shrink: 0;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+
+      .grid-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 4px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar) transparent;
+      }
+
+      .grid-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .grid-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .grid-scroll::-webkit-scrollbar-thumb {
+        background: var(--scrollbar);
+        border-radius: 999px;
+      }
+
+      .grid-scroll::-webkit-scrollbar-thumb:hover {
+        background: var(--scrollbar-hover);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 0;
+        width: 100%;
+        aspect-ratio: 1 / 1.05;
+        padding: 10px 6px 8px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: inherit;
+        cursor: grab;
+        transition: border-color 120ms, transform 120ms, background 120ms;
+        user-select: none;
+      }
+
+      .card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+
+      .card:active {
+        cursor: grabbing;
+        transform: scale(0.95);
+      }
+
+      .card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        pointer-events: none;
+      }
+
+      .card-icon svg {
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+      }
+
+      .card-name {
+        width: 100%;
+        text-align: center;
+        font-size: 9px;
+        color: var(--subtle);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .load-more {
+        width: 100%;
+        padding: 12px 0;
+        text-align: center;
+        font-size: 11px;
+        color: var(--subtle);
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 28px 12px;
+        color: var(--subtle);
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="header">
+        <div class="brand">
+          <div class="logo"><img src="__YUNO_MARK_DATA_URI__" alt="Yuno icons" /></div>
+          <div>
+            <div class="title">Yuno icons</div>
+            <div class="count" id="totalCount">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search any icon..." />
+        <button id="clearSearch" class="clear-btn" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="styles" id="stylesBar">
+        <button class="style-pill active" data-style="plain">Plain</button>
+        <button class="style-pill" data-style="pastel">Pastel</button>
+        <button class="style-pill" data-style="obsidian">Obsidian</button>
+        <button class="style-pill" data-style="chrome">Diamond</button>
+        <button class="style-pill" data-style="spotlight">Spotlight</button>
+        <button class="style-pill" data-style="metallic">Metallic</button>
+      </div>
+
+      <div class="status" id="statusText">Click or drag any icon onto canvas</div>
+
+      <div class="grid-scroll" id="gridScroll">
+        <div class="grid" id="iconGrid"></div>
+        <div class="load-more" id="loadMoreSentinel" style="display: none;"></div>
+        <div class="empty" id="emptyState" style="display: none;"></div>
+      </div>
+    </div>
+
+    <script>
+      const PASTEL_STOPS = [
+        ["#ff9482", "#e84b4b"],
+        ["#ffe082", "#e59835"],
+        ["#8ef5b5", "#2fc27d"],
+        ["#a78bfa", "#6348dc"],
+        ["#93c5fd", "#3b82f6"],
+        ["#f9a8d4", "#d946ef"],
+      ];
+
+      let apiBase = "http://localhost:3000";
+      let allNames = [];
+      let matchedNames = [];
+      let visibleCount = 60;
+      let styleId = "plain";
+      const iconSize = 24;
+      const strokeWidth = 2;
+      const borderRadius = 12;
+      const iconColor = "#ffffff";
+      const svgCache = new Map();
+      let searchTimer = null;
+
+      const totalCountEl = document.getElementById("totalCount");
+      const statusTextEl = document.getElementById("statusText");
+      const gridScrollEl = document.getElementById("gridScroll");
+      const iconGridEl = document.getElementById("iconGrid");
+      const loadMoreSentinel = document.getElementById("loadMoreSentinel");
+      const emptyStateEl = document.getElementById("emptyState");
+      let renderedCount = 0;
+      let isLoadingMore = false;
+      const searchInput = document.getElementById("searchInput");
+      const clearSearch = document.getElementById("clearSearch");
+
+      function parseSvgParts(rawSvg) {
+        const vbMatch = rawSvg.match(/viewBox="([^"]+)"/);
+        const innerMatch = rawSvg.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
+        return {
+          viewBox: vbMatch ? vbMatch[1] : "0 0 24 24",
+          inner: innerMatch ? innerMatch[1] : "",
+        };
+      }
+
+      function buildStyledSvg(rawSvg, colorIndex, uidSuffix, exportSize) {
+        const { viewBox, inner } = parseSvgParts(rawSvg);
+        const size = exportSize || 52;
+        const rx = borderRadius;
+        const offset = (size - iconSize) / 2;
+        const cleanInner = (color) =>
+          inner
+            .replace(/currentColor/g, color)
+            .replace(/stroke-width="[^"]*"/gi, `stroke-width="${strokeWidth}"`);
+
+        if (styleId === "plain") {
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="${viewBox}" fill="none" stroke="${iconColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${cleanInner(iconColor)}</svg>`;
+        }
+
+        if (styleId === "pastel") {
+          const [top, bottom] = PASTEL_STOPS[colorIndex % PASTEL_STOPS.length];
+          const gid = `pg-${uidSuffix}`;
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${top}"/><stop offset="100%" stop-color="${bottom}"/></linearGradient></defs><rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" rx="${rx}" fill="url(#${gid})" stroke="rgba(255,255,255,0.45)"/><rect x="3" y="3" width="${size - 6}" height="${size - 6}" rx="${Math.max(rx - 3, 0)}" stroke="rgba(255,255,255,0.28)"/><svg x="${offset}" y="${offset}" width="${iconSize}" height="${iconSize}" viewBox="${viewBox}" fill="none" stroke="${iconColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${cleanInner(iconColor)}</svg></svg>`;
+        }
+
+        if (styleId === "chrome") {
+          const palette =
+            colorIndex % 3 === 0
+              ? { hex: "#cc17bf", base: "#fdf5fc", icon: "#55104f" }
+              : colorIndex % 3 === 1
+                ? { hex: "#f2561d", base: "#fef6f3", icon: "#55104f" }
+                : { hex: "#e11d48", base: "#fdf4f6", icon: "#4c0519" };
+          const id = `cr-${uidSuffix}`;
+          const stops = `<stop offset="0" stop-color="${palette.hex}" stop-opacity="0.06"/><stop offset="0.2" stop-color="${palette.hex}" stop-opacity="0.161"/><stop offset="0.5" stop-color="${palette.hex}" stop-opacity="0.268"/><stop offset="0.6" stop-color="${palette.hex}" stop-opacity="0.421"/><stop offset="0.7" stop-color="${palette.hex}" stop-opacity="0.574"/><stop offset="0.8" stop-color="${palette.hex}" stop-opacity="0.729"/><stop offset="0.9" stop-color="${palette.hex}" stop-opacity="0.871"/><stop offset="1" stop-color="${palette.hex}" stop-opacity="1"/>`;
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 170 170" fill="none"><defs><clipPath id="${id}-s"><rect width="170" height="170" rx="34.5"/></clipPath><linearGradient id="${id}-br" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0.5" y2="0.5">${stops}</linearGradient><linearGradient id="${id}-bl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-0.5" y2="0.5">${stops}</linearGradient><linearGradient id="${id}-tl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-0.5" y2="-0.5">${stops}</linearGradient><linearGradient id="${id}-tr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0.5" y2="-0.5">${stops}</linearGradient></defs><g clip-path="url(#${id}-s)"><rect width="170" height="170" fill="${palette.base}"/><g transform="translate(85.2 84.6) rotate(21.8) scale(205.8 100.2)" shape-rendering="crispEdges"><rect x="0" y="0" width="3" height="3" fill="url(#${id}-br)"/><rect x="-3" y="0" width="3" height="3" fill="url(#${id}-bl)"/><rect x="-3" y="-3" width="3" height="3" fill="url(#${id}-tl)"/><rect x="0" y="-3" width="3" height="3" fill="url(#${id}-tr)"/></g></g><rect x="1.75" y="1.75" width="166.5" height="166.5" rx="32.75" fill="none" stroke="#fff" stroke-opacity=".29" stroke-width="3.5"/><svg x="46" y="46" width="78" height="78" viewBox="${viewBox}" fill="none" stroke="${palette.icon}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${cleanInner(palette.icon)}</svg></svg>`;
+        }
+
+        if (styleId === "spotlight") {
+          const gridH = Math.round(size * 0.29);
+          const id = `sp-${uidSuffix}`;
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none"><defs><radialGradient id="${id}-g" cx="50%" cy="0%" r="92%" fx="50%" fy="0%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="48%" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="80%" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.48"/></radialGradient><pattern id="${id}-p" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#ffffff"/></pattern><mask id="${id}-m"><rect x="0" y="${size - gridH}" width="${size}" height="${gridH}" fill="url(#${id}-p)"/></mask><clipPath id="${id}-c"><rect x="0" y="${size - gridH}" width="${size}" height="${gridH}" rx="${rx}"/></clipPath></defs><g clip-path="url(#${id}-c)"><rect x="0" y="${size - gridH}" width="${size}" height="${gridH}" fill="url(#${id}-g)" mask="url(#${id}-m)"/></g><svg x="${offset}" y="${offset}" width="${iconSize}" height="${iconSize}" viewBox="${viewBox}" fill="none" stroke="${iconColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${cleanInner(iconColor)}</svg></svg>`;
+        }
+
+        if (styleId === "metallic") {
+          const [c1, c2, c3] =
+            colorIndex % 3 === 0
+              ? ["#86198f", "#e879f9", "#701a75"]
+              : colorIndex % 3 === 1
+                ? ["#9a3412", "#fb923c", "#7c2d12"]
+                : ["#9f1239", "#fb7185", "#881337"];
+          const id = `mt-${uidSuffix}`;
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none"><defs><linearGradient id="${id}-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c2}"/><stop offset="30%" stop-color="${c1}"/><stop offset="50%" stop-color="${c2}"/><stop offset="70%" stop-color="${c3}"/><stop offset="100%" stop-color="${c2}"/></linearGradient><radialGradient id="${id}-s" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#000" stop-opacity="0.28"/><stop offset="45%" stop-color="#000" stop-opacity="0.12"/><stop offset="78%" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" rx="${rx}" fill="url(#${id}-b)" stroke="rgba(255,255,255,0.45)"/><rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" rx="${rx}" fill="url(#${id}-s)"/><rect x="2.5" y="2.5" width="${size - 5}" height="${size - 5}" rx="${Math.max(rx - 3, 0)}" stroke="rgba(255,255,255,0.35)"/><svg x="${offset}" y="${offset}" width="${iconSize}" height="${iconSize}" viewBox="${viewBox}" fill="none" stroke="${iconColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${cleanInner(iconColor)}</svg></svg>`;
+        }
+
+        // Obsidian
+        const r = Math.round(size * 0.385);
+        const id = `ob-${uidSuffix}`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none"><defs><radialGradient id="${id}-o" cx="50%" cy="50%" r="70%"><stop offset="35%" stop-color="#0b0b0b"/><stop offset="75%" stop-color="#171717"/><stop offset="100%" stop-color="#242424"/></radialGradient><radialGradient id="${id}-g" cx="50%" cy="50%" r="55%"><stop offset="40%" stop-color="#101010" stop-opacity="0.72"/><stop offset="100%" stop-color="#242424" stop-opacity="0.55"/></radialGradient><linearGradient id="${id}-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity="0.55"/><stop offset="45%" stop-color="#fff" stop-opacity="0.06"/><stop offset="100%" stop-color="#fff" stop-opacity="0.28"/></linearGradient></defs><rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" rx="${rx}" fill="url(#${id}-o)" stroke="rgba(255,255,255,0.08)"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="url(#${id}-g)" stroke="url(#${id}-r)" stroke-width="1.2"/><svg x="${offset}" y="${offset}" width="${iconSize}" height="${iconSize}" viewBox="${viewBox}" fill="none" stroke="${iconColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${cleanInner(iconColor)}</svg></svg>`;
+      }
+
+      async function fetchSvgs(names) {
+        const missing = names.filter((n) => !svgCache.has(n));
+        for (let i = 0; i < missing.length; i += 60) {
+          const batch = missing.slice(i, i + 60);
+          const res = await fetch(`${apiBase}/api/icons?names=${encodeURIComponent(batch.join(","))}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          Object.entries(data.icons || {}).forEach(([k, v]) => svgCache.set(k, v));
+        }
+      }
+
+      function createIconCard(name, raw, idx) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        card.draggable = true;
+        card.title = `Click or drag ${name}`;
+        const previewSvg = buildStyledSvg(raw, idx, `p-${idx}`, 52);
+        card.innerHTML = `<div class="card-icon">${previewSvg}</div><div class="card-name">${name}</div>`;
+
+        // Click to insert at viewport center
+        card.addEventListener("click", () => {
+          const exportSvg = buildStyledSvg(raw, idx, `ex-${Date.now()}`, 52);
+          parent.postMessage(
+            { pluginMessage: { type: "insert-svg", name, svg: exportSvg } },
+            "*"
+          );
+        });
+
+        // Drag & drop directly onto Figma canvas
+        card.addEventListener("dragstart", (e) => {
+          const exportSvg = buildStyledSvg(raw, idx, `dg-${Date.now()}`, 52);
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "copy";
+            e.dataTransfer.setData("image/svg+xml", exportSvg);
+            e.dataTransfer.setData("text/plain", exportSvg);
+          }
+          card.dataset.dragSvg = exportSvg;
+        });
+
+        card.addEventListener("dragend", (e) => {
+          const exportSvg = card.dataset.dragSvg;
+          delete card.dataset.dragSvg;
+          if (!exportSvg || e.view?.length === 0) return;
+          if (
+            e.clientX < 0 ||
+            e.clientY < 0 ||
+            e.clientX > window.innerWidth ||
+            e.clientY > window.innerHeight
+          ) {
+            parent.postMessage(
+              {
+                pluginDrop: {
+                  clientX: e.clientX,
+                  clientY: e.clientY,
+                  items: [{ type: "image/svg+xml", data: exportSvg }],
+                  dropMetadata: { name, svg: exportSvg },
+                },
+              },
+              "*"
+            );
+          }
+        });
+
+        return card;
+      }
+
+      function updateSentinel() {
+        const hasMore = renderedCount < matchedNames.length;
+        loadMoreSentinel.style.display = hasMore ? "block" : "none";
+        if (hasMore) {
+          loadMoreSentinel.textContent = `Loading more (${renderedCount.toLocaleString()} of ${matchedNames.length.toLocaleString()})...`;
+        }
+      }
+
+      async function renderGrid(reset = true) {
+        const q = searchInput.value.trim();
+
+        statusTextEl.textContent = q
+          ? `${matchedNames.length.toLocaleString()} results for "${q}"`
+          : `Click or drag any icon onto canvas`;
+
+        if (matchedNames.length === 0) {
+          iconGridEl.innerHTML = "";
+          renderedCount = 0;
+          loadMoreSentinel.style.display = "none";
+          emptyStateEl.style.display = "block";
+          emptyStateEl.textContent = q ? `No icons found for "${q}".` : "No icons available.";
+          return;
+        }
+
+        if (reset) {
+          iconGridEl.innerHTML = "";
+          renderedCount = 0;
+          gridScrollEl.scrollTop = 0;
+        }
+
+        emptyStateEl.style.display = "none";
+        const start = renderedCount;
+        const end = Math.min(visibleCount, matchedNames.length);
+        const batch = matchedNames.slice(start, end);
+        if (batch.length === 0) {
+          updateSentinel();
+          return;
+        }
+
+        try {
+          await fetchSvgs(batch);
+        } catch {
+          emptyStateEl.style.display = "block";
+          emptyStateEl.innerHTML = `Could not reach <code>${apiBase}</code>.<br/>Click the gear icon to set your Yuno API URL.`;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        batch.forEach((name, i) => {
+          const raw = svgCache.get(name);
+          if (!raw) return;
+          frag.appendChild(createIconCard(name, raw, start + i));
+        });
+
+        iconGridEl.appendChild(frag);
+        renderedCount = end;
+        updateSentinel();
+      }
+
+      async function loadNextBatch() {
+        if (isLoadingMore || renderedCount >= matchedNames.length) return;
+        isLoadingMore = true;
+        visibleCount = Math.min(renderedCount + 60, matchedNames.length);
+        try {
+          await renderGrid(false);
+        } finally {
+          isLoadingMore = false;
+        }
+      }
+
+      async function loadMeta() {
+        try {
+          totalCountEl.textContent = "Connecting...";
+          const res = await fetch(`${apiBase}/api/icons`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          allNames = data.names || [];
+          matchedNames = allNames;
+          totalCountEl.textContent = `${(data.total || allNames.length).toLocaleString()} icons`;
+          await renderGrid();
+        } catch {
+          totalCountEl.textContent = "Offline";
+          emptyStateEl.style.display = "block";
+          emptyStateEl.innerHTML = `Could not reach <code>${apiBase}</code>.<br/>Start your Yuno server or click the gear icon to set a deployed URL.`;
+        }
+      }
+
+      async function runSearch(query) {
+        const q = query.trim();
+        visibleCount = 60;
+        clearSearch.style.display = q ? "grid" : "none";
+        if (!q) {
+          matchedNames = allNames;
+          await renderGrid();
+          return;
+        }
+        statusTextEl.textContent = "Searching...";
+        try {
+          const res = await fetch(`${apiBase}/api/icons?query=${encodeURIComponent(q)}&limit=300`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          matchedNames = data.icons || [];
+          await renderGrid();
+        } catch {
+          statusTextEl.textContent = "Search failed — check API URL";
+        }
+      }
+
+      searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => runSearch(searchInput.value), 160);
+      });
+
+      clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        runSearch("");
+        searchInput.focus();
+      });
+
+      document.getElementById("stylesBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-style]");
+        if (!btn) return;
+        styleId = btn.dataset.style;
+        document.querySelectorAll("#stylesBar .style-pill").forEach((el) => {
+          el.classList.toggle("active", el === btn);
+        });
+        renderGrid();
+      });
+
+      const scrollObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            loadNextBatch();
+          }
+        },
+        { root: gridScrollEl, rootMargin: "220px 0px" }
+      );
+      scrollObserver.observe(loadMoreSentinel);
+
+      gridScrollEl.addEventListener("scroll", () => {
+        if (
+          gridScrollEl.scrollTop + gridScrollEl.clientHeight >=
+          gridScrollEl.scrollHeight - 220
+        ) {
+          loadNextBatch();
+        }
+      });
+
+      window.onmessage = (event) => {
+        const msg = event.data && event.data.pluginMessage;
+        if (msg && msg.type === "config" && msg.apiBase) {
+          apiBase = msg.apiBase;
+          loadMeta();
+        }
+      };
+
+      parent.postMessage({ pluginMessage: { type: "get-config" } }, "*");
+    </script>
+  </body>
+</html>
