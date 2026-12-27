@@ -53,7 +53,7 @@ export function buildStyledSvgFromParts(
   options: StyledExportOptions = {}
 ): string {
   const iconSize = options.iconSize ?? 24;
-  const strokeWidth = options.strokeWidth ?? 2;
+  const strokeWidth = options.strokeWidth ?? 1.75;
   const iconColor = options.iconColor ?? "#ffffff";
   const hasCustomBg = Boolean(options.bgColor);
   const bgTint = options.bgColor ?? "#ffffff";

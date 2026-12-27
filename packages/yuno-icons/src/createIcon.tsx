@@ -8,7 +8,7 @@ export function createYunoIcon(
   function YunoIcon({
     variant,
     size = 24,
-    strokeWidth = 2,
+    strokeWidth = 1.75,
     color = "currentColor",
     bgColor,
     radius,

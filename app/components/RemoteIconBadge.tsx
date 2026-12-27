@@ -50,7 +50,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
   styleId,
   colorIndex = 0,
   customIconSize = 24,
-  customStrokeWidth = 2,
+  customStrokeWidth = 1.75,
   customColor = "#ffffff",
   customBgColor = null,
   customRadius,

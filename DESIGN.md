@@ -64,7 +64,7 @@
 - **Base Grid**: `24×24` default icon size inside a `52×52` badge (`rounded-[13px]`).
 - **Proportional Scaling**: `boxSize = Math.round(iconSize * 2.15)` (e.g. `16→36`, `20→44`, `24→52`, `32→64`).
 - **Concentric Inner Radius**: `innerRadius = Math.max(0, outerRadius - insetGap)` (e.g. `outerRadius - 2` for `2px` inset rings).
-- **Default Stroke**: `2` (`0.5`–`4`, step `0.25`).
+- **Default Stroke**: `1.75` (`0.5`–`4`, step `0.25`).
 - **6 Signature Styles**:
   1. **Plain** — Unboxed normalized vector icon.
   2. **Pastel** — Glossy top-to-bottom gradient with `2px` concentric inner rim and soft 3D bevel.

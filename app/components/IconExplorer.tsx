@@ -107,7 +107,7 @@ export function IconExplorer({
   const [category, setCategory] = useState<CategoryType>("All");
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [iconSize, setIconSize] = useState<number>(24);
-  const [strokeWidth, setStrokeWidth] = useState<number>(2);
+  const [strokeWidth, setStrokeWidth] = useState<number>(1.75);
   const [iconColor, setIconColor] = useState<string>("#ffffff");
   const [bgColor, setBgColor] = useState<string | null>(null);
   const [borderRadius, setBorderRadius] = useState<number>(12);
@@ -189,7 +189,7 @@ export function IconExplorer({
     selectedStyle !== "plain" ||
     category !== "All" ||
     iconSize !== 24 ||
-    strokeWidth !== 2 ||
+    strokeWidth !== 1.75 ||
     borderRadius !== 12 ||
     isFilled !== false ||
     iconColor.toLowerCase() !== "#ffffff" ||
@@ -199,7 +199,7 @@ export function IconExplorer({
     setSelectedStyle("plain");
     setCategory("All");
     setIconSize(24);
-    setStrokeWidth(2);
+    setStrokeWidth(1.75);
     setBorderRadius(12);
     setIsFilled(false);
     setIconColor("#ffffff");

@@ -254,7 +254,7 @@ export default function DocsPage() {
               style={{ color: "var(--yuno-text-muted)" }}
             >
               <li><strong style={{ color: "var(--yuno-text)" }}>Size</strong> — 12px to 48px (default 24px).</li>
-              <li><strong style={{ color: "var(--yuno-text)" }}>Stroke</strong> — 0.5 to 4 in 0.25 steps (default 2).</li>
+              <li><strong style={{ color: "var(--yuno-text)" }}>Stroke</strong> — 0.5 to 4 in 0.25 steps (default 1.75).</li>
               <li><strong style={{ color: "var(--yuno-text)" }}>Variant</strong> — toggle Outline or Filled icon variants.</li>
               <li><strong style={{ color: "var(--yuno-text)" }}>Color &amp; Bg Color</strong> — custom HSV color picker with live preview.</li>
               <li><strong style={{ color: "var(--yuno-text)" }}>Radius</strong> — 0px to 32px (default 12px) for boxed styles.</li>
@@ -385,7 +385,7 @@ export function Example() {
                   {[
                     ["variant", "YunoStyleVariant", "plain", "Style preset from yuno-icons/styles"],
                     ["size", "number", "24", "Icon glyph size in pixels"],
-                    ["strokeWidth", "number", "2", "SVG stroke width"],
+                    ["strokeWidth", "number", "1.75", "SVG stroke width"],
                     ["color", "string", "currentColor", "Glyph color"],
                     ["theme", '"dark" | "light"', '"dark"', "Adapts styles like Obsidian & Spotlight"],
                     ["className", "string", "undefined", "Additional CSS classes"],
