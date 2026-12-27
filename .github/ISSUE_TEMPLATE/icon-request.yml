@@ -1,0 +1,84 @@
+name: Icon request
+description: Request a new icon or icon variant for Yuno icons
+title: "Icon request: "
+labels: ["icon-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping grow **Yuno icons**!
+        Before submitting, please search the [Yuno icons Hub](https://yuno-icons.vercel.app/explore) to make sure the icon isn't already available.
+
+  - type: input
+    id: icon-name
+    attributes:
+      label: Icon name
+      description: What should this icon be called? (e.g. `CalendarSync`, `WalletPlus`)
+      placeholder: "e.g. CalendarSync"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Which category does this icon best fit into?
+      options:
+        - Interface
+        - Arrows
+        - Commerce
+        - Communication
+        - Media
+        - Files & Folders
+        - Development
+        - Security
+        - Users
+        - Devices
+        - Weather & Nature
+        - Maps & Travel
+        - Shapes
+        - Brand & Social
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: variants
+    attributes:
+      label: Preferred variant(s)
+      options:
+        - label: Outline
+        - label: Filled
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case & description
+      description: Where would you use this icon, and what should it look like?
+      placeholder: "e.g. Used in a billing dashboard header to indicate recurring revenue..."
+    validations:
+      required: true
+
+  - type: input
+    id: keywords
+    attributes:
+      label: Search keywords (optional)
+      description: Comma-separated terms users might search to find this icon.
+      placeholder: "e.g. recurring, subscription, auto-renew, billing"
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Visual reference (optional)
+      description: Paste a link, screenshot, or rough SVG idea if you have one.
+      placeholder: "Paste screenshot or link here..."
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing icons on Yuno icons and didn't find this icon.
+          required: true
+        - label: I confirmed this is a general-purpose icon (not a private brand logo).
+          required: true

@@ -61,6 +61,18 @@ export function SiteHeader({
           >
             Documentation
           </Link>
+          <a
+            href="https://github.com/jaysinghchauhanexe/yuno-icons/issues/new?template=icon-request.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`transition ${
+              isDarkMode
+                ? "text-white/70 hover:text-white"
+                : "text-[#171717]/70 hover:text-[#171717]"
+            }`}
+          >
+            Request Icon
+          </a>
         </nav>
       </div>
 

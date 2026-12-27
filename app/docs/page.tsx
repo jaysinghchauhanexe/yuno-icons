@@ -457,7 +457,7 @@ export function Example() {
               Figma plugin
             </h2>
             <p className="mt-3" style={{ color: "var(--yuno-text-muted)" }}>
-              Search all 15,098 icons, switch between all 6 styles, and click or
+              Search all 15,099 icons, switch between all 6 styles, and click or
               drag-and-drop icons directly onto your Figma or FigJam canvas.
               Coming soon to the Figma Community.
             </p>
