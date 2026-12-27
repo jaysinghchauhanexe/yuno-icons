@@ -87,11 +87,12 @@ export default function Home() {
           isDarkMode={isDarkMode}
           onToggleTheme={toggleTheme}
           githubStars={githubStars}
+          inHero
         />
 
         {/* Hero Center Content */}
-        <div className="relative z-10 flex flex-col items-center px-6 pb-20 pt-14 text-center sm:pb-24 sm:pt-16">
-          <div className="frozen-glass mb-5 inline-flex items-center gap-2 rounded-[8px] p-1 pr-2.5">
+        <div className="relative z-10 flex flex-col items-center px-5 pb-14 pt-12 text-center sm:px-6 sm:pb-24 sm:pt-16">
+          <div className="frozen-glass mb-4 inline-flex items-center gap-2 rounded-[8px] p-1 pr-2.5 sm:mb-5">
             <YunoLogo size="sm" />
             <span
               className={`text-[11px] font-semibold tracking-[0.01em] ${
@@ -104,30 +105,47 @@ export default function Home() {
 
           <h1
             aria-label="The only tool you will ever need for your icons"
-            className={`max-w-[680px] font-serif text-[36px] font-normal leading-[1.12] tracking-[-0.015em] sm:text-[46px] ${
+            className={`max-w-[680px] text-balance font-serif text-[28px] font-normal leading-[1.16] tracking-[-0.015em] sm:text-[42px] md:text-[46px] ${
               isDarkMode ? "text-[#faf6f3]" : "text-[#171717]"
             }`}
           >
-            {["The only tool you will ever", "need for your icons"].map(
-              (line, lineIdx) => {
-                const lineOffset = lineIdx === 0 ? 0 : 28;
-                return (
-                  <span key={line} aria-hidden="true" className="block">
-                    {Array.from(line).map((char, charIdx) => (
-                      <span
-                        key={`${lineIdx}-${charIdx}`}
-                        className="hero-letter"
-                        style={{
-                          animationDelay: `${(lineOffset + charIdx) * 19}ms`,
-                        }}
-                      >
-                        {char === " " ? "\u00A0" : char}
-                      </span>
-                    ))}
-                  </span>
-                );
-              }
-            )}
+            {(() => {
+              let charCursor = 0;
+              const line1 = "The only tool you will ever".split(" ");
+              const line2 = "need for your icons".split(" ");
+              const renderWords = (words: string[], prefix: string) =>
+                words.map((word, wordIdx) => {
+                  const wordStart = charCursor;
+                  charCursor += word.length + 1;
+                  return (
+                    <span
+                      key={`${prefix}-${wordIdx}`}
+                      className="inline-block whitespace-nowrap"
+                    >
+                      {Array.from(word).map((char, charIdx) => (
+                        <span
+                          key={`${prefix}-${wordIdx}-${charIdx}`}
+                          className="hero-letter"
+                          style={{
+                            animationDelay: `${(wordStart + charIdx) * 19}ms`,
+                          }}
+                        >
+                          {char}
+                        </span>
+                      ))}
+                      {wordIdx < words.length - 1 ? "\u00A0" : null}
+                    </span>
+                  );
+                });
+              return (
+                <>
+                  {renderWords(line1, "l1")}
+                  <br className="hidden sm:block" />
+                  <span className="sm:hidden">{"\u00A0"}</span>
+                  {renderWords(line2, "l2")}
+                </>
+              );
+            })()}
           </h1>
 
           {/* Install command pill (entire field is clickable to copy) */}
@@ -137,14 +155,14 @@ export default function Home() {
             whileTap={{ scale: 0.97 }}
             transition={HAPTIC_SPRING}
             aria-label="Copy install command"
-            className={`mt-8 inline-flex cursor-pointer items-center gap-3 rounded-[12px] border py-1.5 pl-4 pr-1.5 backdrop-blur-md transition ${
+            className={`mt-6 inline-flex max-w-full cursor-pointer items-center gap-2.5 rounded-[12px] border py-1.5 pl-3.5 pr-1.5 backdrop-blur-md transition sm:mt-8 sm:gap-3 sm:pl-4 ${
               isDarkMode
                 ? "border-white/20 bg-white/10 hover:border-white/35 hover:bg-white/15"
                 : "border-black/10 bg-white/75 shadow-[0_4px_16px_rgba(242,86,29,0.08)] hover:border-black/20 hover:bg-white"
             }`}
           >
             <code
-              className={`font-mono text-[13px] sm:text-[14px] ${
+              className={`font-mono text-[12px] sm:text-[14px] ${
                 isDarkMode ? "text-white/95" : "text-[#171717]"
               }`}
             >

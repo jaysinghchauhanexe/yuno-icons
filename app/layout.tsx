@@ -42,14 +42,14 @@ export const metadata: Metadata = {
     title: "Yuno icons — 15,098 Consistent Icons & 6 Signature Styles",
     description:
       "One consistent icon system with 15,098 normalized 24px icons, smart intent search, 6 signature styles, a tree-shakable npm package, and a Figma plugin.",
-    images: [{ url: "/hero-bg.jpg", width: 1200, height: 630, alt: "Yuno icons" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Yuno icons — 15,000+ consistent 24px icons" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Yuno icons — 15,098 Consistent Icons & 6 Signature Styles",
     description:
       "Browse, customize, copy SVG/PNG/JSX, or install via npm add yuno-icons.",
-    images: ["/hero-bg.jpg"],
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
