@@ -576,6 +576,7 @@ const INTENT_PHRASES: Record<string, string[]> = {
   folder: ["folder", "folder open", "archive", "directory"],
   chart: ["chart", "chart bar", "chart line", "chart pie", "graph", "analytics", "trending up"],
   graph: ["graph", "chart", "chart line", "chart bar", "trending up", "analytics"],
+  yuno: ["yuno", "yuno logo", "logo"],
 };
 
 // Simple 1-word synonym map for additional coverage.
