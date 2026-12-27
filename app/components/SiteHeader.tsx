@@ -62,7 +62,7 @@ export function SiteHeader({
             Documentation
           </Link>
           <a
-            href="https://github.com/jaysinghchauhanexe/yuno-icons/issues/new?template=icon-request.yml"
+            href="https://github.com/jaysinghchauhanexe/yuno-icons/issues/new?template=icon-request.yml&labels=icon-request"
             target="_blank"
             rel="noopener noreferrer"
             className={`transition ${

@@ -1,7 +1,7 @@
 "use client";
 
-import { memo, useEffect, useMemo, useState } from "react";
-import { fetchIconSvg } from "../utils/iconHub";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { fetchIconSvg, getCachedIconSvg } from "../utils/iconHub";
 import type { IconStyleId } from "./StyledIconBadge";
 
 const PASTEL_GRADIENTS = [
@@ -57,9 +57,34 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
   isDarkMode = true,
   label,
 }: RemoteIconBadgeProps) {
-  const [rawSvg, setRawSvg] = useState<string | null>(null);
+  const [rawSvg, setRawSvg] = useState<string | null>(() =>
+    getCachedIconSvg(iconId)
+  );
+  const [inView, setInView] = useState(() => Boolean(getCachedIconSvg(iconId)));
+  const hostRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    if (rawSvg || inView) return;
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [inView]);
+
+  useEffect(() => {
+    if (rawSvg || !inView) return;
     let active = true;
     fetchIconSvg(iconId).then((svg) => {
       if (active) setRawSvg(svg);
@@ -67,7 +92,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
     return () => {
       active = false;
     };
-  }, [iconId]);
+  }, [iconId, inView, rawSvg]);
 
   const sizeSpec = SIZE_MAP[customIconSize];
   const dynamicBox = Math.round(customIconSize * 2.15);
@@ -113,7 +138,10 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
 
   if (label !== undefined && !svgHtml) {
     return (
-      <span className="flex flex-col items-center justify-center gap-3">
+      <span
+        ref={hostRef}
+        className="flex flex-col items-center justify-center gap-3"
+      >
         <span
           aria-hidden="true"
           className={`h-[44px] w-[44px] animate-pulse rounded-[12px] ${
@@ -154,6 +182,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
         styleId === "chrome" || (styleId !== "plain" && !isDarkMode);
       return (
         <span
+          ref={hostRef}
           aria-hidden="true"
           className={`relative z-10 animate-pulse rounded-[6px] ${
             isLightSurface ? "bg-black/15" : "bg-white/20"

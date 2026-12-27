@@ -5,10 +5,10 @@ export interface IconSearchResult {
 
 const svgCache = new Map<string, string>();
 const pendingNames = new Map<string, Array<(svg: string | null) => void>>();
-let batchTimer: ReturnType<typeof setTimeout> | null = null;
+let batchScheduled = false;
 
 async function flushBatch() {
-  batchTimer = null;
+  batchScheduled = false;
   const snapshot = new Map(pendingNames);
   pendingNames.clear();
 
@@ -91,6 +91,28 @@ export async function searchIcons(
   };
 }
 
+export function getCachedIconSvg(iconId: string): string | null {
+  return svgCache.get(iconId) ?? null;
+}
+
+export async function prefetchIconSvgs(names: string[]): Promise<void> {
+  const missing = names.filter((n) => !svgCache.has(n)).slice(0, 100);
+  if (missing.length === 0) return;
+  try {
+    const res = await fetch(
+      `/api/icons?names=${missing.map(encodeURIComponent).join(",")}`
+    );
+    if (!res.ok) return;
+    const data = (await res.json()) as { icons?: Record<string, string> };
+    for (const name of missing) {
+      const svg = data.icons?.[name];
+      if (svg) svgCache.set(name, svg);
+    }
+  } catch {
+    // Ignore prefetch failure
+  }
+}
+
 export function fetchIconSvg(iconId: string): Promise<string | null> {
   const cached = svgCache.get(iconId);
   if (cached) return Promise.resolve(cached);
@@ -103,8 +125,9 @@ export function fetchIconSvg(iconId: string): Promise<string | null> {
     }
     waiters.push(resolve);
 
-    if (!batchTimer) {
-      batchTimer = setTimeout(flushBatch, 16);
+    if (!batchScheduled) {
+      batchScheduled = true;
+      queueMicrotask(flushBatch);
     }
   });
 }

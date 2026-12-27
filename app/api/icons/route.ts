@@ -27,7 +27,7 @@ function loadGeneratedIcons(): {
   const list: ParsedIcon[] = [];
 
   const regex =
-    /export const (\w+) = createYunoIcon\("\1", "([^"]+)", `([\s\S]*?)`\);/g;
+    /export const (\w+) = createYunoIcon\(\s*"\1",\s*"([^"]+)",\s*`([\s\S]*?)`,?\s*\);/g;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(content)) !== null) {
     const [, name, viewBox, rawBody] = match;
@@ -49,6 +49,11 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
+const CACHE_HEADERS = {
+  ...CORS_HEADERS,
+  "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+};
+
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
 }
@@ -68,14 +73,14 @@ export async function GET(request: Request) {
         icons[name] = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${item.viewBox}">${item.body}</svg>`;
       }
     }
-    return NextResponse.json({ icons }, { headers: CORS_HEADERS });
+    return NextResponse.json({ icons }, { headers: CACHE_HEADERS });
   }
 
   const query = searchParams.get("query")?.trim();
   if (query) {
     const limit = Number(searchParams.get("limit") ?? 300);
     const result = searchParsedIcons(list, query, limit);
-    return NextResponse.json(result, { headers: CORS_HEADERS });
+    return NextResponse.json(result, { headers: CACHE_HEADERS });
   }
 
   return NextResponse.json(
@@ -83,6 +88,6 @@ export async function GET(request: Request) {
       total: list.length,
       names: list.map((i) => i.name),
     },
-    { headers: CORS_HEADERS }
+    { headers: list.length > 0 ? CACHE_HEADERS : CORS_HEADERS }
   );
 }
