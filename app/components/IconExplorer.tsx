@@ -911,7 +911,7 @@ export function IconExplorer({
                       return (
                         <div
                           key={iconId}
-                          className={`group relative flex h-[126px] flex-col items-center justify-center gap-3 rounded-[10px] border px-2 transition ${
+                          className={`group relative flex h-[138px] flex-col items-center justify-center gap-3 rounded-[10px] border px-2 pt-6 transition sm:h-[126px] sm:pt-0 ${
                             isDarkMode
                               ? "border-white/10 bg-[#141414] hover:border-white/25 hover:bg-[#191919]"
                               : "border-black/10 bg-white hover:border-black/25 hover:bg-[#fafafa]"
@@ -945,8 +945,8 @@ export function IconExplorer({
                             </div>
                           </button>
 
-                          {/* Hover actions: Copy SVG, Copy JSX, Download SVG, Download PNG */}
-                          <div className="absolute right-1.5 top-1.5 flex items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                          {/* Hover actions: always visible on mobile, hover-only on desktop */}
+                          <div className="absolute right-1.5 top-1.5 flex items-center gap-1 opacity-100 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100">
                             <button
                               type="button"
                               onClick={() => handleCopyRemoteIcon(iconId, idx)}
@@ -1049,7 +1049,7 @@ export function IconExplorer({
                             return (
                               <div
                                 key={iconId}
-                                className={`group relative flex h-[126px] flex-col items-center justify-center gap-3 rounded-[10px] border px-2 transition ${isDarkMode
+                                className={`group relative flex h-[138px] flex-col items-center justify-center gap-3 rounded-[10px] border px-2 pt-6 transition sm:h-[126px] sm:pt-0 ${isDarkMode
                                     ? "border-white/10 bg-[#141414] hover:border-white/25 hover:bg-[#191919]"
                                     : "border-black/10 bg-white hover:border-black/25 hover:bg-[#fafafa]"
                                   }`}
@@ -1082,8 +1082,8 @@ export function IconExplorer({
                                   </div>
                                 </button>
 
-                                {/* Hover actions: Copy SVG, Copy JSX, Download SVG, Download PNG */}
-                                <div className="absolute right-1.5 top-1.5 flex items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                                {/* Hover actions: always visible on mobile, hover-only on desktop */}
+                                <div className="absolute right-1.5 top-1.5 flex items-center gap-1 opacity-100 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100">
                                   <button
                                     type="button"
                                     onClick={() => handleCopyRemoteIcon(iconId, idx)}
