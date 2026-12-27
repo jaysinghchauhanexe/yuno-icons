@@ -36,6 +36,8 @@ export default function ExplorePage() {
         githubStars={githubStars}
       />
 
+      <h1 className="sr-only">Explore 15,099 Yuno icons</h1>
+
       <IconExplorer
         isDarkMode={isDarkMode}
         onTotalIconsChange={setTotalHubIcons}

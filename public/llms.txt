@@ -1,0 +1,61 @@
+# Yuno icons
+
+> One consistent icon system with 15,099 normalized 24px icons and 6 tree-shakable signature styles — free for web, React, Next.js, and Figma.
+
+Yuno icons unifies 6 free icon collections (`Lu`, `Ta`, `Fe`, `Ic`, `Hi`, `My`) into a single consistent 24×24 grid with smart intent search, live customization (size, stroke width, border radius, variant, color, background color), dual-format clipboard export (vector SVG for Figma/code + 1024px+ PNG for Canva/slides), and a tree-shakable npm package.
+
+## Main Pages
+
+- [Home](https://yuno-icons.vercel.app/): Overview, hero install pill, filters, 6 signature styles, and category-grouped icon hub.
+- [Explore Icons](https://yuno-icons.vercel.app/explore): Distraction-free icon browser with full customization controls and smart intent search.
+- [Documentation](https://yuno-icons.vercel.app/docs): Installation, usage, props reference, styles, keyboard shortcuts, and Figma plugin guide.
+
+## npm Package (`yuno-icons`)
+
+- [npm](https://www.npmjs.com/package/yuno-icons): Tree-shakable ESM/CJS React package with TypeScript declarations and `"sideEffects": false`.
+- Install: `npm add yuno-icons`
+- Usage:
+  ```tsx
+  import { HomeLu, ShoppingCartLu, ArrowLeftLu } from "yuno-icons";
+  import { pastel, obsidian } from "yuno-icons/styles";
+
+  export function Example() {
+    return (
+      <>
+        <ArrowLeftLu />
+        <ShoppingCartLu variant={pastel} />
+        <HomeLu variant={obsidian} size={32} strokeWidth={1.75} />
+      </>
+    );
+  }
+  ```
+
+## 6 Signature Styles
+
+- **Plain** (default): Unboxed normalized 24px vector icon (`currentColor`).
+- **Pastel** (`pastel`): Glossy vertical gradient badge with a 2px concentric inner rim.
+- **Obsidian** (`obsidian`): 145° linear surface with an inner glass circle (dark & light theme aware).
+- **Diamond** (`chrome`): Rotated 4-quadrant diamond SVG with high-contrast glyph.
+- **Spotlight** (`spotlight`): Floating icon above a pixel-grid radial glow.
+- **Metallic** (`metallic`): Conic anodized sheen with soft center scrim.
+
+## Defaults
+
+- **Size:** `24px` (customizable `12–48px`)
+- **Stroke width:** `1.75` (customizable `0.5–4`, step `0.25`)
+- **Border radius:** `12px` (customizable `0–32px`)
+- **Style:** `plain`
+
+## API
+
+- `GET https://yuno-icons.vercel.app/api/icons` — Returns total icon count and names.
+- `GET https://yuno-icons.vercel.app/api/icons?query=<term>&limit=300` — Intent-aware search (word boundaries, UK/US normalization, stemming, domain synonyms, typo fallback).
+- `GET https://yuno-icons.vercel.app/api/icons?names=<csv>` — Returns SVG bodies for requested icon names.
+
+## Links & Contact
+
+- [GitHub Repository](https://github.com/jaysinghchauhanexe/yuno-icons)
+- [Request an Icon](https://github.com/jaysinghchauhanexe/yuno-icons/issues/new?template=icon-request.yml&labels=icon-request)
+- [Author — Jay Singh Chauhan](https://jaysinghchauhan.com)
+- Support: `work@jaysinghchauhan.com`
+- License: MIT
