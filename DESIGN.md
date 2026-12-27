@@ -53,7 +53,8 @@
 ## 3. Layout Widths
 
 - **Hero Banner**: `max-w-[120rem]` (`1920px`), `rounded-[20px]`.
-- **Header & Footer**: `max-w-[100rem]` (`1600px`).
+- **Header**: `max-w-[86.25rem]` (`1380px`).
+- **Footer**: `max-w-[100rem]` (`1600px`).
 - **Main Content (Filters, Styles, Icon Grid)**: `max-w-[86.25rem]` (`1380px`).
 
 ---

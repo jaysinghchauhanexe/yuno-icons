@@ -42,6 +42,7 @@ interface RemoteIconBadgeProps {
   customBgColor?: string | null;
   customRadius?: number;
   isDarkMode?: boolean;
+  label?: string;
 }
 
 export const RemoteIconBadge = memo(function RemoteIconBadge({
@@ -54,6 +55,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
   customBgColor = null,
   customRadius,
   isDarkMode = true,
+  label,
 }: RemoteIconBadgeProps) {
   const [rawSvg, setRawSvg] = useState<string | null>(null);
 
@@ -109,12 +111,57 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
     return { __html: normalized };
   }, [rawSvg, customIconSize, customStrokeWidth]);
 
+  if (label !== undefined && !svgHtml) {
+    return (
+      <span className="flex flex-col items-center justify-center gap-3">
+        <span
+          aria-hidden="true"
+          className={`h-[44px] w-[44px] animate-pulse rounded-[12px] ${
+            isDarkMode ? "bg-white/10" : "bg-black/10"
+          }`}
+        />
+        <span
+          aria-hidden="true"
+          className={`h-2.5 w-14 animate-pulse rounded ${
+            isDarkMode ? "bg-white/10" : "bg-black/10"
+          }`}
+        />
+      </span>
+    );
+  }
+
+  const wrapWithLabel = (badge: React.ReactNode) => {
+    if (label === undefined) return badge;
+    return (
+      <span className="flex flex-col items-center justify-center gap-3">
+        {badge}
+        <span
+          className={`max-w-[120px] truncate text-[10px] transition ${
+            isDarkMode
+              ? "text-white/35 group-hover:text-white/65"
+              : "text-black/45 group-hover:text-black/75"
+          }`}
+        >
+          {label}
+        </span>
+      </span>
+    );
+  };
+
   const renderGlyph = (color: string) => {
     if (!svgHtml) {
+      const isLightSurface =
+        styleId === "chrome" || (styleId !== "plain" && !isDarkMode);
       return (
         <span
-          className="relative z-10 rounded bg-white/10"
-          style={{ width: customIconSize, height: customIconSize }}
+          aria-hidden="true"
+          className={`relative z-10 animate-pulse rounded-[6px] ${
+            isLightSurface ? "bg-black/15" : "bg-white/20"
+          }`}
+          style={{
+            width: Math.round(customIconSize * 0.8),
+            height: Math.round(customIconSize * 0.8),
+          }}
         />
       );
     }
@@ -128,7 +175,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
   };
 
   if (styleId === "plain") {
-    return (
+    return wrapWithLabel(
       <span className={`relative inline-flex shrink-0 items-center justify-center ${boxSize}`}>
         {renderGlyph(liveIconColor)}
       </span>
@@ -137,7 +184,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
 
   if (styleId === "pastel") {
     const gradient = PASTEL_GRADIENTS[colorIndex % PASTEL_GRADIENTS.length];
-    return (
+    return wrapWithLabel(
       <span
         className={`relative inline-flex shrink-0 items-center justify-center border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_2px_6px_rgba(0,0,0,0.14)] ${boxSize} ${
           hasCustomBg ? "" : gradient
@@ -169,6 +216,8 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
       ? `color-mix(in srgb, ${bgTint} 8%, #ffffff)`
       : palette.base;
     const uid = `rcr-${iconId.replace(/[^a-z0-9]/gi, "")}-${colorIndex}`;
+    const svgRx = Math.min(85, Math.max(0, (effectiveOuterRadius / dynamicBox) * 170));
+    const innerSvgRx = Math.max(0, svgRx - 1.75);
     const stops = (
       <>
         <stop offset="0" style={{ stopColor: activeHex }} stopOpacity="0.06" />
@@ -188,7 +237,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
       >
         <svg viewBox="0 0 170 170" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
           <defs>
-            <clipPath id={`${uid}-shape`}><rect width="170" height="170" rx="34.5" /></clipPath>
+            <clipPath id={`${uid}-shape`}><rect width="170" height="170" rx={svgRx} /></clipPath>
             <linearGradient id={`${uid}-br`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0.5" y2="0.5">{stops}</linearGradient>
             <linearGradient id={`${uid}-bl`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-0.5" y2="0.5">{stops}</linearGradient>
             <linearGradient id={`${uid}-tl`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-0.5" y2="-0.5">{stops}</linearGradient>
@@ -203,7 +252,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
               <rect x="0" y="-3" width="3" height="3" fill={`url(#${uid}-tr)`} />
             </g>
           </g>
-          <rect x="1.75" y="1.75" width="166.5" height="166.5" rx="32.75" fill="none" stroke="#fff" strokeOpacity="0.29" strokeWidth="3.5" />
+          <rect x="1.75" y="1.75" width="166.5" height="166.5" rx={innerSvgRx} fill="none" stroke="#fff" strokeOpacity="0.29" strokeWidth="3.5" />
         </svg>
         {renderGlyph(palette.icon)}
       </span>
@@ -216,7 +265,13 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
         className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${boxSize}`}
         style={radiusStyle}
       >
-        <span className={`pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden rounded-b-[13px] ${gridHClass}`}>
+        <span
+          className={`pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden ${gridHClass}`}
+          style={{
+            borderBottomLeftRadius: `${effectiveOuterRadius}px`,
+            borderBottomRightRadius: `${effectiveOuterRadius}px`,
+          }}
+        >
           <span
             className="absolute inset-0"
             style={{
@@ -268,7 +323,7 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
   }
 
   // Obsidian
-  return (
+  return wrapWithLabel(
     <span
       className={`relative inline-flex shrink-0 items-center justify-center ${boxSize}`}
       style={{

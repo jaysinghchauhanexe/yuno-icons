@@ -13,47 +13,62 @@ async function flushBatch() {
   pendingNames.clear();
 
   const names = Array.from(snapshot.keys());
-  for (let i = 0; i < names.length; i += 60) {
-    const chunk = names.slice(i, i + 60);
-    try {
-      const res = await fetch(
-        `/api/icons?names=${chunk.map(encodeURIComponent).join(",")}`
-      );
-      if (!res.ok) throw new Error("Batch failed");
-      const data = (await res.json()) as { icons?: Record<string, string> };
-      for (const name of chunk) {
-        const svg = data.icons?.[name] ?? null;
-        if (svg) svgCache.set(name, svg);
-        snapshot.get(name)?.forEach((resolve) => resolve(svg));
-      }
-    } catch {
-      for (const name of chunk) {
-        snapshot.get(name)?.forEach((resolve) => resolve(null));
-      }
-    }
+  const chunks: string[][] = [];
+  for (let i = 0; i < names.length; i += 100) {
+    chunks.push(names.slice(i, i + 100));
   }
+
+  await Promise.all(
+    chunks.map(async (chunk) => {
+      try {
+        const res = await fetch(
+          `/api/icons?names=${chunk.map(encodeURIComponent).join(",")}`
+        );
+        if (!res.ok) throw new Error("Batch failed");
+        const data = (await res.json()) as { icons?: Record<string, string> };
+        for (const name of chunk) {
+          const svg = data.icons?.[name] ?? null;
+          if (svg) svgCache.set(name, svg);
+          snapshot.get(name)?.forEach((resolve) => resolve(svg));
+        }
+      } catch {
+        for (const name of chunk) {
+          snapshot.get(name)?.forEach((resolve) => resolve(null));
+        }
+      }
+    })
+  );
+}
+
+let metaPromise: Promise<{ total: number; names: string[] } | null> | null = null;
+
+function fetchHubMeta(): Promise<{ total: number; names: string[] } | null> {
+  if (!metaPromise) {
+    metaPromise = fetch("/api/icons")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { total?: number; names?: string[] } | null) => {
+        if (!data) return null;
+        return {
+          total: typeof data.total === "number" ? data.total : 0,
+          names: Array.isArray(data.names) ? data.names : [],
+        };
+      })
+      .catch(() => {
+        metaPromise = null;
+        return null;
+      });
+  }
+  return metaPromise;
 }
 
 export async function fetchTotalFreeIcons(): Promise<number | null> {
-  try {
-    const res = await fetch("/api/icons");
-    if (!res.ok) return null;
-    const data = (await res.json()) as { total?: number };
-    return typeof data.total === "number" ? data.total : null;
-  } catch {
-    return null;
-  }
+  const meta = await fetchHubMeta();
+  return meta ? meta.total : null;
 }
 
 export async function fetchAllHubIconIds(): Promise<string[]> {
-  try {
-    const res = await fetch("/api/icons");
-    if (!res.ok) return [];
-    const data = (await res.json()) as { names?: string[] };
-    return Array.isArray(data.names) ? data.names : [];
-  } catch {
-    return [];
-  }
+  const meta = await fetchHubMeta();
+  return meta ? meta.names : [];
 }
 
 export async function searchIcons(

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiCheck } from "react-icons/fi";
+import { FiCheck, FiRotateCcw } from "react-icons/fi";
 import { TbColorPicker } from "react-icons/tb";
 
 const PRESET_COLORS = [
@@ -492,6 +492,24 @@ export function ColorPickerPopover({
                 className="w-full bg-transparent font-mono text-[12px] lining-nums tabular-nums focus:outline-none"
                 style={{ color: "var(--yuno-text)" }}
               />
+              <button
+                type="button"
+                onClick={() => {
+                  setLiveCss(null);
+                  if (onReset) {
+                    onReset();
+                  } else {
+                    setHsv(hexToHsv("#ffffff"));
+                    emitColor("#ffffff", true);
+                  }
+                }}
+                title="Reset to default"
+                aria-label={`Reset ${label.toLowerCase()} to default`}
+                className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] transition hover:opacity-100"
+                style={{ color: "var(--yuno-text-subtle)" }}
+              >
+                <FiRotateCcw size={12} />
+              </button>
             </div>
           </motion.div>
         )}
