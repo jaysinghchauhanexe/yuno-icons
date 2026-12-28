@@ -74,7 +74,8 @@ const STYLE_PREVIEW_ICONS: IconType[] = [
 type CategoryType = "All" | IconCategory;
 type LibraryFilterMode = "all" | "consistent";
 
-const PACK_PRIORITY = ["Lu", "Ta", "Fe", "Hi", "Ic", "My"] as const;
+const OUTLINE_PACK_PRIORITY = ["Lu", "Ta", "Fe", "Hi", "Ic", "My"] as const;
+const FILLED_PACK_PRIORITY = ["Ta", "My", "Hi", "Ic", "Lu"] as const;
 const PACK_LABELS: Record<string, string> = {
   Lu: "Lucide",
   Ta: "Tabler",
@@ -261,9 +262,41 @@ export function IconExplorer({
   const categoryRef = useRef<HTMLDivElement>(null);
   const activeRemoteSource = query.trim() ? remoteIcons : defaultHubIcons;
 
+  const { filteredPool, activeConsistentPack } = useMemo(() => {
+    const byVariant = activeRemoteSource.filter((iconId) => {
+      const isItemFilled = /(Fill|Filled|Solid)(?:Lu|Ta|Fe|Ic|Hi|My)?$/.test(
+        iconId
+      );
+      return isFilled === isItemFilled;
+    });
+
+    if (libraryMode === "all") {
+      return { filteredPool: byVariant, activeConsistentPack: null };
+    }
+
+    // Consistent mode: pick the highest-priority pack for the active variant
+    // (Outline: Lucide first; Filled: Tabler first since Lucide has only 1 filled-named icon).
+    const priority = isFilled ? FILLED_PACK_PRIORITY : OUTLINE_PACK_PRIORITY;
+    for (const pack of priority) {
+      const matches = byVariant.filter((iconId) => getIconPack(iconId) === pack);
+      if (matches.length > 0) {
+        const yunoBrand =
+          pack === priority[0]
+            ? byVariant.filter((iconId) => iconId === "YunoLogo")
+            : [];
+        return {
+          filteredPool: [...yunoBrand, ...matches],
+          activeConsistentPack: pack,
+        };
+      }
+    }
+
+    return { filteredPool: byVariant, activeConsistentPack: null };
+  }, [activeRemoteSource, isFilled, libraryMode]);
+
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryType, number> = {
-      All: activeRemoteSource.length,
+      All: filteredPool.length,
       Interface: 0,
       Arrows: 0,
       Commerce: 0,
@@ -279,11 +312,11 @@ export function IconExplorer({
       Shapes: 0,
       "Brand & Social": 0,
     };
-    for (const iconId of activeRemoteSource) {
+    for (const iconId of filteredPool) {
       counts[inferCategory(iconId)] += 1;
     }
     return counts;
-  }, [activeRemoteSource]);
+  }, [filteredPool]);
 
   const handleIconColorChange = useCallback((next: string) => {
     startTransition(() => setIconColor(next));
@@ -303,38 +336,10 @@ export function IconExplorer({
       ? "#171717"
       : iconColor;
 
-  const { filteredRemoteIcons, activeConsistentPack } = useMemo(() => {
-    const base = activeRemoteSource.filter((iconId) => {
-      const isItemFilled = /(Fill|Filled|Solid)(?:Lu|Ta|Fe|Ic|Hi|My)?$/.test(
-        iconId
-      );
-      if (isFilled !== isItemFilled) return false;
-      if (category !== "All" && inferCategory(iconId) !== category) return false;
-      return true;
-    });
-
-    if (libraryMode === "all") {
-      return { filteredRemoteIcons: base, activeConsistentPack: null };
-    }
-
-    // Consistent mode: pick the highest-priority pack that has matching icons.
-    // Falls back down PACK_PRIORITY when the preferred pack has no results.
-    for (const pack of PACK_PRIORITY) {
-      const matches = base.filter((iconId) => getIconPack(iconId) === pack);
-      if (matches.length > 0) {
-        const yunoBrand =
-          pack === PACK_PRIORITY[0]
-            ? base.filter((iconId) => iconId === "YunoLogo")
-            : [];
-        return {
-          filteredRemoteIcons: [...yunoBrand, ...matches],
-          activeConsistentPack: pack,
-        };
-      }
-    }
-
-    return { filteredRemoteIcons: base, activeConsistentPack: null };
-  }, [activeRemoteSource, isFilled, category, libraryMode]);
+  const filteredRemoteIcons = useMemo(() => {
+    if (category === "All") return filteredPool;
+    return filteredPool.filter((iconId) => inferCategory(iconId) === category);
+  }, [filteredPool, category]);
 
   const groupedRemoteIcons = useMemo(() => {
     const bucket = new Map<IconCategory, string[]>();
@@ -561,9 +566,13 @@ export function IconExplorer({
                     >
                       <span>{cat}</span>
                       <span className="flex items-center gap-1.5 text-[11px] text-white/40">
-                        {cat === "All" && totalHubIcons > 0
-                          ? totalHubIcons.toLocaleString()
-                          : categoryCounts[cat].toLocaleString()}
+                        {(cat === "All" &&
+                        activeRemoteSource.length === 0 &&
+                        !query.trim() &&
+                        totalHubIcons > 0
+                          ? totalHubIcons
+                          : categoryCounts[cat]
+                        ).toLocaleString()}
                         {category === cat && <FiCheck size={12} className="text-white" />}
                       </span>
                     </button>
@@ -710,8 +719,8 @@ export function IconExplorer({
             </>
           )}
 
-          {/* Search input with Cmd+K */}
-          <div className="ml-auto flex min-w-[150px] flex-1 items-center gap-2 rounded-[9px] border border-white/10 bg-[#1a1a1a] px-3 py-1.5 transition focus-within:border-white/30 sm:max-w-[210px]">
+          {/* Search input with Cmd+K (dedicated full-width second row) */}
+          <div className="flex w-full basis-full items-center gap-2.5 rounded-[9px] border border-white/10 bg-[#1a1a1a] px-3.5 py-2 transition focus-within:border-white/30">
             <FiSearch size={14} className="shrink-0 text-white/45" />
             <input
               ref={searchInputRef}
@@ -722,7 +731,7 @@ export function IconExplorer({
                 setQuery(val);
                 if (val.trim()) setStylesCollapsed(true);
               }}
-              placeholder="Search..."
+              placeholder="Search any icon..."
               aria-label="Search icons"
               className="w-full bg-transparent text-[13px] text-white placeholder:text-white/45 focus:outline-none"
             />
@@ -997,7 +1006,10 @@ export function IconExplorer({
                         }`}
                       >
                         {PACK_LABELS[activeConsistentPack] ?? activeConsistentPack}
-                        {activeConsistentPack !== PACK_PRIORITY[0] ? " · fallback" : ""}
+                        {activeConsistentPack !==
+                        (isFilled ? FILLED_PACK_PRIORITY[0] : OUTLINE_PACK_PRIORITY[0])
+                          ? " · fallback"
+                          : ""}
                       </span>
                     )}
                   </h3>

@@ -129,10 +129,16 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
 
   const svgHtml = useMemo(() => {
     if (!rawSvg) return null;
-    const normalized = rawSvg
+    const isFilledSvg = /stroke="none"/i.test(rawSvg);
+    let normalized = rawSvg
       .replace(/width="[^"]*"/i, `width="${customIconSize}"`)
-      .replace(/height="[^"]*"/i, `height="${customIconSize}"`)
-      .replace(/stroke-width="[^"]*"/gi, `stroke-width="${customStrokeWidth}"`);
+      .replace(/height="[^"]*"/i, `height="${customIconSize}"`);
+    if (!isFilledSvg) {
+      normalized = normalized.replace(
+        /stroke-width="[^"]*"/gi,
+        `stroke-width="${customStrokeWidth}"`
+      );
+    }
     return { __html: normalized };
   }, [rawSvg, customIconSize, customStrokeWidth]);
 

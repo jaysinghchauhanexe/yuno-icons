@@ -7,6 +7,10 @@ export function createYunoIcon(
 ) {
   // Strip baked-in per-pack stroke-width so the root strokeWidth prop applies uniformly
   const normalizedBody = body.replace(/\s*stroke-width="[^"]*"/gi, "");
+  const isFilled =
+    /(Fill|Filled|Solid)(?:Lu|Ta|Fe|Ic|Hi|My)?$/.test(displayName) ||
+    (normalizedBody.includes('fill="currentColor"') &&
+      !normalizedBody.includes('stroke="currentColor"'));
 
   function YunoIcon({
     variant,
@@ -19,7 +23,18 @@ export function createYunoIcon(
     colorIndex = 0,
     className,
   }: YunoIconProps) {
-    const glyph = (
+    const glyph = isFilled ? (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={size}
+        height={size}
+        viewBox={viewBox}
+        fill={color}
+        stroke="none"
+        className={className}
+        dangerouslySetInnerHTML={{ __html: normalizedBody }}
+      />
+    ) : (
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width={size}
