@@ -72,6 +72,22 @@ const STYLE_PREVIEW_ICONS: IconType[] = [
 ];
 
 type CategoryType = "All" | IconCategory;
+type LibraryFilterMode = "all" | "consistent";
+
+const PACK_PRIORITY = ["Lu", "Ta", "Fe", "Hi", "Ic", "My"] as const;
+const PACK_LABELS: Record<string, string> = {
+  Lu: "Lucide",
+  Ta: "Tabler",
+  Fe: "Feather",
+  Hi: "Heroicons",
+  Ic: "Iconoir",
+  My: "Mynaui",
+};
+
+function getIconPack(iconId: string): string | null {
+  const match = iconId.match(/(Lu|Ta|Fe|Hi|Ic|My)$/);
+  return match ? match[1] : null;
+}
 
 const STYLE_OPTIONS: { id: IconStyleId; name: string }[] = [
   { id: "plain", name: "Plain" },
@@ -112,6 +128,7 @@ export function IconExplorer({
   const [bgColor, setBgColor] = useState<string | null>(null);
   const [borderRadius, setBorderRadius] = useState<number>(12);
   const [isFilled, setIsFilled] = useState(false);
+  const [libraryMode, setLibraryMode] = useState<LibraryFilterMode>("all");
   const [prefsLoaded, setPrefsLoaded] = useState(false);
 
   const PREFS_KEY = "yuno-icons-prefs-v1";
@@ -130,6 +147,7 @@ export function IconExplorer({
           bgColor: string | null;
           borderRadius: number;
           isFilled: boolean;
+          libraryMode: LibraryFilterMode;
           isDarkMode: boolean;
         }>;
         if (saved.selectedStyle) setSelectedStyle(saved.selectedStyle);
@@ -142,6 +160,9 @@ export function IconExplorer({
         }
         if (typeof saved.borderRadius === "number") setBorderRadius(saved.borderRadius);
         if (typeof saved.isFilled === "boolean") setIsFilled(saved.isFilled);
+        if (saved.libraryMode === "all" || saved.libraryMode === "consistent") {
+          setLibraryMode(saved.libraryMode);
+        }
       }
     } catch {
       // Ignore corrupt storage
@@ -168,6 +189,7 @@ export function IconExplorer({
           bgColor,
           borderRadius,
           isFilled,
+          libraryMode,
         })
       );
     } catch {
@@ -183,6 +205,7 @@ export function IconExplorer({
     bgColor,
     borderRadius,
     isFilled,
+    libraryMode,
     ]);
 
   const hasCustomFilters =
@@ -192,6 +215,7 @@ export function IconExplorer({
     strokeWidth !== 1.75 ||
     borderRadius !== 12 ||
     isFilled !== false ||
+    libraryMode !== "all" ||
     iconColor.toLowerCase() !== "#ffffff" ||
     bgColor !== null;
 
@@ -202,6 +226,7 @@ export function IconExplorer({
     setStrokeWidth(1.75);
     setBorderRadius(12);
     setIsFilled(false);
+    setLibraryMode("all");
     setIconColor("#ffffff");
     setBgColor(null);
     if (typeof document !== "undefined") {
@@ -278,8 +303,8 @@ export function IconExplorer({
       ? "#171717"
       : iconColor;
 
-  const filteredRemoteIcons = useMemo(() => {
-    return activeRemoteSource.filter((iconId) => {
+  const { filteredRemoteIcons, activeConsistentPack } = useMemo(() => {
+    const base = activeRemoteSource.filter((iconId) => {
       const isItemFilled = /(Fill|Filled|Solid)(?:Lu|Ta|Fe|Ic|Hi|My)?$/.test(
         iconId
       );
@@ -287,7 +312,29 @@ export function IconExplorer({
       if (category !== "All" && inferCategory(iconId) !== category) return false;
       return true;
     });
-  }, [activeRemoteSource, isFilled, category]);
+
+    if (libraryMode === "all") {
+      return { filteredRemoteIcons: base, activeConsistentPack: null };
+    }
+
+    // Consistent mode: pick the highest-priority pack that has matching icons.
+    // Falls back down PACK_PRIORITY when the preferred pack has no results.
+    for (const pack of PACK_PRIORITY) {
+      const matches = base.filter((iconId) => getIconPack(iconId) === pack);
+      if (matches.length > 0) {
+        const yunoBrand =
+          pack === PACK_PRIORITY[0]
+            ? base.filter((iconId) => iconId === "YunoLogo")
+            : [];
+        return {
+          filteredRemoteIcons: [...yunoBrand, ...matches],
+          activeConsistentPack: pack,
+        };
+      }
+    }
+
+    return { filteredRemoteIcons: base, activeConsistentPack: null };
+  }, [activeRemoteSource, isFilled, category, libraryMode]);
 
   const groupedRemoteIcons = useMemo(() => {
     const bucket = new Map<IconCategory, string[]>();
@@ -579,6 +626,38 @@ export function IconExplorer({
             </div>
           </div>
 
+          {/* All / Consistent Library Filter */}
+          <span className="hidden h-5 w-px bg-white/10 sm:block" />
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-medium tracking-wider text-white/40 uppercase">
+              Library
+            </span>
+            <div
+              className="flex items-center rounded-[8px] border border-white/10 bg-[#1a1a1a] p-0.5"
+              title="All shows all 6 libraries. Consistent shows one primary library (Lucide) and falls back down priority order only when a search has no match."
+            >
+              {(["all", "consistent"] as const).map((mode) => {
+                const active = libraryMode === mode;
+                return (
+                  <motion.button
+                    key={mode}
+                    type="button"
+                    whileTap={{ scale: 0.92 }}
+                    transition={HAPTIC_SPRING}
+                    onClick={() => setLibraryMode(mode)}
+                    className={`cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition ${
+                      active
+                        ? "bg-white text-[#101010]"
+                        : "text-white/60 hover:text-white"
+                    }`}
+                  >
+                    {mode === "all" ? "All" : "Consistent"}
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Icon Color */}
           <span className="hidden h-5 w-px bg-white/10 sm:block" />
           <ColorPickerPopover
@@ -736,7 +815,12 @@ export function IconExplorer({
                     }}
                   />
                 </span>
-                <span className="relative z-10">{totalHubIcons.toLocaleString()}</span>
+                <span className="relative z-10">
+                  {(activeRemoteSource.length > 0 || query.trim()
+                    ? filteredRemoteIcons.length
+                    : totalHubIcons
+                  ).toLocaleString()}
+                </span>
               </span>
               <span>icons</span>
             </h2>
@@ -904,6 +988,18 @@ export function IconExplorer({
                     <span>
                       {filteredRemoteIcons.length === 1 ? "result" : "results"} for &ldquo;{query.trim()}&rdquo;
                     </span>
+                    {libraryMode === "consistent" && activeConsistentPack && (
+                      <span
+                        className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-normal ${
+                          isDarkMode
+                            ? "border-white/15 bg-white/[0.06] text-white/70"
+                            : "border-black/10 bg-black/[0.04] text-[#171717]/70"
+                        }`}
+                      >
+                        {PACK_LABELS[activeConsistentPack] ?? activeConsistentPack}
+                        {activeConsistentPack !== PACK_PRIORITY[0] ? " · fallback" : ""}
+                      </span>
+                    )}
                   </h3>
                   <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-6">
                     {visibleIcons.map((iconId, idx) => {

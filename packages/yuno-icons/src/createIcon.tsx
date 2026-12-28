@@ -5,6 +5,9 @@ export function createYunoIcon(
   viewBox: string,
   body: string
 ) {
+  // Strip baked-in per-pack stroke-width so the root strokeWidth prop applies uniformly
+  const normalizedBody = body.replace(/\s*stroke-width="[^"]*"/gi, "");
+
   function YunoIcon({
     variant,
     size = 24,
@@ -28,7 +31,7 @@ export function createYunoIcon(
         strokeLinecap="round"
         strokeLinejoin="round"
         className={className}
-        dangerouslySetInnerHTML={{ __html: body }}
+        dangerouslySetInnerHTML={{ __html: normalizedBody }}
       />
     );
 

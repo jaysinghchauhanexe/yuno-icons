@@ -241,6 +241,54 @@
         flex-shrink: 0;
       }
 
+      .mode-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .mode-label {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--subtle);
+      }
+
+      .mode-toggle {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--input);
+        padding: 2px;
+        gap: 2px;
+      }
+
+      .mode-pill {
+        height: 22px;
+        padding: 0 10px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 120ms, color 120ms;
+      }
+
+      .mode-pill:hover {
+        color: var(--text);
+      }
+
+      .mode-pill.active {
+        background: var(--text);
+        color: var(--bg);
+      }
+
       .style-pill {
         height: 28px;
         min-width: 0;
@@ -410,6 +458,14 @@
         <button class="style-pill" data-style="metallic">Metallic</button>
       </div>
 
+      <div class="mode-bar">
+        <span class="mode-label">Library</span>
+        <div class="mode-toggle" id="modeBar" title="All shows all 6 libraries. Consistent shows Lucide first and falls back down priority order only when a search has no match.">
+          <button class="mode-pill active" data-mode="all">All</button>
+          <button class="mode-pill" data-mode="consistent">Consistent</button>
+        </div>
+      </div>
+
       <div class="status" id="statusText">Click or drag any icon onto canvas</div>
 
       <div class="grid-scroll" id="gridScroll">
@@ -429,9 +485,44 @@
         ["#f9a8d4", "#d946ef"],
       ];
 
+      const PACK_PRIORITY = ["Lu", "Ta", "Fe", "Hi", "Ic", "My"];
+      const PACK_LABELS = {
+        Lu: "Lucide",
+        Ta: "Tabler",
+        Fe: "Feather",
+        Hi: "Heroicons",
+        Ic: "Iconoir",
+        My: "Mynaui",
+      };
+
+      function getIconPack(name) {
+        const m = String(name).match(/(Lu|Ta|Fe|Hi|Ic|My)$/);
+        return m ? m[1] : null;
+      }
+
+      function applyLibraryFilter(names) {
+        if (libraryMode !== "consistent") {
+          return { list: names, activePack: null };
+        }
+        for (const pack of PACK_PRIORITY) {
+          const matches = names.filter((n) => getIconPack(n) === pack);
+          if (matches.length > 0) {
+            const yunoBrand =
+              pack === PACK_PRIORITY[0]
+                ? names.filter((n) => n === "YunoLogo")
+                : [];
+            return { list: [...yunoBrand, ...matches], activePack: pack };
+          }
+        }
+        return { list: names, activePack: null };
+      }
+
       let apiBase = "http://localhost:3000";
       let allNames = [];
+      let rawMatchedNames = [];
       let matchedNames = [];
+      let activeConsistentPack = null;
+      let libraryMode = "all";
       let visibleCount = 60;
       let styleId = "plain";
       const iconSize = 24;
@@ -593,10 +684,20 @@
 
       async function renderGrid(reset = true) {
         const q = searchInput.value.trim();
+        const filtered = applyLibraryFilter(rawMatchedNames);
+        matchedNames = filtered.list;
+        activeConsistentPack = filtered.activePack;
+
+        totalCountEl.textContent = `${matchedNames.length.toLocaleString()} icons`;
+
+        const packNote =
+          libraryMode === "consistent" && activeConsistentPack
+            ? ` · ${PACK_LABELS[activeConsistentPack] || activeConsistentPack}${activeConsistentPack !== PACK_PRIORITY[0] ? " fallback" : ""}`
+            : "";
 
         statusTextEl.textContent = q
-          ? `${matchedNames.length.toLocaleString()} results for "${q}"`
-          : `Click or drag any icon onto canvas`;
+          ? `${matchedNames.length.toLocaleString()} results for "${q}"${packNote}`
+          : `Click or drag any icon onto canvas${packNote}`;
 
         if (matchedNames.length === 0) {
           iconGridEl.innerHTML = "";
@@ -660,6 +761,7 @@
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           allNames = data.names || [];
+          rawMatchedNames = allNames;
           matchedNames = allNames;
           totalCountEl.textContent = `${(data.total || allNames.length).toLocaleString()} icons`;
           await renderGrid();
@@ -675,7 +777,7 @@
         visibleCount = 60;
         clearSearch.style.display = q ? "grid" : "none";
         if (!q) {
-          matchedNames = allNames;
+          rawMatchedNames = allNames;
           await renderGrid();
           return;
         }
@@ -684,7 +786,7 @@
           const res = await fetch(`${apiBase}/api/icons?query=${encodeURIComponent(q)}&limit=300`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          matchedNames = data.icons || [];
+          rawMatchedNames = data.icons || [];
           await renderGrid();
         } catch {
           statusTextEl.textContent = "Search failed — check API URL";
@@ -707,6 +809,17 @@
         if (!btn) return;
         styleId = btn.dataset.style;
         document.querySelectorAll("#stylesBar .style-pill").forEach((el) => {
+          el.classList.toggle("active", el === btn);
+        });
+        renderGrid();
+      });
+
+      document.getElementById("modeBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mode]");
+        if (!btn) return;
+        libraryMode = btn.dataset.mode;
+        visibleCount = 60;
+        document.querySelectorAll("#modeBar .mode-pill").forEach((el) => {
           el.classList.toggle("active", el === btn);
         });
         renderGrid();
