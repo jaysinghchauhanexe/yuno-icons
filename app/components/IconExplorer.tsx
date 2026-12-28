@@ -74,7 +74,7 @@ const STYLE_PREVIEW_ICONS: IconType[] = [
 type CategoryType = "All" | IconCategory;
 type LibraryFilterMode = "all" | "consistent";
 
-const OUTLINE_PACK_PRIORITY = ["Lu", "Ta", "Fe", "Hi", "Ic", "My"] as const;
+const OUTLINE_PACK_PRIORITY = ["Lu", "Ta", "My", "Ic", "Hi", "Fe"] as const;
 const FILLED_PACK_PRIORITY = ["Ta", "My", "Hi", "Ic", "Lu"] as const;
 const PACK_LABELS: Record<string, string> = {
   Lu: "Lucide",
@@ -528,7 +528,10 @@ export function IconExplorer({
                 }`}
             >
               <span>
-                {category === "All" && totalHubIcons > 0
+                {category === "All" &&
+                activeRemoteSource.length === 0 &&
+                !query.trim() &&
+                totalHubIcons > 0
                   ? `All (${totalHubIcons.toLocaleString()})`
                   : `${category} (${categoryCounts[category].toLocaleString()})`}
               </span>
@@ -1006,10 +1009,6 @@ export function IconExplorer({
                         }`}
                       >
                         {PACK_LABELS[activeConsistentPack] ?? activeConsistentPack}
-                        {activeConsistentPack !==
-                        (isFilled ? FILLED_PACK_PRIORITY[0] : OUTLINE_PACK_PRIORITY[0])
-                          ? " · fallback"
-                          : ""}
                       </span>
                     )}
                   </h3>

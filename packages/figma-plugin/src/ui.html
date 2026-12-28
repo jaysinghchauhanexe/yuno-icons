@@ -485,7 +485,7 @@
         ["#f9a8d4", "#d946ef"],
       ];
 
-      const PACK_PRIORITY = ["Lu", "Ta", "Fe", "Hi", "Ic", "My"];
+      const PACK_PRIORITY = ["Lu", "Ta", "My", "Ic", "Hi", "Fe"];
       const PACK_LABELS = {
         Lu: "Lucide",
         Ta: "Tabler",
@@ -692,7 +692,7 @@
 
         const packNote =
           libraryMode === "consistent" && activeConsistentPack
-            ? ` · ${PACK_LABELS[activeConsistentPack] || activeConsistentPack}${activeConsistentPack !== PACK_PRIORITY[0] ? " fallback" : ""}`
+            ? ` · ${PACK_LABELS[activeConsistentPack] || activeConsistentPack}`
             : "";
 
         statusTextEl.textContent = q
