@@ -357,6 +357,72 @@ export const RemoteIconBadge = memo(function RemoteIconBadge({
     );
   }
 
+  if (styleId === "droplet") {
+    const base = hasCustomBg
+      ? isDarkMode
+        ? `color-mix(in srgb, ${bgTint} 78%, #0a0a0c)`
+        : `color-mix(in srgb, ${bgTint} 26%, #f5f5f7)`
+      : isDarkMode
+        ? "#111113"
+        : "#f2f2f5";
+    // Light reflects nearly white off colored glass — subtle tint keeps it cohesive
+    const hi = hasCustomBg
+      ? `color-mix(in srgb, ${bgTint} 16%, #ffffff)`
+      : "#ffffff";
+    const rimShade = hasCustomBg
+      ? `color-mix(in srgb, ${bgTint} 48%, #000000)`
+      : "#000000";
+    const shineTop = hasCustomBg ? 0.34 : 0.18;
+    const shineBot = hasCustomBg ? 0.2 : 0.1;
+    const ringTop = hasCustomBg ? 0.62 : 0.42;
+    const ringBot = hasCustomBg ? 0.32 : 0.2;
+    const dropRad = customRadius !== undefined ? `${customRadius}px` : "9999px";
+    return wrapWithLabel(
+      <span
+        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full ${boxSize}`}
+        style={{
+          ...boxInlineStyle,
+          borderRadius: dropRad,
+          background: isDarkMode
+            ? `radial-gradient(circle at 50% 50%, ${base} 46%, color-mix(in srgb, ${rimShade} 38%, ${base}) 80%, color-mix(in srgb, ${hi} 18%, ${base}) 100%)`
+            : `radial-gradient(circle at 50% 50%, ${base} 48%, color-mix(in srgb, ${rimShade} 12%, ${base}) 82%, color-mix(in srgb, ${rimShade} 22%, ${base}) 100%)`,
+          boxShadow: isDarkMode
+            ? `inset 0 0 0 1px color-mix(in srgb, ${hi} ${hasCustomBg ? 18 : 8}%, transparent), inset 0 -2px 6px color-mix(in srgb, ${rimShade} ${hasCustomBg ? 26 : 16}%, transparent), 0 2px 6px rgba(0,0,0,0.28)`
+            : `inset 0 0 0 1px color-mix(in srgb, ${rimShade} 8%, transparent), inset 0 -2px 6px color-mix(in srgb, ${rimShade} 6%, transparent), 0 2px 6px color-mix(in srgb, ${rimShade} 6%, transparent)`,
+        }}
+      >
+        {/* Top-left primary glass shine & softer bottom-right bounce */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            borderRadius: dropRad,
+            background: isDarkMode
+              ? `radial-gradient(circle at 22% 16%, color-mix(in srgb, ${hi} ${Math.round(shineTop * 100)}%, transparent) 0%, color-mix(in srgb, ${hi} ${Math.round(shineTop * 36)}%, transparent) 26%, transparent 54%), radial-gradient(circle at 80% 84%, color-mix(in srgb, ${hi} ${Math.round(shineBot * 100)}%, transparent) 0%, color-mix(in srgb, ${hi} ${Math.round(shineBot * 34)}%, transparent) 24%, transparent 50%)`
+              : `radial-gradient(circle at 22% 16%, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.3) 26%, transparent 56%), radial-gradient(circle at 80% 84%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 24%, transparent 50%)`,
+          }}
+        />
+        {/* Crisp directional meniscus ring (bright top-left, subtle bottom-right, calm sides) */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            borderRadius: dropRad,
+            padding: "1px",
+            background: isDarkMode
+              ? `conic-gradient(from 315deg, color-mix(in srgb, ${hi} ${Math.round(ringTop * 100)}%, transparent) 0deg, color-mix(in srgb, ${hi} ${Math.round(ringTop * 32)}%, transparent) 40deg, transparent 88deg, color-mix(in srgb, ${hi} ${Math.round(ringBot * 100)}%, transparent) 180deg, color-mix(in srgb, ${hi} ${Math.round(ringBot * 26)}%, transparent) 220deg, transparent 275deg, color-mix(in srgb, ${hi} ${Math.round(ringTop * 100)}%, transparent) 360deg)`
+              : `conic-gradient(from 315deg, rgba(255,255,255,0.95) 0deg, rgba(255,255,255,0.32) 40deg, color-mix(in srgb, ${rimShade} 12%, transparent) 105deg, rgba(255,255,255,0.62) 185deg, color-mix(in srgb, ${rimShade} 14%, transparent) 250deg, rgba(255,255,255,0.95) 360deg)`,
+            WebkitMask:
+              "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+            WebkitMaskComposite: "xor",
+            maskComposite: "exclude",
+          }}
+        />
+        {renderGlyph(liveIconColor)}
+      </span>
+    );
+  }
+
   // Obsidian
   return wrapWithLabel(
     <span

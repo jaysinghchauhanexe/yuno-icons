@@ -14,6 +14,7 @@ import {
   FiMoon,
   FiSearch,
   FiShoppingBag,
+  FiSliders,
   FiStar,
   FiSun,
   FiX,
@@ -97,6 +98,7 @@ const STYLE_OPTIONS: { id: IconStyleId; name: string }[] = [
   { id: "chrome", name: "Diamond" },
   { id: "spotlight", name: "Spotlight" },
   { id: "metallic", name: "Metallic" },
+  { id: "droplet", name: "Droplet" },
 ];
 
 const INSTALL_COMMAND = "npm add yuno-icons";
@@ -123,6 +125,7 @@ export function IconExplorer({
   const [copiedIcon, setCopiedIcon] = useState<string | null>(null);
   const [category, setCategory] = useState<CategoryType>("All");
   const [categoryOpen, setCategoryOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [iconSize, setIconSize] = useState<number>(24);
   const [strokeWidth, setStrokeWidth] = useState<number>(1.75);
   const [iconColor, setIconColor] = useState<string>("#ffffff");
@@ -331,7 +334,8 @@ export function IconExplorer({
     !isDarkMode &&
       (selectedStyle === "plain" ||
         selectedStyle === "spotlight" ||
-        selectedStyle === "obsidian") &&
+        selectedStyle === "obsidian" ||
+        (selectedStyle === "droplet" && !bgColor)) &&
       iconColor.toLowerCase() === "#ffffff"
       ? "#171717"
       : iconColor;
@@ -502,11 +506,13 @@ export function IconExplorer({
       <div className="mx-auto mt-10 max-w-[86.25rem]">
         {/* Filter & Search Toolbar */}
         <section
-          className={`mb-8 flex flex-wrap items-center gap-3 rounded-[14px] border px-4 py-2.5 lining-nums tabular-nums transition-colors ${isDarkMode
+          className={`mb-8 flex flex-wrap items-center gap-3 rounded-[14px] border px-3 py-2.5 lining-nums tabular-nums transition-colors sm:px-4 ${isDarkMode
               ? "border-white/10 bg-[#141414]"
               : "border-black/10 bg-white shadow-sm"
             }`}
         >
+          {/* Desktop inline filters (hidden on mobile; opened via Customize drawer) */}
+          <div className="hidden w-full flex-wrap items-center gap-3 md:flex">
           {/* Custom Category Dropdown */}
           <div ref={categoryRef} className="relative flex items-center gap-2.5">
             <span
@@ -721,44 +727,330 @@ export function IconExplorer({
               </motion.button>
             </>
           )}
+          </div>
 
-          {/* Search input with Cmd+K (dedicated full-width second row) */}
-          <div className="flex w-full basis-full items-center gap-2.5 rounded-[9px] border border-white/10 bg-[#1a1a1a] px-3.5 py-2 transition focus-within:border-white/30">
-            <FiSearch size={14} className="shrink-0 text-white/45" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={query}
-              onChange={(e) => {
-                const val = e.target.value;
-                setQuery(val);
-                if (val.trim()) setStylesCollapsed(true);
-              }}
-              placeholder="Search any icon..."
-              aria-label="Search icons"
-              className="w-full bg-transparent text-[13px] text-white placeholder:text-white/45 focus:outline-none"
-            />
-            {query ? (
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.88 }}
-                transition={HAPTIC_SPRING}
-                onClick={() => {
-                  setQuery("");
-                  searchInputRef.current?.focus();
+          {/* Search row: full width on desktop; Search (left) + Customize button (right) on mobile */}
+          <div className="flex w-full items-center gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[9px] border border-white/10 bg-[#1a1a1a] px-3.5 py-2 transition focus-within:border-white/30">
+              <FiSearch size={14} className="shrink-0 text-white/45" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setQuery(val);
+                  if (val.trim()) setStylesCollapsed(true);
                 }}
-                aria-label="Clear search"
-                className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-white/50 transition hover:bg-white/10 hover:text-white"
-              >
-                <FiX size={13} />
-              </motion.button>
-            ) : (
-              <kbd className="shrink-0 rounded-[5px] border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-white/55">
-                ⌘K
-              </kbd>
-            )}
+                placeholder="Search any icon..."
+                aria-label="Search icons"
+                className="w-full bg-transparent text-[13px] text-white placeholder:text-white/45 focus:outline-none"
+              />
+              {query ? (
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.88 }}
+                  transition={HAPTIC_SPRING}
+                  onClick={() => {
+                    setQuery("");
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                  className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-white/50 transition hover:bg-white/10 hover:text-white"
+                >
+                  <FiX size={13} />
+                </motion.button>
+              ) : (
+                <kbd className="hidden shrink-0 rounded-[5px] border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-white/55 sm:inline-block">
+                  ⌘K
+                </kbd>
+              )}
+            </div>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.95 }}
+              transition={HAPTIC_SPRING}
+              onClick={() => setMobileFiltersOpen(true)}
+              aria-label="Open filters"
+              aria-expanded={mobileFiltersOpen}
+              className={`relative flex h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[9px] border px-3 text-[12px] font-medium transition md:hidden ${
+                isDarkMode
+                  ? "border-white/15 bg-[#1a1a1a] text-white/90 hover:border-white/30"
+                  : "border-black/10 bg-[#f4f4f5] text-[#171717] hover:border-black/25"
+              }`}
+            >
+              <FiSliders size={13} />
+              <span>Customize</span>
+              {hasCustomFilters && (
+                <span
+                  aria-hidden="true"
+                  className="ml-0.5 h-1.5 w-1.5 rounded-full bg-[#f2561d]"
+                />
+              )}
+            </motion.button>
           </div>
         </section>
+
+        {/* Mobile Customize Slide-over Sidebar */}
+        <AnimatePresence>
+          {mobileFiltersOpen && (
+            <div className="fixed inset-0 z-50 md:hidden">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={() => setMobileFiltersOpen(false)}
+                className="absolute inset-0 bg-black/55 backdrop-blur-[2px]"
+              />
+              <motion.aside
+                role="dialog"
+                aria-modal="true"
+                aria-label="Customize filters"
+                initial={{ x: "100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "100%" }}
+                transition={{ type: "spring", stiffness: 420, damping: 36, mass: 0.8 }}
+                className={`absolute inset-y-0 right-0 flex w-[300px] max-w-[88vw] flex-col border-l shadow-2xl ${
+                  isDarkMode
+                    ? "border-white/15 bg-[#141414] text-white"
+                    : "border-black/10 bg-white text-[#171717]"
+                }`}
+              >
+                <div
+                  className={`flex items-center justify-between border-b px-4 py-3.5 ${
+                    isDarkMode ? "border-white/10" : "border-black/10"
+                  }`}
+                >
+                  <span className="font-serif text-[16px] font-normal">
+                    Customize
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMobileFiltersOpen(false)}
+                    aria-label="Close filters"
+                    className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] border transition ${
+                      isDarkMode
+                        ? "border-white/10 bg-[#1a1a1a] text-white/75 hover:text-white"
+                        : "border-black/10 bg-[#f4f4f5] text-[#171717]/75 hover:text-[#171717]"
+                    }`}
+                  >
+                    <FiX size={15} />
+                  </button>
+                </div>
+
+                <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-4 py-5 lining-nums tabular-nums">
+                  {/* Category */}
+                  <div className="flex flex-col gap-2">
+                    <span
+                      className={`text-[11px] font-medium tracking-wider uppercase ${
+                        isDarkMode ? "text-white/45" : "text-black/45"
+                      }`}
+                    >
+                      Category
+                    </span>
+                    <select
+                      value={category}
+                      onChange={(e) => setCategory(e.target.value as CategoryType)}
+                      aria-label="Filter by category"
+                      className={`w-full cursor-pointer rounded-[9px] border px-3 py-2 text-[13px] outline-none ${
+                        isDarkMode
+                          ? "border-white/15 bg-[#1a1a1a] text-white"
+                          : "border-black/10 bg-[#f4f4f5] text-[#171717]"
+                      }`}
+                    >
+                      {ICON_CATEGORIES.map((cat) => {
+                        const count =
+                          cat === "All" &&
+                          activeRemoteSource.length === 0 &&
+                          !query.trim() &&
+                          totalHubIcons > 0
+                            ? totalHubIcons
+                            : categoryCounts[cat];
+                        return (
+                          <option key={cat} value={cat}>
+                            {cat} ({count.toLocaleString()})
+                          </option>
+                        );
+                      })}
+                    </select>
+                  </div>
+
+                  {/* Variant */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[11px] font-medium tracking-wider uppercase ${
+                        isDarkMode ? "text-white/45" : "text-black/45"
+                      }`}
+                    >
+                      Variant
+                    </span>
+                    <div
+                      className={`flex items-center rounded-[8px] border p-0.5 ${
+                        isDarkMode
+                          ? "border-white/10 bg-[#1a1a1a]"
+                          : "border-black/10 bg-[#f4f4f5]"
+                      }`}
+                    >
+                      {(["Outline", "Filled"] as const).map((variant) => {
+                        const active = variant === "Filled" ? isFilled : !isFilled;
+                        return (
+                          <button
+                            key={variant}
+                            type="button"
+                            onClick={() => setIsFilled(variant === "Filled")}
+                            className={`cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition ${
+                              active
+                                ? isDarkMode
+                                  ? "bg-white text-[#101010]"
+                                  : "bg-[#171717] text-white"
+                                : isDarkMode
+                                  ? "text-white/60"
+                                  : "text-black/55"
+                            }`}
+                          >
+                            {variant}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Library */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[11px] font-medium tracking-wider uppercase ${
+                        isDarkMode ? "text-white/45" : "text-black/45"
+                      }`}
+                    >
+                      Library
+                    </span>
+                    <div
+                      className={`flex items-center rounded-[8px] border p-0.5 ${
+                        isDarkMode
+                          ? "border-white/10 bg-[#1a1a1a]"
+                          : "border-black/10 bg-[#f4f4f5]"
+                      }`}
+                    >
+                      {(["all", "consistent"] as const).map((mode) => {
+                        const active = libraryMode === mode;
+                        return (
+                          <button
+                            key={mode}
+                            type="button"
+                            onClick={() => setLibraryMode(mode)}
+                            className={`cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition ${
+                              active
+                                ? isDarkMode
+                                  ? "bg-white text-[#101010]"
+                                  : "bg-[#171717] text-white"
+                                : isDarkMode
+                                  ? "text-white/60"
+                                  : "text-black/55"
+                            }`}
+                          >
+                            {mode === "all" ? "All" : "Consistent"}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Size */}
+                  <div className="flex items-center justify-between">
+                    <StepperInput
+                      label="Size"
+                      value={iconSize}
+                      min={12}
+                      max={48}
+                      step={1}
+                      onChange={setIconSize}
+                    />
+                  </div>
+
+                  {/* Stroke */}
+                  <div className="flex items-center justify-between">
+                    <StepperInput
+                      label="Stroke"
+                      value={strokeWidth}
+                      min={0.5}
+                      max={4}
+                      step={0.25}
+                      onChange={setStrokeWidth}
+                    />
+                  </div>
+
+                  {/* Icon Color */}
+                  <div className="flex items-center justify-between">
+                    <ColorPickerPopover
+                      label="Color"
+                      value={iconColor}
+                      onChange={handleIconColorChange}
+                      isDarkMode={isDarkMode}
+                      liveCssVar="--yuno-live-icon-color"
+                    />
+                  </div>
+
+                  {showBgColorFilter && (
+                    <>
+                      <div className="flex items-center justify-between">
+                        <StepperInput
+                          label="Radius"
+                          value={borderRadius}
+                          min={0}
+                          max={32}
+                          step={1}
+                          onChange={setBorderRadius}
+                        />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <ColorPickerPopover
+                          label="Bg Color"
+                          value={bgColor ?? "#242424"}
+                          onChange={handleBgColorChange}
+                          isDarkMode={isDarkMode}
+                          liveCssVar="--yuno-live-bg-color"
+                        />
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <div
+                  className={`flex items-center gap-2 border-t px-4 py-3 ${
+                    isDarkMode ? "border-white/10" : "border-black/10"
+                  }`}
+                >
+                  {hasCustomFilters && (
+                    <button
+                      type="button"
+                      onClick={handleResetFilters}
+                      className={`cursor-pointer rounded-[9px] border px-3.5 py-2 text-[12px] font-medium transition ${
+                        isDarkMode
+                          ? "border-white/15 bg-white/5 text-white/80 hover:bg-white/10"
+                          : "border-black/10 bg-[#f4f4f5] text-[#171717]/80 hover:bg-black/10"
+                      }`}
+                    >
+                      Reset
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setMobileFiltersOpen(false)}
+                    className={`flex-1 cursor-pointer rounded-[9px] py-2 text-[12px] font-medium transition ${
+                      isDarkMode
+                        ? "bg-white text-[#101010]"
+                        : "bg-[#171717] text-white"
+                    }`}
+                  >
+                    Done
+                  </button>
+                </div>
+              </motion.aside>
+            </div>
+          )}
+        </AnimatePresence>
 
         {/* Style Picker */}
         <section>
@@ -855,7 +1147,7 @@ export function IconExplorer({
           <div
             role="radiogroup"
             aria-label="Choose icon style"
-            className="grid grid-cols-2 gap-3.5 md:grid-cols-6"
+            className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7"
           >
             {STYLE_OPTIONS.map((style, styleIdx) => {
               const isSelected = selectedStyle === style.id;
@@ -870,6 +1162,7 @@ export function IconExplorer({
                   transition={HAPTIC_SPRING}
                   onClick={() => {
                     setSelectedStyle(style.id);
+                    if (style.id === "droplet") setBorderRadius(32);
                     setStylesCollapsed(true);
                   }}
                   onKeyDown={(e) => {

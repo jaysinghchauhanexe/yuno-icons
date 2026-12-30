@@ -153,6 +153,31 @@ export function buildStyledSvgFromParts(
 </svg>`;
   }
 
+  if (styleId === "droplet") {
+    const dropRx = options.borderRadius ?? Math.round(size / 2);
+    const bodyBase = hasCustomBg ? bgTint : "#141416";
+    const rimTint = hasCustomBg ? bgTint : "#ffffff";
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none">
+  <defs>
+    <radialGradient id="dropInnerRim" cx="50%" cy="50%" r="50%">
+      <stop offset="68%" stop-color="${bodyBase}" stop-opacity="0" />
+      <stop offset="88%" stop-color="${rimTint}" stop-opacity="${hasCustomBg ? "0.24" : "0.14"}" />
+      <stop offset="100%" stop-color="${rimTint}" stop-opacity="${hasCustomBg ? "0.5" : "0.34"}" />
+    </radialGradient>
+    <linearGradient id="dropRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${rimTint}" stop-opacity="${hasCustomBg ? "0.62" : "0.42"}" />
+      <stop offset="50%" stop-color="${rimTint}" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="${rimTint}" stop-opacity="${hasCustomBg ? "0.34" : "0.22"}" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" rx="${dropRx}" fill="${bodyBase}" />
+  <rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" rx="${dropRx}" fill="url(#dropInnerRim)" stroke="url(#dropRim)" stroke-width="1" />
+  <svg x="${offset}" y="${offset}" width="${iconSize}" height="${iconSize}" viewBox="${viewBox}" fill="none" stroke="${iconColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">
+    ${cleanInner(iconColor)}
+  </svg>
+</svg>`;
+  }
+
   if (styleId === "metallic") {
     const [c1, c2, c3] = hasCustomBg
       ? [bgTint, bgTint, bgTint]
@@ -455,6 +480,30 @@ export function buildStyledIconSvg(
     <rect x="0" y="37" width="52" height="15" fill="url(#spotGlow)" mask="url(#gridMask)" />
   </g>
   <svg x="${offset}" y="${offset}" width="${iconSize}" height="${iconSize}" viewBox="${viewBox}" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    ${inner}
+  </svg>
+</svg>`;
+  }
+
+  if (styleId === "droplet") {
+    const dropRx = Math.round(size / 2);
+    const { viewBox, inner } = extractIconInner(Icon, "#ffffff");
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none">
+  <defs>
+    <radialGradient id="dropInnerRim" cx="50%" cy="50%" r="50%">
+      <stop offset="68%" stop-color="#141416" stop-opacity="0" />
+      <stop offset="88%" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.34" />
+    </radialGradient>
+    <linearGradient id="dropRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" rx="${dropRx}" fill="#141416" />
+  <rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" rx="${dropRx}" fill="url(#dropInnerRim)" stroke="url(#dropRim)" stroke-width="1" />
+  <svg x="${offset}" y="${offset}" width="${iconSize}" height="${iconSize}" viewBox="${viewBox}" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
     ${inner}
   </svg>
 </svg>`;

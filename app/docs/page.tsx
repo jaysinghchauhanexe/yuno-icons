@@ -2,9 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CheckLu, CopyLu } from "yuno-icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { useYunoTheme } from "../components/ThemeProvider";
+
+const INSTALL_COMMANDS = {
+  npm: "npm add yuno-icons",
+  pnpm: "pnpm add yuno-icons",
+  yarn: "yarn add yuno-icons",
+} as const;
+
+type PackageManager = keyof typeof INSTALL_COMMANDS;
 
 const NAV_GROUPS = [
   {
@@ -44,6 +53,18 @@ export default function DocsPage() {
   const { isDarkMode, toggleTheme } = useYunoTheme();
   const [githubStars, setGithubStars] = useState<number | null>(null);
   const [activeId, setActiveId] = useState("introduction");
+  const [pkgManager, setPkgManager] = useState<PackageManager>("npm");
+  const [copiedInstall, setCopiedInstall] = useState(false);
+
+  const handleCopyInstall = async () => {
+    try {
+      await navigator.clipboard.writeText(INSTALL_COMMANDS[pkgManager]);
+      setCopiedInstall(true);
+      setTimeout(() => setCopiedInstall(false), 1800);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   useEffect(() => {
     fetch("https://api.github.com/repos/jaysinghchauhanexe/yuno-icons")
@@ -308,16 +329,83 @@ export default function DocsPage() {
             <h2 className="font-serif text-[24px] font-normal tracking-[-0.01em]">
               Installation
             </h2>
-            <pre
-              className="mt-4 overflow-x-auto rounded-[12px] border p-4 font-mono text-[13px]"
+            <div
+              className="mt-4 overflow-hidden rounded-[12px] border"
               style={{
                 backgroundColor: "var(--yuno-surface)",
                 borderColor: "var(--yuno-border)",
-                color: "var(--yuno-text)",
               }}
             >
-              <code>npm add yuno-icons</code>
-            </pre>
+              <div
+                className="flex items-center justify-between border-b px-2 py-1.5"
+                style={{ borderColor: "var(--yuno-border)" }}
+              >
+                <div role="tablist" aria-label="Package manager" className="flex items-center gap-1">
+                  {(["npm", "pnpm", "yarn"] as const).map((pm) => {
+                    const active = pkgManager === pm;
+                    return (
+                      <button
+                        key={pm}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => {
+                          setPkgManager(pm);
+                          setCopiedInstall(false);
+                        }}
+                        className={`cursor-pointer rounded-[7px] px-2.5 py-1 font-mono text-[11px] font-medium transition ${
+                          active
+                            ? isDarkMode
+                              ? "bg-white/15 text-white"
+                              : "bg-[#171717] text-white"
+                            : isDarkMode
+                              ? "text-white/55 hover:text-white"
+                              : "text-black/55 hover:text-[#171717]"
+                        }`}
+                      >
+                        {pm}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href="https://www.npmjs.com/package/yuno-icons"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`rounded-[7px] px-2 py-1 font-mono text-[11px] font-medium transition ${
+                      isDarkMode
+                        ? "text-white/55 hover:bg-white/10 hover:text-white"
+                        : "text-black/55 hover:bg-black/[0.06] hover:text-[#171717]"
+                    }`}
+                  >
+                    View on npm ↗
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyInstall}
+                    aria-label={`Copy ${pkgManager} install command`}
+                    className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] transition ${
+                      isDarkMode
+                        ? "text-white/60 hover:bg-white/10 hover:text-white"
+                        : "text-black/60 hover:bg-black/[0.06] hover:text-[#171717]"
+                    }`}
+                  >
+                    {copiedInstall ? (
+                      <CheckLu size={13} className="text-emerald-500" />
+                    ) : (
+                      <CopyLu size={13} />
+                    )}
+                  </button>
+                </div>
+              </div>
+              <pre
+                className="overflow-x-auto p-4 font-mono text-[13px]"
+                style={{ color: "var(--yuno-text)" }}
+              >
+                <code>{INSTALL_COMMANDS[pkgManager]}</code>
+              </pre>
+            </div>
           </section>
 
           <hr style={{ borderColor: "var(--yuno-border)" }} />

@@ -9,7 +9,13 @@ import { SiteHeader } from "./components/SiteHeader";
 import { useYunoTheme } from "./components/ThemeProvider";
 import { YunoLogo } from "./components/YunoLogo";
 
-const INSTALL_COMMAND = "npm add yuno-icons";
+const INSTALL_COMMANDS = {
+  npm: "npm add yuno-icons",
+  pnpm: "pnpm add yuno-icons",
+  yarn: "yarn add yuno-icons",
+} as const;
+
+type PackageManager = keyof typeof INSTALL_COMMANDS;
 
 const HAPTIC_SPRING = {
   type: "spring" as const,
@@ -21,6 +27,7 @@ const HAPTIC_SPRING = {
 export default function Home() {
   const { isDarkMode, toggleTheme } = useYunoTheme();
   const [copiedCommand, setCopiedCommand] = useState(false);
+  const [pkgManager, setPkgManager] = useState<PackageManager>("npm");
   const [githubStars, setGithubStars] = useState<number | null>(null);
   const [totalHubIcons, setTotalHubIcons] = useState<number>(0);
 
@@ -37,7 +44,7 @@ export default function Home() {
 
   const handleCopyCommand = async () => {
     try {
-      await navigator.clipboard.writeText(INSTALL_COMMAND);
+      await navigator.clipboard.writeText(INSTALL_COMMANDS[pkgManager]);
       setCopiedCommand(true);
       setTimeout(() => setCopiedCommand(false), 1800);
     } catch {
@@ -150,61 +157,121 @@ export default function Home() {
             })()}
           </h1>
 
-          {/* Install command pill (entire field is clickable to copy) */}
-          <motion.button
-            type="button"
-            onClick={handleCopyCommand}
-            whileTap={{ scale: 0.97 }}
-            transition={HAPTIC_SPRING}
-            aria-label="Copy install command"
-            className={`mt-6 inline-flex max-w-full cursor-pointer items-center gap-2.5 rounded-[12px] border py-1.5 pl-3.5 pr-1.5 backdrop-blur-md transition sm:mt-8 sm:gap-3 sm:pl-4 ${
+          {/* Unified install command card (npm / pnpm / yarn + npmjs link + copy) */}
+          <div
+            className={`mt-6 w-full max-w-[330px] overflow-hidden rounded-[14px] border backdrop-blur-md sm:mt-8 sm:max-w-[360px] ${
               isDarkMode
-                ? "border-white/20 bg-white/10 hover:border-white/35 hover:bg-white/15"
-                : "border-black/10 bg-white/75 shadow-[0_4px_16px_rgba(242,86,29,0.08)] hover:border-black/20 hover:bg-white"
+                ? "border-white/20 bg-white/[0.08]"
+                : "border-black/10 bg-white/75"
             }`}
           >
-            <code
-              className={`font-mono text-[12px] sm:text-[14px] ${
-                isDarkMode ? "text-white/95" : "text-[#171717]"
+            {/* Top bar: package manager tabs + npmjs link */}
+            <div
+              className={`flex items-center justify-between border-b px-2.5 py-1.5 ${
+                isDarkMode ? "border-white/12" : "border-black/[0.07]"
               }`}
             >
-              <span
-                className={`mr-1.5 ${
-                  isDarkMode ? "text-white/45" : "text-black/40"
+              <div
+                role="tablist"
+                aria-label="Package manager"
+                className="flex items-center gap-0.5"
+              >
+                {(["npm", "pnpm", "yarn"] as const).map((pm) => {
+                  const active = pkgManager === pm;
+                  return (
+                    <button
+                      key={pm}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        setPkgManager(pm);
+                        setCopiedCommand(false);
+                      }}
+                      className={`cursor-pointer rounded-[6px] px-2 py-0.5 font-mono text-[11px] font-medium transition ${
+                        active
+                          ? isDarkMode
+                            ? "bg-white/20 text-white"
+                            : "bg-[#171717] text-white"
+                          : isDarkMode
+                            ? "text-white/55 hover:text-white/90"
+                            : "text-black/50 hover:text-[#171717]"
+                      }`}
+                    >
+                      {pm}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <a
+                href="https://www.npmjs.com/package/yuno-icons"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`rounded-[6px] px-1.5 py-0.5 font-mono text-[10px] font-medium transition ${
+                  isDarkMode
+                    ? "text-white/55 hover:bg-white/10 hover:text-white"
+                    : "text-black/50 hover:bg-black/[0.06] hover:text-[#171717]"
                 }`}
               >
-                $
-              </span>
-              {INSTALL_COMMAND}
-            </code>
-            <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-[8px] border border-white/15 bg-[#0e0e0e] text-white/90">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[12px] overflow-hidden rounded-b-[8px]"
+                npmjs ↗
+              </a>
+            </div>
+
+            {/* Bottom row: clickable command + spotlight copy button */}
+            <motion.button
+              type="button"
+              onClick={handleCopyCommand}
+              whileTap={{ scale: 0.985 }}
+              transition={HAPTIC_SPRING}
+              aria-label={`Copy ${pkgManager} install command`}
+              className={`flex w-full cursor-pointer items-center justify-between gap-3 py-2 pl-3.5 pr-2 text-left transition ${
+                isDarkMode ? "hover:bg-white/[0.05]" : "hover:bg-white/60"
+              }`}
+            >
+              <code
+                className={`truncate font-mono text-[12px] sm:text-[13.5px] ${
+                  isDarkMode ? "text-white/95" : "text-[#171717]"
+                }`}
               >
                 <span
-                  className="spotlight-shimmer absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(ellipse 72% 95% at 50% 0%, transparent 0%, rgba(255,255,255,0.03) 48%, rgba(255,255,255,0.22) 80%, rgba(255,255,255,0.42) 100%)",
-                  }}
-                />
+                  className={`mr-1.5 ${
+                    isDarkMode ? "text-white/45" : "text-black/40"
+                  }`}
+                >
+                  $
+                </span>
+                {INSTALL_COMMANDS[pkgManager]}
+              </code>
+              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-white/15 bg-[#0e0e0e] text-white/90">
                 <span
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(14,14,14,0.92) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,14,14,0.92) 1px, transparent 1px)",
-                    backgroundSize: "4px 4px",
-                  }}
-                />
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[11px] overflow-hidden rounded-b-[8px]"
+                >
+                  <span
+                    className="spotlight-shimmer absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(ellipse 72% 95% at 50% 0%, transparent 0%, rgba(255,255,255,0.03) 48%, rgba(255,255,255,0.22) 80%, rgba(255,255,255,0.42) 100%)",
+                    }}
+                  />
+                  <span
+                    className="absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, rgba(14,14,14,0.92) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,14,14,0.92) 1px, transparent 1px)",
+                      backgroundSize: "4px 4px",
+                    }}
+                  />
+                </span>
+                {copiedCommand ? (
+                  <CheckLu size={14} className="relative z-10 text-emerald-400" />
+                ) : (
+                  <CopyLu size={14} className="relative z-10" />
+                )}
               </span>
-              {copiedCommand ? (
-                <CheckLu size={15} className="relative z-10 text-emerald-400" />
-              ) : (
-                <CopyLu size={15} className="relative z-10" />
-              )}
-            </span>
-          </motion.button>
+            </motion.button>
+          </div>
         </div>
       </section>
 
