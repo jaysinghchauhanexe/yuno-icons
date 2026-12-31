@@ -6,10 +6,10 @@
 
 **The only tool you will ever need for your icons.**
 
-15,000+ free open-source icons normalized to a consistent `24×24` grid with 6 signature styles, live customization, and zero-bloat tree-shakable React exports.
+15,000+ free open-source icons normalized to a consistent `24×24` grid with 7 signature styles, live customization, and zero-bloat tree-shakable React exports.
 
 ![Icons](https://img.shields.io/badge/Icons-15%2C000%2B-f2561d?style=flat-square)
-![Styles](https://img.shields.io/badge/Styles-6-cc17bf?style=flat-square)
+![Styles](https://img.shields.io/badge/Styles-7-cc17bf?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js)
 
@@ -58,7 +58,7 @@ Most icon libraries either lack the icons you need or force you to mix different
 
 ---
 
-## 6 Signature Styles
+## 7 Signature Styles
 
 | Style | Look & Feel | Best For |
 | :--- | :--- | :--- |
@@ -68,6 +68,7 @@ Most icon libraries either lack the icons you need or force you to mix different
 | **Diamond** | Crisp rotated 4-quadrant Figma diamond sheen | Highlighted badges, hero callouts |
 | **Spotlight** | Floating icon above a U-shaped pixel-grid glow | Dark/light contrast cards, status pills |
 | **Metallic** | Conic anodized sheen with dark center scrim | Premium badges, hardware/media UI |
+| **Droplet** | Glossy liquid-glass orb with dual shines & meniscus ring | Floating actions, glassmorphic UI |
 
 <p align="center">
   <img src="./docs/screenshots/styles-grid.jpg" alt="Yuno icons styles and grid" width="100%" />

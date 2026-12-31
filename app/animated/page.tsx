@@ -3,6 +3,28 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { FiCheck, FiChevronDown, FiSearch, FiSliders, FiX } from "react-icons/fi";
+import { ANIMATED_BATCH_2A_ITEMS } from "../components/animated/AnimatedBatch2A";
+import { ANIMATED_BATCH_2B_ITEMS } from "../components/animated/AnimatedBatch2B";
+import { ANIMATED_BATCH_2C_ITEMS } from "../components/animated/AnimatedBatch2C";
+import { ANIMATED_BATCH_2D_ITEMS } from "../components/animated/AnimatedBatch2D";
+import { ANIMATED_BATCH_2E_ITEMS } from "../components/animated/AnimatedBatch2E";
+import { ANIMATED_BATCH_3A_ITEMS } from "../components/animated/AnimatedBatch3A";
+import { ANIMATED_BATCH_3B_ITEMS } from "../components/animated/AnimatedBatch3B";
+import { ANIMATED_BATCH_3C_ITEMS } from "../components/animated/AnimatedBatch3C";
+import { ANIMATED_BATCH_3D_ITEMS } from "../components/animated/AnimatedBatch3D";
+import { ANIMATED_BATCH_3E_ITEMS } from "../components/animated/AnimatedBatch3E";
+import { ANIMATED_BATCH_3F_ITEMS } from "../components/animated/AnimatedBatch3F";
+import { ANIMATED_BATCH_3G_ITEMS } from "../components/animated/AnimatedBatch3G";
+import { ANIMATED_BATCH_3H_ITEMS } from "../components/animated/AnimatedBatch3H";
+import { ANIMATED_BATCH_3I_ITEMS } from "../components/animated/AnimatedBatch3I";
+import { ANIMATED_BATCH_3J_ITEMS } from "../components/animated/AnimatedBatch3J";
+import { ANIMATED_BATCH_4A_ITEMS } from "../components/animated/AnimatedBatch4A";
+import { ANIMATED_BATCH_4B_ITEMS } from "../components/animated/AnimatedBatch4B";
+import { ANIMATED_BATCH_4C_ITEMS } from "../components/animated/AnimatedBatch4C";
+import { ANIMATED_BATCH_4D_ITEMS } from "../components/animated/AnimatedBatch4D";
+import { ANIMATED_BATCH_4E_ITEMS } from "../components/animated/AnimatedBatch4E";
+import { ANIMATED_BATCH_4F_ITEMS } from "../components/animated/AnimatedBatch4F";
+import { ANIMATED_BATCH_4G_ITEMS } from "../components/animated/AnimatedBatch4G";
 import { ANIMATED_COMM_USERS_ITEMS } from "../components/animated/AnimatedCommUsers";
 import { ANIMATED_MEDIA_FILES_ITEMS } from "../components/animated/AnimatedMediaFiles";
 import { ANIMATED_NAVIGATION_ITEMS } from "../components/animated/AnimatedNavigation";
@@ -73,7 +95,29 @@ type IconCategory =
   | "Navigation"
   | "Media & Files"
   | "Comm & Users"
-  | "UI & System";
+  | "UI & System"
+  | "Extended A"
+  | "Extended B"
+  | "Extended C"
+  | "Extended D"
+  | "Extended E"
+  | "Batch 3A"
+  | "Batch 3B"
+  | "Batch 3C"
+  | "Batch 3D"
+  | "Batch 3E"
+  | "Batch 3F"
+  | "Batch 3G"
+  | "Batch 3H"
+  | "Batch 3I"
+  | "Batch 3J"
+  | "Batch 4A"
+  | "Batch 4B"
+  | "Batch 4C"
+  | "Batch 4D"
+  | "Batch 4E"
+  | "Batch 4F"
+  | "Batch 4G";
 
 const CATEGORY_ORDER: Exclude<IconCategory, "All">[] = [
   "Core",
@@ -81,7 +125,34 @@ const CATEGORY_ORDER: Exclude<IconCategory, "All">[] = [
   "Media & Files",
   "Comm & Users",
   "UI & System",
+  "Extended A",
+  "Extended B",
+  "Extended C",
+  "Extended D",
+  "Extended E",
+  "Batch 3A",
+  "Batch 3B",
+  "Batch 3C",
+  "Batch 3D",
+  "Batch 3E",
+  "Batch 3F",
+  "Batch 3G",
+  "Batch 3H",
+  "Batch 3I",
+  "Batch 3J",
+  "Batch 4A",
+  "Batch 4B",
+  "Batch 4C",
+  "Batch 4D",
+  "Batch 4E",
+  "Batch 4F",
+  "Batch 4G",
 ];
+
+const INITIAL_CATEGORY_LIMIT = 24;
+const CATEGORY_LIMIT_STEP = 48;
+const INITIAL_SEARCH_LIMIT = 60;
+const SEARCH_LIMIT_STEP = 60;
 
 const ALL_CATEGORIES: IconCategory[] = ["All", ...CATEGORY_ORDER];
 
@@ -160,6 +231,28 @@ const ANIMATED_ICONS: AnimatedIconEntry[] = [
   ...ANIMATED_MEDIA_FILES_ITEMS.map((item) => ({ ...item, category: "Media & Files" as const })),
   ...ANIMATED_COMM_USERS_ITEMS.map((item) => ({ ...item, category: "Comm & Users" as const })),
   ...ANIMATED_UI_SYSTEM_ITEMS.map((item) => ({ ...item, category: "UI & System" as const })),
+  ...ANIMATED_BATCH_2A_ITEMS.map((item) => ({ ...item, category: "Extended A" as const })),
+  ...ANIMATED_BATCH_2B_ITEMS.map((item) => ({ ...item, category: "Extended B" as const })),
+  ...ANIMATED_BATCH_2C_ITEMS.map((item) => ({ ...item, category: "Extended C" as const })),
+  ...ANIMATED_BATCH_2D_ITEMS.map((item) => ({ ...item, category: "Extended D" as const })),
+  ...ANIMATED_BATCH_2E_ITEMS.map((item) => ({ ...item, category: "Extended E" as const })),
+  ...ANIMATED_BATCH_3A_ITEMS.map((item) => ({ ...item, category: "Batch 3A" as const })),
+  ...ANIMATED_BATCH_3B_ITEMS.map((item) => ({ ...item, category: "Batch 3B" as const })),
+  ...ANIMATED_BATCH_3C_ITEMS.map((item) => ({ ...item, category: "Batch 3C" as const })),
+  ...ANIMATED_BATCH_3D_ITEMS.map((item) => ({ ...item, category: "Batch 3D" as const })),
+  ...ANIMATED_BATCH_3E_ITEMS.map((item) => ({ ...item, category: "Batch 3E" as const })),
+  ...ANIMATED_BATCH_3F_ITEMS.map((item) => ({ ...item, category: "Batch 3F" as const })),
+  ...ANIMATED_BATCH_3G_ITEMS.map((item) => ({ ...item, category: "Batch 3G" as const })),
+  ...ANIMATED_BATCH_3H_ITEMS.map((item) => ({ ...item, category: "Batch 3H" as const })),
+  ...ANIMATED_BATCH_3I_ITEMS.map((item) => ({ ...item, category: "Batch 3I" as const })),
+  ...ANIMATED_BATCH_3J_ITEMS.map((item) => ({ ...item, category: "Batch 3J" as const })),
+  ...ANIMATED_BATCH_4A_ITEMS.map((item) => ({ ...item, category: "Batch 4A" as const })),
+  ...ANIMATED_BATCH_4B_ITEMS.map((item) => ({ ...item, category: "Batch 4B" as const })),
+  ...ANIMATED_BATCH_4C_ITEMS.map((item) => ({ ...item, category: "Batch 4C" as const })),
+  ...ANIMATED_BATCH_4D_ITEMS.map((item) => ({ ...item, category: "Batch 4D" as const })),
+  ...ANIMATED_BATCH_4E_ITEMS.map((item) => ({ ...item, category: "Batch 4E" as const })),
+  ...ANIMATED_BATCH_4F_ITEMS.map((item) => ({ ...item, category: "Batch 4F" as const })),
+  ...ANIMATED_BATCH_4G_ITEMS.map((item) => ({ ...item, category: "Batch 4G" as const })),
 ];
 
 const PREVIEW_MODES: { value: PreviewMode; label: string }[] = [
@@ -186,6 +279,10 @@ export default function AnimatedIconsPage() {
   const [selectedCategory, setSelectedCategory] = useState<IconCategory>("All");
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [visibleCategoryLimits, setVisibleCategoryLimits] = useState<
+    Partial<Record<Exclude<IconCategory, "All">, number>>
+  >({});
+  const [visibleSearchLimit, setVisibleSearchLimit] = useState<number>(INITIAL_SEARCH_LIMIT);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const categoryRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -239,6 +336,10 @@ export default function AnimatedIconsPage() {
     return () => clearTimeout(timer);
   }, [mode, prefersReduced, durationMs]);
 
+  useEffect(() => {
+    setVisibleSearchLimit(INITIAL_SEARCH_LIMIT);
+  }, [searchQuery, selectedCategory]);
+
   const categoryCounts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const counts: Record<IconCategory, number> = {
@@ -248,6 +349,28 @@ export default function AnimatedIconsPage() {
       "Media & Files": 0,
       "Comm & Users": 0,
       "UI & System": 0,
+      "Extended A": 0,
+      "Extended B": 0,
+      "Extended C": 0,
+      "Extended D": 0,
+      "Extended E": 0,
+      "Batch 3A": 0,
+      "Batch 3B": 0,
+      "Batch 3C": 0,
+      "Batch 3D": 0,
+      "Batch 3E": 0,
+      "Batch 3F": 0,
+      "Batch 3G": 0,
+      "Batch 3H": 0,
+      "Batch 3I": 0,
+      "Batch 3J": 0,
+      "Batch 4A": 0,
+      "Batch 4B": 0,
+      "Batch 4C": 0,
+      "Batch 4D": 0,
+      "Batch 4E": 0,
+      "Batch 4F": 0,
+      "Batch 4G": 0,
     };
     for (const item of ANIMATED_ICONS) {
       if (
@@ -313,6 +436,8 @@ export default function AnimatedIconsPage() {
     setStrokeWidth(1.75);
     setDurationMs(420);
     setActiveState({});
+    setVisibleCategoryLimits({});
+    setVisibleSearchLimit(INITIAL_SEARCH_LIMIT);
   };
 
   const setCardActive = (id: string, value: boolean) => {
@@ -429,7 +554,7 @@ export default function AnimatedIconsPage() {
     >
       <SiteHeader isDarkMode={isDarkMode} onToggleTheme={toggleTheme} />
 
-      <h1 className="sr-only">250 Animated Yuno icons</h1>
+      <h1 className="sr-only">2,200 Animated Yuno icons</h1>
 
       <div className="mx-auto mt-10 max-w-[86.25rem]">
         {/* Filter & Search Toolbar — mirrors /explore */}
@@ -990,28 +1115,71 @@ export default function AnimatedIconsPage() {
               </span>
             </h3>
             <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-6">
-              {filteredIcons.map(renderCard)}
+              {filteredIcons.slice(0, visibleSearchLimit).map(renderCard)}
             </div>
+            {filteredIcons.length > visibleSearchLimit && (
+              <div className="mt-5 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisibleSearchLimit((prev) => prev + SEARCH_LIMIT_STEP)
+                  }
+                  className={`cursor-pointer rounded-[8px] border px-4 py-2 text-[12px] font-medium transition ${
+                    isDarkMode
+                      ? "border-white/15 bg-[#161616] text-white/80 hover:border-white/30 hover:bg-[#1e1e1e] hover:text-white"
+                      : "border-black/15 bg-white text-[#171717]/80 hover:border-black/30 hover:bg-[#f4f4f5] hover:text-[#171717]"
+                  }`}
+                >
+                  Show {Math.min(SEARCH_LIMIT_STEP, filteredIcons.length - visibleSearchLimit)} more (
+                  {filteredIcons.length - visibleSearchLimit} remaining)
+                </button>
+              </div>
+            )}
           </section>
         ) : (
           <div className="flex flex-col gap-10">
-            {groupedIcons.map(({ category, items }) => (
-              <section key={category} style={{ contentVisibility: "auto" }}>
-                <h3 className="mb-3.5 flex items-baseline gap-2 font-serif text-[17px] font-normal">
-                  <span>{category}</span>
-                  <span
-                    className={`font-sans text-[12px] lining-nums tabular-nums ${
-                      isDarkMode ? "text-white/40" : "text-black/40"
-                    }`}
-                  >
-                    {items.length}
-                  </span>
-                </h3>
-                <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-6">
-                  {items.map(renderCard)}
-                </div>
-              </section>
-            ))}
+            {groupedIcons.map(({ category, items }) => {
+              const limit = visibleCategoryLimits[category] ?? INITIAL_CATEGORY_LIMIT;
+              const visibleItems = items.slice(0, limit);
+              const remaining = items.length - visibleItems.length;
+              return (
+                <section key={category} style={{ contentVisibility: "auto" }}>
+                  <h3 className="mb-3.5 flex items-baseline gap-2 font-serif text-[17px] font-normal">
+                    <span>{category}</span>
+                    <span
+                      className={`font-sans text-[12px] lining-nums tabular-nums ${
+                        isDarkMode ? "text-white/40" : "text-black/40"
+                      }`}
+                    >
+                      {remaining > 0 ? `${visibleItems.length} / ${items.length}` : items.length}
+                    </span>
+                  </h3>
+                  <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-6">
+                    {visibleItems.map(renderCard)}
+                  </div>
+                  {remaining > 0 && (
+                    <div className="mt-4 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleCategoryLimits((prev) => ({
+                            ...prev,
+                            [category]: (prev[category] ?? INITIAL_CATEGORY_LIMIT) + CATEGORY_LIMIT_STEP,
+                          }))
+                        }
+                        className={`cursor-pointer rounded-[8px] border px-4 py-1.5 text-[12px] font-medium transition ${
+                          isDarkMode
+                            ? "border-white/15 bg-[#161616] text-white/80 hover:border-white/30 hover:bg-[#1e1e1e] hover:text-white"
+                            : "border-black/15 bg-white text-[#171717]/80 hover:border-black/30 hover:bg-[#f4f4f5] hover:text-[#171717]"
+                        }`}
+                      >
+                        Show {Math.min(CATEGORY_LIMIT_STEP, remaining)} more ({remaining} remaining)
+                      </button>
+                    </div>
+                  )}
+                </section>
+              );
+            })}
           </div>
         )}
       </div>

@@ -20,11 +20,11 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: "Yuno icons — 15,099 Consistent Icons & 6 Signature Styles",
+    default: "Yuno icons — 15,099 Consistent Icons & 7 Signature Styles",
     template: "%s | Yuno icons",
   },
   description:
-    "Browse, search, customize, and copy 15,099 consistent 24px icons across 6 tree-shakable styles (Plain, Pastel, Obsidian, Diamond, Spotlight, Metallic). Free for web, React, and Figma.",
+    "Browse, search, customize, and copy 15,099 consistent 24px icons across 7 tree-shakable styles (Plain, Pastel, Obsidian, Diamond, Spotlight, Metallic, Droplet). Free for web, React, and Figma.",
   keywords: [
     "icons",
     "free icons",
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Yuno icons",
-    title: "Yuno icons — 15,099 Consistent Icons & 6 Signature Styles",
+    title: "Yuno icons — 15,099 Consistent Icons & 7 Signature Styles",
     description:
-      "One consistent icon system with 15,099 normalized 24px icons, smart intent search, 6 signature styles, a tree-shakable npm package, and a Figma plugin.",
+      "One consistent icon system with 15,099 normalized 24px icons, smart intent search, 7 signature styles, a tree-shakable npm package, and a Figma plugin.",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Yuno icons — 15,000+ consistent 24px icons" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yuno icons — 15,099 Consistent Icons & 6 Signature Styles",
+    title: "Yuno icons — 15,099 Consistent Icons & 7 Signature Styles",
     description:
       "Browse, customize, copy SVG/PNG/JSX, or install via npm add yuno-icons.",
     images: ["/og-image.jpg"],
@@ -68,7 +68,7 @@ const JSON_LD = {
       name: "Yuno icons",
       url: "https://yuno-icons.vercel.app",
       description:
-        "One consistent icon system with 15,099 normalized 24px icons and 6 tree-shakable styles.",
+        "One consistent icon system with 15,099 normalized 24px icons and 7 tree-shakable styles.",
     },
     {
       "@type": "SoftwareApplication",

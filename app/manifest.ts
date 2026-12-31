@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Yuno icons",
     short_name: "Yuno icons",
     description:
-      "15,099 consistent 24px icons with 6 tree-shakable signature styles.",
+      "15,099 consistent 24px icons with 7 tree-shakable signature styles.",
     start_url: "/",
     display: "standalone",
     background_color: "#0f0f0f",

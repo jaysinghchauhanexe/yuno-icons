@@ -2,7 +2,7 @@
 
 **Browse, search, and drag all 15,098 Yuno icons directly onto your Figma or FigJam canvas — zero setup required.**
 
-One consistent icon system inside Figma: normalized 24px icons with smart intent search, 6 signature styles, automatic infinite scroll, and instant click-or-drag vector insertion.
+One consistent icon system inside Figma: normalized 24px icons with smart intent search, 7 signature styles, automatic infinite scroll, and instant click-or-drag vector insertion.
 
 ---
 
@@ -10,7 +10,7 @@ One consistent icon system inside Figma: normalized 24px icons with smart intent
 
 - **15,098 consistent icons** — synced directly with the Yuno icons hub and `yuno-icons` npm package.
 - **Smart intent search** — search by meaning, plurals, or typos (`"sales"`, `"revenue"`, `"clear"`, `"charts"`, `"calender"`).
-- **6 signature styles** — switch effortlessly between **Plain** (default), **Pastel**, **Obsidian**, **Diamond**, **Spotlight**, and **Metallic**.
+- **7 signature styles** — switch effortlessly between **Plain** (default), **Pastel**, **Obsidian**, **Diamond**, **Spotlight**, **Metallic**, and **Droplet**.
 - **Click or drag-and-drop** — click any icon to insert at viewport center, or drag directly onto your canvas or frame.
 - **Infinite scroll** — seamlessly loads more icons as you scroll with zero pagination buttons.
 - **Theme-aware UI** — adapts automatically to Figma's dark and light themes.
@@ -18,7 +18,7 @@ One consistent icon system inside Figma: normalized 24px icons with smart intent
 
 ---
 
-## 6 Signature Styles
+## 7 Signature Styles
 
 | Style | Description |
 | :--- | :--- |
@@ -28,6 +28,7 @@ One consistent icon system inside Figma: normalized 24px icons with smart intent
 | **Diamond** | Rotated 4-quadrant Figma diamond SVG. |
 | **Spotlight** | Floating icon above a pixel-grid radial glow. |
 | **Metallic** | Conic anodized sheen with a soft center scrim. |
+| **Droplet** | Glossy liquid-glass orb with dual shines and a crisp meniscus ring. |
 
 ---
 

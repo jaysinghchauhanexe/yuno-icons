@@ -65,13 +65,14 @@
 - **Proportional Scaling**: `boxSize = Math.round(iconSize * 2.15)` (e.g. `16→36`, `20→44`, `24→52`, `32→64`).
 - **Concentric Inner Radius**: `innerRadius = Math.max(0, outerRadius - insetGap)` (e.g. `outerRadius - 2` for `2px` inset rings).
 - **Default Stroke**: `1.75` (`0.5`–`4`, step `0.25`).
-- **6 Signature Styles**:
+- **7 Signature Styles**:
   1. **Plain** — Unboxed normalized vector icon.
   2. **Pastel** — Glossy top-to-bottom gradient with `2px` concentric inner rim and soft 3D bevel.
   3. **Obsidian** — `145deg` radial/linear surface + `77%` inner Figma glass circle (dark in dark mode, porcelain white in light mode).
   4. **Diamond** — Rotated 4-quadrant Figma diamond SVG (`21.8°`) with `#55104f` icon.
   5. **Spotlight** — Floating icon above a U-shaped `5px×5px` pixel-grid glow.
   6. **Metallic** — Conic `135deg` anodized sheen with subtle dark center scrim and `2px` concentric inner rim.
+  7. **Droplet** — Glossy liquid-glass orb with curved radial dome, dual directional shines, and masked `1px` `conic-gradient` meniscus ring.
 
 ---
 

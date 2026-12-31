@@ -67,7 +67,7 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
               <span className="font-mono lining-nums tabular-nums">
                 {totalIcons > 0 ? totalIcons.toLocaleString() : "15,098"}
               </span>{" "}
-              icons and 6 signature styles — free for personal and commercial
+              icons and 7 signature styles — free for personal and commercial
               projects.
             </p>
           </div>

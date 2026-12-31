@@ -1,6 +1,6 @@
 # yuno-icons
 
-**15,098 consistent 24px React icons with 6 tree-shakable signature styles.**
+**15,098 consistent 24px React icons with 7 tree-shakable signature styles.**
 
 [![npm version](https://img.shields.io/npm/v/yuno-icons?style=flat-square&color=f2561d)](https://www.npmjs.com/package/yuno-icons)
 [![license](https://img.shields.io/npm/l/yuno-icons?style=flat-square&color=171717)](https://github.com/jaysinghchauhanexe/yuno-icons/blob/main/LICENSE)
@@ -50,7 +50,7 @@ export function Example() {
 
 ---
 
-## 6 Signature Styles
+## 7 Signature Styles
 
 Import any style individually from `yuno-icons/styles`:
 
@@ -62,6 +62,7 @@ Import any style individually from `yuno-icons/styles`:
 | **Diamond** | `chrome` | Rotated 4-quadrant diamond SVG with `#55104f` glyph contrast. |
 | **Spotlight** | `spotlight` | Floating icon above a pixel-grid radial glow. |
 | **Metallic** | `metallic` | Conic anodized sheen with a soft center scrim. |
+| **Droplet** | `droplet` | Glossy liquid-glass orb with dual shines and a crisp meniscus ring. |
 
 ---
 

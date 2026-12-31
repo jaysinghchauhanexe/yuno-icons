@@ -27,7 +27,7 @@ const NAV_GROUPS = [
     label: "Using Icons",
     items: [
       { id: "customizing", title: "Customizing icons" },
-      { id: "styles", title: "6 signature styles" },
+      { id: "styles", title: "7 signature styles" },
       { id: "copying", title: "Copying & downloading" },
     ],
   },
@@ -286,7 +286,7 @@ export default function DocsPage() {
 
           <section id="styles" className="scroll-mt-10">
             <h2 className="font-serif text-[24px] font-normal tracking-[-0.01em]">
-              6 signature styles
+              7 signature styles
             </h2>
             <ul
               className="mt-4 list-disc space-y-2 pl-5"
@@ -298,6 +298,7 @@ export default function DocsPage() {
               <li><strong style={{ color: "var(--yuno-text)" }}>Diamond</strong> — rotated 4-quadrant Figma diamond SVG.</li>
               <li><strong style={{ color: "var(--yuno-text)" }}>Spotlight</strong> — floating icon above a pixel-grid radial glow.</li>
               <li><strong style={{ color: "var(--yuno-text)" }}>Metallic</strong> — conic anodized sheen with soft center scrim.</li>
+              <li><strong style={{ color: "var(--yuno-text)" }}>Droplet</strong> — glossy liquid-glass orb with dual shines and crisp meniscus ring.</li>
             </ul>
           </section>
 
@@ -545,7 +546,7 @@ export function Example() {
               Figma plugin
             </h2>
             <p className="mt-3" style={{ color: "var(--yuno-text-muted)" }}>
-              Search all 15,099 icons, switch between all 6 styles, and click or
+              Search all 15,099 icons, switch between all 7 styles, and click or
               drag-and-drop icons directly onto your Figma or FigJam canvas.
               Coming soon to the Figma Community.
             </p>

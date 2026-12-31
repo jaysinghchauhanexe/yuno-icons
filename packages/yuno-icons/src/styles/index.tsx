@@ -286,3 +286,86 @@ export const diamond: YunoStyleVariant = ({
     </span>
   );
 };
+
+export const droplet: YunoStyleVariant = ({
+  size,
+  bgColor,
+  theme,
+  glyph,
+}: YunoStyleContext) => {
+  const box = getBoxSize(size);
+  const isDark = theme === "dark";
+  const hasCustomBg = Boolean(bgColor);
+  const base = hasCustomBg
+    ? isDark
+      ? `color-mix(in srgb, ${bgColor} 78%, #0a0a0c)`
+      : `color-mix(in srgb, ${bgColor} 26%, #f5f5f7)`
+    : isDark
+      ? "#111113"
+      : "#f2f2f5";
+  const hi = hasCustomBg
+    ? `color-mix(in srgb, ${bgColor} 16%, #ffffff)`
+    : "#ffffff";
+  const rimShade = hasCustomBg
+    ? `color-mix(in srgb, ${bgColor} 48%, #000000)`
+    : "#000000";
+  const shineTop = hasCustomBg ? 0.34 : 0.18;
+  const shineBot = hasCustomBg ? 0.2 : 0.1;
+  const ringTop = hasCustomBg ? 0.62 : 0.42;
+  const ringBot = hasCustomBg ? 0.32 : 0.2;
+
+  return (
+    <span
+      style={{
+        position: "relative",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: box,
+        height: box,
+        borderRadius: "9999px",
+        overflow: "hidden",
+        color: isDark ? "#ffffff" : "#171717",
+        background: isDark
+          ? `radial-gradient(circle at 50% 50%, ${base} 46%, color-mix(in srgb, ${rimShade} 38%, ${base}) 80%, color-mix(in srgb, ${hi} 18%, ${base}) 100%)`
+          : `radial-gradient(circle at 50% 50%, ${base} 48%, color-mix(in srgb, ${rimShade} 12%, ${base}) 82%, color-mix(in srgb, ${rimShade} 22%, ${base}) 100%)`,
+        boxShadow: isDark
+          ? `inset 0 0 0 1px color-mix(in srgb, ${hi} ${hasCustomBg ? 18 : 8}%, transparent), inset 0 -2px 6px color-mix(in srgb, ${rimShade} ${hasCustomBg ? 26 : 16}%, transparent), 0 2px 6px rgba(0,0,0,0.28)`
+          : `inset 0 0 0 1px color-mix(in srgb, ${rimShade} 8%, transparent), inset 0 -2px 6px color-mix(in srgb, ${rimShade} 6%, transparent), 0 2px 6px color-mix(in srgb, ${rimShade} 6%, transparent)`,
+      }}
+    >
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: "9999px",
+          pointerEvents: "none",
+          background: isDark
+            ? `radial-gradient(circle at 22% 16%, color-mix(in srgb, ${hi} ${Math.round(shineTop * 100)}%, transparent) 0%, color-mix(in srgb, ${hi} ${Math.round(shineTop * 36)}%, transparent) 26%, transparent 54%), radial-gradient(circle at 80% 84%, color-mix(in srgb, ${hi} ${Math.round(shineBot * 100)}%, transparent) 0%, color-mix(in srgb, ${hi} ${Math.round(shineBot * 34)}%, transparent) 24%, transparent 50%)`
+            : `radial-gradient(circle at 22% 16%, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.3) 26%, transparent 56%), radial-gradient(circle at 80% 84%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 24%, transparent 50%)`,
+        }}
+      />
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: "9999px",
+          padding: 1,
+          pointerEvents: "none",
+          background: isDark
+            ? `conic-gradient(from 315deg, color-mix(in srgb, ${hi} ${Math.round(ringTop * 100)}%, transparent) 0deg, color-mix(in srgb, ${hi} ${Math.round(ringTop * 32)}%, transparent) 40deg, transparent 88deg, color-mix(in srgb, ${hi} ${Math.round(ringBot * 100)}%, transparent) 180deg, color-mix(in srgb, ${hi} ${Math.round(ringBot * 26)}%, transparent) 220deg, transparent 275deg, color-mix(in srgb, ${hi} ${Math.round(ringTop * 100)}%, transparent) 360deg)`
+            : `conic-gradient(from 315deg, rgba(255,255,255,0.95) 0deg, rgba(255,255,255,0.32) 40deg, color-mix(in srgb, ${rimShade} 12%, transparent) 105deg, rgba(255,255,255,0.62) 185deg, color-mix(in srgb, ${rimShade} 14%, transparent) 250deg, rgba(255,255,255,0.95) 360deg)`,
+          WebkitMask:
+            "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          WebkitMaskComposite: "xor",
+          maskComposite: "exclude",
+        }}
+      />
+      <span style={{ position: "relative", zIndex: 1, display: "inline-flex" }}>
+        {glyph}
+      </span>
+    </span>
+  );
+};
