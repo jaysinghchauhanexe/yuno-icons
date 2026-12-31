@@ -18,6 +18,7 @@ import {
   XLu,
 } from "yuno-icons";
 import { YunoLogo } from "./YunoLogo";
+import { SparklesIcon } from "./AnimatedIconsMore";
 
 const HAPTIC_SPRING = {
   type: "spring" as const,
@@ -44,6 +45,7 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [liveStars, setLiveStars] = useState<number | null>(null);
+  const [animatedHovered, setAnimatedHovered] = useState(false);
 
   // Always fetch live star count via server route (avoids browser 60/hr GitHub IP rate limit)
   useEffect(() => {
@@ -152,6 +154,22 @@ export function SiteHeader({
               >
                 <Link href="/explore" className={navLinkClass}>
                   Explore Icons
+                </Link>
+                <Link
+                  href="/animated"
+                  onMouseEnter={() => setAnimatedHovered(true)}
+                  onMouseLeave={() => setAnimatedHovered(false)}
+                  onFocus={() => setAnimatedHovered(true)}
+                  onBlur={() => setAnimatedHovered(false)}
+                  className={`inline-flex items-center gap-1.5 ${navLinkClass}`}
+                >
+                  <SparklesIcon
+                    size={14}
+                    strokeWidth={1.9}
+                    active={animatedHovered}
+                    className="shrink-0"
+                  />
+                  <span>Animated</span>
                 </Link>
                 <Link href="/docs" className={navLinkClass}>
                   Documentation
@@ -323,6 +341,27 @@ export function SiteHeader({
                     }`}
                   >
                     Explore Icons
+                  </Link>
+                  <Link
+                    href="/animated"
+                    onClick={() => setMenuOpen(false)}
+                    onMouseEnter={() => setAnimatedHovered(true)}
+                    onMouseLeave={() => setAnimatedHovered(false)}
+                    onFocus={() => setAnimatedHovered(true)}
+                    onBlur={() => setAnimatedHovered(false)}
+                    className={`inline-flex items-center gap-2 rounded-[10px] px-3.5 py-2.5 transition ${
+                      isDarkMode
+                        ? "text-white/90 hover:bg-white/10"
+                        : "text-[#171717]/90 hover:bg-black/[0.06]"
+                    }`}
+                  >
+                    <SparklesIcon
+                      size={15}
+                      strokeWidth={1.9}
+                      active={animatedHovered}
+                      className="shrink-0"
+                    />
+                    <span>Animated Icons</span>
                   </Link>
                   <Link
                     href="/docs"

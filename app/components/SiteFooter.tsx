@@ -12,6 +12,7 @@ import {
   PackageLu,
 } from "yuno-icons";
 import { YunoLogo } from "./YunoLogo";
+import { SparklesIcon } from "./AnimatedIconsMore";
 
 interface SiteFooterProps {
   isDarkMode: boolean;
@@ -21,6 +22,7 @@ interface SiteFooterProps {
 export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
   const [year, setYear] = useState(2026);
   const [copied, setCopied] = useState(false);
+  const [animatedHovered, setAnimatedHovered] = useState(false);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -105,6 +107,28 @@ export function SiteFooter({ isDarkMode, totalIcons = 0 }: SiteFooterProps) {
                     }`}
                   >
                     Explore Icons
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/animated"
+                    onMouseEnter={() => setAnimatedHovered(true)}
+                    onMouseLeave={() => setAnimatedHovered(false)}
+                    onFocus={() => setAnimatedHovered(true)}
+                    onBlur={() => setAnimatedHovered(false)}
+                    className={`inline-flex items-center gap-1.5 transition ${
+                      isDarkMode
+                        ? "text-white/70 hover:text-white"
+                        : "text-black/70 hover:text-black"
+                    }`}
+                  >
+                    <SparklesIcon
+                      size={13}
+                      strokeWidth={1.9}
+                      active={animatedHovered}
+                      className="shrink-0"
+                    />
+                    <span>Animated Icons</span>
                   </Link>
                 </li>
                 <li>
