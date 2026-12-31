@@ -8,7 +8,7 @@ import {
   useTransform,
 } from "framer-motion";
 import Link from "next/link";
-import { useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import {
   BrandFigmaTa,
   BrandGithubTa,
@@ -32,7 +32,7 @@ const ISSUE_URL =
 interface SiteHeaderProps {
   isDarkMode: boolean;
   onToggleTheme: (event?: MouseEvent<HTMLButtonElement>) => void;
-  githubStars: number | null;
+  githubStars?: number | null;
   inHero?: boolean;
 }
 
@@ -43,6 +43,25 @@ export function SiteHeader({
   inHero = false,
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [liveStars, setLiveStars] = useState<number | null>(null);
+
+  // Always fetch live star count via server route (avoids browser 60/hr GitHub IP rate limit)
+  useEffect(() => {
+    let active = true;
+    fetch("/api/github-stars", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { stars?: number | null } | null) => {
+        if (active && typeof data?.stars === "number") {
+          setLiveStars(data.stars);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const displayedStars = liveStars ?? githubStars ?? null;
 
   // Continuous, subtle scroll-linked progress (0 at top -> 1 after 140px scroll)
   const { scrollY } = useScroll();
@@ -195,7 +214,7 @@ export function SiteHeader({
                   <BrandGithubTa size={15} />
                   <span className="hidden sm:inline">Star</span>
                 </span>
-                {githubStars !== null && (
+                {displayedStars !== null && (
                   <span
                     className={`hidden h-full items-center border-l px-2.5 font-mono text-[11px] lining-nums tabular-nums sm:flex ${
                       isDarkMode
@@ -203,7 +222,7 @@ export function SiteHeader({
                         : "border-black/10 bg-black/[0.04] text-[#171717]/80"
                     }`}
                   >
-                    {githubStars.toLocaleString()}
+                    {displayedStars.toLocaleString()}
                   </span>
                 )}
               </motion.a>

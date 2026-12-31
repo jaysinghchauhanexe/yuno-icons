@@ -90,13 +90,13 @@ export function MessagesSquareIcon({
       <motion.path
         d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
         initial={false}
-        animate={active && !reduced ? { x: -0.6, y: -0.5 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: -0.6, y: -1 } : { x: 0, y: 0 }}
         transition={easeOut}
       />
       <motion.path
         d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"
         initial={false}
-        animate={active && !reduced ? { x: 0.6, y: 0.5 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: 0.6, y: 1 } : { x: 0, y: 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -171,14 +171,14 @@ export function InboxIcon({
       <motion.g
         initial={false}
         style={pivot(12, 20)}
-        animate={active && !reduced ? { scaleY: 0.97, y: 0.4 } : { scaleY: 1, y: 0 }}
+        animate={active && !reduced ? { scaleY: 0.97, y: 0.8 } : { scaleY: 1, y: 0 }}
         transition={easeOut}
       >
         <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" />
         <motion.path
           d="M22 12h-6l-2 3h-4l-2-3H2"
           initial={false}
-          animate={active && !reduced ? { y: 0.9 } : { y: 0 }}
+          animate={active && !reduced ? { y: 1.7 } : { y: 0 }}
           transition={easeOut}
         />
       </motion.g>
@@ -327,10 +327,10 @@ export function HashIcon({
   const { reduced, easeOut } = useMotionTokens(duration);
   return (
     <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
-      <motion.path d="M4 9h16" initial={false} animate={active && !reduced ? { x: 0.7 } : { x: 0 }} transition={easeOut} />
-      <motion.path d="M4 15h16" initial={false} animate={active && !reduced ? { x: -0.7 } : { x: 0 }} transition={easeOut} />
-      <motion.path d="M10 3L8 21" initial={false} animate={active && !reduced ? { y: 0.5 } : { y: 0 }} transition={easeOut} />
-      <motion.path d="M16 3l-2 18" initial={false} animate={active && !reduced ? { y: -0.5 } : { y: 0 }} transition={easeOut} />
+      <motion.path d="M4 9h16" initial={false} animate={active && !reduced ? { x: 1.3 } : { x: 0 }} transition={easeOut} />
+      <motion.path d="M4 15h16" initial={false} animate={active && !reduced ? { x: -1.3 } : { x: 0 }} transition={easeOut} />
+      <motion.path d="M10 3L8 21" initial={false} animate={active && !reduced ? { y: 1 } : { y: 0 }} transition={easeOut} />
+      <motion.path d="M16 3l-2 18" initial={false} animate={active && !reduced ? { y: -1 } : { y: 0 }} transition={easeOut} />
     </IconSvg>
   );
 }
@@ -349,13 +349,13 @@ export function QuoteIcon({
       <motion.path
         d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1a6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
         initial={false}
-        animate={active && !reduced ? { y: -0.9, x: -0.3 } : { y: 0, x: 0 }}
+        animate={active && !reduced ? { y: -0.9, x: -0.6 } : { y: 0, x: 0 }}
         transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_OUT_CURVE }}
       />
       <motion.path
         d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1a6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
         initial={false}
-        animate={active && !reduced ? { y: -0.9, x: 0.3 } : { y: 0, x: 0 }}
+        animate={active && !reduced ? { y: -0.9, x: 0.6 } : { y: 0, x: 0 }}
         transition={reduced ? INSTANT : { duration: baseSec, delay: baseSec * 0.1, ease: EASE_OUT_CURVE }}
       />
     </IconSvg>
@@ -437,7 +437,7 @@ export function MegaphoneIcon({
       <motion.g
         initial={false}
         style={pivot(8, 13)}
-        animate={active && !reduced ? { rotate: -7, x: 0.4 } : { rotate: 0, x: 0 }}
+        animate={active && !reduced ? { rotate: -7, x: 0.8 } : { rotate: 0, x: 0 }}
         transition={easeOut}
       >
         <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
@@ -531,7 +531,7 @@ export function UserIcon({
         cy="7"
         r="4"
         initial={false}
-        animate={active && !reduced ? { y: -0.9 } : { y: 0 }}
+        animate={active && !reduced ? { y: -1.7 } : { y: 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -585,7 +585,7 @@ export function UserCheckIcon({
   );
 }
 
-/* 21. UserX — UserXLu */
+/* 21. UserX — UserXLu: user steps back as X strokes draw crisply */
 export function UserXIcon({
   active = false,
   size = DEFAULT_SIZE,
@@ -593,19 +593,33 @@ export function UserXIcon({
   duration = DEFAULT_DURATION,
   className,
 }: AnimatedIconProps) {
-  const { reduced, easeOut } = useMotionTokens(duration);
+  const { reduced, easeOut, baseSec } = useMotionTokens(duration);
   return (
-    <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
+    <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
       <motion.g
         initial={false}
-        style={pivot(19.5, 10.5)}
-        animate={active && !reduced ? { scale: 1.12, rotate: 90 } : { scale: 1, rotate: 0 }}
+        animate={active && !reduced ? { x: -1.9 } : { x: 0 }}
         transition={easeOut}
       >
-        <path d="m17 8l5 5m0-5l-5 5" />
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
       </motion.g>
+      <motion.path
+        d="m17 8l5 5"
+        initial={false}
+        animate={active && !reduced ? { pathLength: [0, 1] } : { pathLength: 1 }}
+        transition={reduced ? INSTANT : { duration: baseSec * 0.72, ease: EASE_OUT_CURVE }}
+      />
+      <motion.path
+        d="m22 8l-5 5"
+        initial={false}
+        animate={active && !reduced ? { pathLength: [0, 1] } : { pathLength: 1 }}
+        transition={
+          reduced
+            ? INSTANT
+            : { duration: baseSec * 0.72, delay: baseSec * 0.14, ease: EASE_OUT_CURVE }
+        }
+      />
     </IconSvg>
   );
 }
@@ -625,7 +639,7 @@ export function UsersIcon({
       <circle cx="9" cy="7" r="4" />
       <motion.g
         initial={false}
-        animate={active && !reduced ? { x: 0.9 } : { x: 0 }}
+        animate={active && !reduced ? { x: 1.7 } : { x: 0 }}
         transition={easeOut}
       >
         <path d="M16 3.128a4 4 0 0 1 0 7.744" />
@@ -650,7 +664,7 @@ export function ContactIcon({
       <motion.path
         d="M16 2v2M8 2v2"
         initial={false}
-        animate={active && !reduced ? { y: -0.7 } : { y: 0 }}
+        animate={active && !reduced ? { y: -1.3 } : { y: 0 }}
         transition={easeOut}
       />
       <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
@@ -659,7 +673,7 @@ export function ContactIcon({
         cy="10"
         r="3"
         initial={false}
-        animate={active && !reduced ? { y: -0.5 } : { y: 0 }}
+        animate={active && !reduced ? { y: -1 } : { y: 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -689,7 +703,7 @@ export function SmileIcon({
         d="M16.472 15a6 6 0 0 1-8.943 0"
         initial={false}
         style={pivot(12, 15)}
-        animate={active && !reduced ? { y: -0.5, scaleX: 1.06 } : { y: 0, scaleX: 1 }}
+        animate={active && !reduced ? { y: -1, scaleX: 1.06 } : { y: 0, scaleX: 1 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -772,7 +786,7 @@ export function AwardIcon({
         r="6"
         initial={false}
         style={pivot(12, 8)}
-        animate={active && !reduced ? { y: -0.7, scale: 1.04 } : { y: 0, scale: 1 }}
+        animate={active && !reduced ? { y: -1.3, scale: 1.04 } : { y: 0, scale: 1 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -794,7 +808,7 @@ export function CrownIcon({
         d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"
         initial={false}
         style={pivot(12, 15)}
-        animate={active && !reduced ? { y: -1.1, scale: 1.03 } : { y: 0, scale: 1 }}
+        animate={active && !reduced ? { y: -2.1, scale: 1.03 } : { y: 0, scale: 1 }}
         transition={easeOut}
       />
       <path d="M5 21h14" />
@@ -818,7 +832,7 @@ export function LockOpenIcon({
         d="M7 11V7a5 5 0 0 1 9.9-1"
         initial={false}
         style={pivot(7, 11)}
-        animate={active && !reduced ? { y: -1.2, rotate: -6 } : { y: 0, rotate: 0 }}
+        animate={active && !reduced ? { y: -1.6, rotate: -6 } : { y: 0, rotate: 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -996,25 +1010,25 @@ export function ScanIcon({
       <motion.path
         d="M3 7V5a2 2 0 0 1 2-2h2"
         initial={false}
-        animate={active && !reduced ? { x: 0.8, y: 0.8 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: 0.8, y: 1.5 } : { x: 0, y: 0 }}
         transition={easeOut}
       />
       <motion.path
         d="M17 3h2a2 2 0 0 1 2 2v2"
         initial={false}
-        animate={active && !reduced ? { x: -0.8, y: 0.8 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: -0.8, y: 1.5 } : { x: 0, y: 0 }}
         transition={easeOut}
       />
       <motion.path
         d="M21 17v2a2 2 0 0 1-2 2h-2"
         initial={false}
-        animate={active && !reduced ? { x: -0.8, y: -0.8 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: -0.8, y: -1.5 } : { x: 0, y: 0 }}
         transition={easeOut}
       />
       <motion.path
         d="M7 21H5a2 2 0 0 1-2-2v-2"
         initial={false}
-        animate={active && !reduced ? { x: 0.8, y: -0.8 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: 0.8, y: -1.5 } : { x: 0, y: 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1060,7 +1074,7 @@ export function CreditCardIcon({
       <motion.g
         initial={false}
         style={pivot(12, 12)}
-        animate={active && !reduced ? { y: -0.7, rotate: -2 } : { y: 0, rotate: 0 }}
+        animate={active && !reduced ? { y: -1.3, rotate: -2 } : { y: 0, rotate: 0 }}
         transition={easeOut}
       >
         <rect width="20" height="14" x="2" y="5" rx="2" />
@@ -1068,7 +1082,7 @@ export function CreditCardIcon({
         <motion.path
           d="M6 14h2"
           initial={false}
-          animate={active && !reduced ? { x: 1.2 } : { x: 0 }}
+          animate={active && !reduced ? { x: 1.6 } : { x: 0 }}
           transition={quick}
         />
       </motion.g>
@@ -1076,7 +1090,7 @@ export function CreditCardIcon({
   );
 }
 
-/* 39. Wallet — WalletLu */
+/* 39. Wallet — WalletLu: flap & clasp slide cleanly open */
 export function WalletIcon({
   active = false,
   size = DEFAULT_SIZE,
@@ -1084,15 +1098,19 @@ export function WalletIcon({
   duration = DEFAULT_DURATION,
   className,
 }: AnimatedIconProps) {
-  const { reduced, easeOut } = useMotionTokens(duration);
+  const { reduced, baseSec } = useMotionTokens(duration);
   return (
-    <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
+    <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
       <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
       <motion.path
         d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
         initial={false}
-        animate={active && !reduced ? { x: -0.6 } : { x: 0 }}
-        transition={easeOut}
+        animate={
+          active && !reduced
+            ? { x: -2.2, y: -1.1 }
+            : { x: 0, y: 0 }
+        }
+        transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_OUT_CURVE }}
       />
     </IconSvg>
   );
@@ -1111,7 +1129,7 @@ export function ReceiptIcon({
     <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
       <motion.g
         initial={false}
-        animate={active && !reduced ? { y: 0.9 } : { y: 0 }}
+        animate={active && !reduced ? { y: 1.7 } : { y: 0 }}
         transition={easeOut}
       >
         <path d="M4 3a1 1 0 0 1 1-1a1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1a1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2a1 1 0 0 1-1-1z" />
@@ -1162,7 +1180,7 @@ export function PercentIcon({
         cy="6.5"
         r="2.5"
         initial={false}
-        animate={active && !reduced ? { x: 0.7, y: 0.7 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: 0.7, y: 1.3 } : { x: 0, y: 0 }}
         transition={easeOut}
       />
       <motion.circle
@@ -1170,7 +1188,7 @@ export function PercentIcon({
         cy="17.5"
         r="2.5"
         initial={false}
-        animate={active && !reduced ? { x: -0.7, y: -0.7 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: -0.7, y: -1.3 } : { x: 0, y: 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1214,7 +1232,7 @@ export function CoinsIcon({
       <path d="m6.134 14.768l.866-.5l2 3.464" />
       <motion.g
         initial={false}
-        animate={active && !reduced ? { x: 0.5, y: -1.0 } : { x: 0, y: 0 }}
+        animate={active && !reduced ? { x: 0.5, y: -1.9 } : { x: 0, y: 0 }}
         transition={easeOut}
       >
         <circle cx="16" cy="8" r="6" />
@@ -1238,7 +1256,7 @@ export function PackageIcon({
       <motion.g
         initial={false}
         style={pivot(12, 12)}
-        animate={active && !reduced ? { y: -0.7, scale: 1.03 } : { y: 0, scale: 1 }}
+        animate={active && !reduced ? { y: -1.3, scale: 1.03 } : { y: 0, scale: 1 }}
         transition={easeOut}
       >
         <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12" />
@@ -1294,7 +1312,7 @@ export function GiftIcon({
       <motion.g
         initial={false}
         style={pivot(12, 7)}
-        animate={active && !reduced ? { y: -1.5, rotate: -3 } : { y: 0, rotate: 0 }}
+        animate={active && !reduced ? { y: -2, rotate: -3 } : { y: 0, rotate: 0 }}
         transition={easeOut}
       >
         <rect width="18" height="4" x="3" y="7" rx="1" />
@@ -1320,14 +1338,14 @@ export function StoreIcon({
       <motion.path
         d="M21.774 10.31a1.12 1.12 0 0 0-1.549 0a2.5 2.5 0 0 1-3.451 0a1.12 1.12 0 0 0-1.548 0a2.5 2.5 0 0 1-3.452 0a1.12 1.12 0 0 0-1.549 0a2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"
         initial={false}
-        animate={active && !reduced ? { y: 0.7 } : { y: 0 }}
+        animate={active && !reduced ? { y: 1.3 } : { y: 0 }}
         transition={easeOut}
       />
     </IconSvg>
   );
 }
 
-/* 49. Briefcase — BriefcaseLu */
+/* 49. Briefcase — BriefcaseLu: handle lifts up as case settles into grip */
 export function BriefcaseIcon({
   active = false,
   size = DEFAULT_SIZE,
@@ -1335,15 +1353,24 @@ export function BriefcaseIcon({
   duration = DEFAULT_DURATION,
   className,
 }: AnimatedIconProps) {
-  const { reduced, easeOut } = useMotionTokens(duration);
+  const { reduced, baseSec } = useMotionTokens(duration);
   return (
     <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
-      <rect width="20" height="14" x="2" y="6" rx="2" />
+      <motion.rect
+        width="20"
+        height="14"
+        x="2"
+        y="6"
+        rx="2"
+        initial={false}
+        animate={active && !reduced ? { y: 1.6 } : { y: 0 }}
+        transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_OUT_CURVE }}
+      />
       <motion.path
         d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"
         initial={false}
-        animate={active && !reduced ? { y: -0.7 } : { y: 0 }}
-        transition={easeOut}
+        animate={active && !reduced ? { y: -2.4 } : { y: 0 }}
+        transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_OUT_CURVE }}
       />
     </IconSvg>
   );

@@ -99,7 +99,7 @@ export function ChevronsUpIcon({
       <motion.path
         d="m17 18l-5-5l-5 5"
         initial={false}
-        animate={{ y: active && !reduced ? -1.8 : 0 }}
+        animate={{ y: active && !reduced ? -2.4 : 0 }}
         transition={
           reduced
             ? instant
@@ -129,7 +129,7 @@ export function ChevronsDownIcon({
       <motion.path
         d="m7 6l5 5l5-5"
         initial={false}
-        animate={{ y: active && !reduced ? 1.8 : 0 }}
+        animate={{ y: active && !reduced ? 2.4 : 0 }}
         transition={
           reduced
             ? instant
@@ -175,7 +175,7 @@ export function ChevronsLeftIcon({
       <motion.path
         d="m18 17l-5-5l5-5"
         initial={false}
-        animate={{ x: active && !reduced ? -1.8 : 0 }}
+        animate={{ x: active && !reduced ? -2.4 : 0 }}
         transition={
           reduced
             ? instant
@@ -205,7 +205,7 @@ export function ChevronsRightIcon({
       <motion.path
         d="m6 17l5-5l-5-5"
         initial={false}
-        animate={{ x: active && !reduced ? 1.8 : 0 }}
+        animate={{ x: active && !reduced ? 2.4 : 0 }}
         transition={
           reduced
             ? instant
@@ -249,8 +249,8 @@ export function ArrowUpRightIcon({
         d="M7 7h10v10M7 17L17 7"
         initial={false}
         animate={{
-          x: active && !reduced ? 1.5 : 0,
-          y: active && !reduced ? -1.5 : 0,
+          x: active && !reduced ? 2 : 0,
+          y: active && !reduced ? -2 : 0,
         }}
         transition={easeOut}
       />
@@ -279,8 +279,8 @@ export function ArrowUpLeftIcon({
         d="M7 17V7h10m0 10L7 7"
         initial={false}
         animate={{
-          x: active && !reduced ? -1.5 : 0,
-          y: active && !reduced ? -1.5 : 0,
+          x: active && !reduced ? -2 : 0,
+          y: active && !reduced ? -2 : 0,
         }}
         transition={easeOut}
       />
@@ -309,8 +309,8 @@ export function ArrowDownRightIcon({
         d="m7 7l10 10m0-10v10H7"
         initial={false}
         animate={{
-          x: active && !reduced ? 1.5 : 0,
-          y: active && !reduced ? 1.5 : 0,
+          x: active && !reduced ? 2 : 0,
+          y: active && !reduced ? 2 : 0,
         }}
         transition={easeOut}
       />
@@ -339,8 +339,8 @@ export function ArrowDownLeftIcon({
         d="M17 7L7 17m10 0H7V7"
         initial={false}
         animate={{
-          x: active && !reduced ? -1.5 : 0,
-          y: active && !reduced ? 1.5 : 0,
+          x: active && !reduced ? -2 : 0,
+          y: active && !reduced ? 2 : 0,
         }}
         transition={easeOut}
       />
@@ -368,13 +368,13 @@ export function ArrowLeftRightIcon({
       <motion.path
         d="M8 3L4 7l4 4M4 7h16"
         initial={false}
-        animate={{ x: active && !reduced ? -1.6 : 0 }}
+        animate={{ x: active && !reduced ? -2.2 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="m16 21l4-4l-4-4m4 4H4"
         initial={false}
-        animate={{ x: active && !reduced ? 1.6 : 0 }}
+        animate={{ x: active && !reduced ? 2.2 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -401,13 +401,13 @@ export function ArrowUpDownIcon({
       <motion.path
         d="m21 16l-4 4l-4-4m4 4V4"
         initial={false}
-        animate={{ y: active && !reduced ? 1.6 : 0 }}
+        animate={{ y: active && !reduced ? 2.2 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="M3 8l4-4l4 4M7 4v16"
         initial={false}
-        animate={{ y: active && !reduced ? -1.6 : 0 }}
+        animate={{ y: active && !reduced ? -2.2 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -434,7 +434,7 @@ export function MoveRightIcon({
       <motion.path
         d="M2 12h20"
         initial={false}
-        animate={{ x: active && !reduced ? 1.4 : 0 }}
+        animate={{ x: active && !reduced ? 1.9 : 0 }}
         transition={easeOut}
       />
       <motion.path
@@ -467,7 +467,7 @@ export function MoveLeftIcon({
       <motion.path
         d="M2 12h20"
         initial={false}
-        animate={{ x: active && !reduced ? -1.4 : 0 }}
+        animate={{ x: active && !reduced ? -1.9 : 0 }}
         transition={easeOut}
       />
       <motion.path
@@ -500,7 +500,7 @@ export function MoveUpIcon({
       <motion.path
         d="M12 2v20"
         initial={false}
-        animate={{ y: active && !reduced ? -1.4 : 0 }}
+        animate={{ y: active && !reduced ? -1.9 : 0 }}
         transition={easeOut}
       />
       <motion.path
@@ -533,7 +533,7 @@ export function MoveDownIcon({
       <motion.path
         d="M12 2v20"
         initial={false}
-        animate={{ y: active && !reduced ? 1.4 : 0 }}
+        animate={{ y: active && !reduced ? 1.9 : 0 }}
         transition={easeOut}
       />
       <motion.path
@@ -567,7 +567,7 @@ export function CornerDownRightIcon({
       <motion.path
         d="m15 10l5 5l-5 5"
         initial={false}
-        animate={{ x: active && !reduced ? 1.8 : 0 }}
+        animate={{ x: active && !reduced ? 2.4 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -595,7 +595,7 @@ export function CornerUpLeftIcon({
       <motion.path
         d="M9 14L4 9l5-5"
         initial={false}
-        animate={{ x: active && !reduced ? -1.8 : 0 }}
+        animate={{ x: active && !reduced ? -2.4 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -624,7 +624,7 @@ export function Undo2Icon({
         style={pivot(12, 13.5)}
         animate={{
           rotate: active && !reduced ? -14 : 0,
-          x: active && !reduced ? -0.9 : 0,
+          x: active && !reduced ? -1.7 : 0,
         }}
         transition={easeInOut}
       >
@@ -657,7 +657,7 @@ export function Redo2Icon({
         style={pivot(12, 13.5)}
         animate={{
           rotate: active && !reduced ? 14 : 0,
-          x: active && !reduced ? 0.9 : 0,
+          x: active && !reduced ? 1.7 : 0,
         }}
         transition={easeInOut}
       >
@@ -739,8 +739,8 @@ export function Maximize2Icon({
         d="M15 3h6v6m0-6l-7 7"
         initial={false}
         animate={{
-          x: active && !reduced ? 1.3 : 0,
-          y: active && !reduced ? -1.3 : 0,
+          x: active && !reduced ? 1.8 : 0,
+          y: active && !reduced ? -1.8 : 0,
         }}
         transition={easeOut}
       />
@@ -748,8 +748,8 @@ export function Maximize2Icon({
         d="M3 21l7-7m-1 7H3v-6"
         initial={false}
         animate={{
-          x: active && !reduced ? -1.3 : 0,
-          y: active && !reduced ? 1.3 : 0,
+          x: active && !reduced ? -1.8 : 0,
+          y: active && !reduced ? 1.8 : 0,
         }}
         transition={easeOut}
       />
@@ -778,8 +778,8 @@ export function Minimize2Icon({
         d="m14 10l7-7m-1 7h-6V4"
         initial={false}
         animate={{
-          x: active && !reduced ? -1.3 : 0,
-          y: active && !reduced ? 1.3 : 0,
+          x: active && !reduced ? -1.8 : 0,
+          y: active && !reduced ? 1.8 : 0,
         }}
         transition={easeOut}
       />
@@ -787,8 +787,8 @@ export function Minimize2Icon({
         d="M3 21l7-7m-6 0h6v6"
         initial={false}
         animate={{
-          x: active && !reduced ? 1.3 : 0,
-          y: active && !reduced ? -1.3 : 0,
+          x: active && !reduced ? 1.8 : 0,
+          y: active && !reduced ? -1.8 : 0,
         }}
         transition={easeOut}
       />
@@ -1077,7 +1077,7 @@ export function SidebarIcon({
       <motion.path
         d="M9 3v18"
         initial={false}
-        animate={{ x: active && !reduced ? 1.4 : 0 }}
+        animate={{ x: active && !reduced ? 1.9 : 0 }}
         transition={
           reduced ? instant : { duration: baseSec, ease: EASE_OUT_CURVE }
         }
@@ -1202,25 +1202,25 @@ export function LayoutListIcon({
       <motion.path
         d="M14 4h7"
         initial={false}
-        animate={{ x: active && !reduced ? 1.2 : 0 }}
+        animate={{ x: active && !reduced ? 1.6 : 0 }}
         transition={lineTransition(0)}
       />
       <motion.path
         d="M14 9h7"
         initial={false}
-        animate={{ x: active && !reduced ? 1.2 : 0 }}
+        animate={{ x: active && !reduced ? 1.6 : 0 }}
         transition={lineTransition(0.06)}
       />
       <motion.path
         d="M14 15h7"
         initial={false}
-        animate={{ x: active && !reduced ? 1.2 : 0 }}
+        animate={{ x: active && !reduced ? 1.6 : 0 }}
         transition={lineTransition(0.12)}
       />
       <motion.path
         d="M14 20h7"
         initial={false}
-        animate={{ x: active && !reduced ? 1.2 : 0 }}
+        animate={{ x: active && !reduced ? 1.6 : 0 }}
         transition={lineTransition(0.18)}
       />
     </IconSvg>
@@ -1406,7 +1406,7 @@ export function LayersIcon({
       <motion.path
         d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
         initial={false}
-        animate={{ y: active && !reduced ? 0.8 : 0 }}
+        animate={{ y: active && !reduced ? 1.5 : 0 }}
         transition={
           reduced ? instant : { duration: baseSec, ease: EASE_OUT_CURVE }
         }
@@ -1414,7 +1414,7 @@ export function LayersIcon({
       <motion.path
         d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
         initial={false}
-        animate={{ y: active && !reduced ? -0.6 : 0 }}
+        animate={{ y: active && !reduced ? -1.1 : 0 }}
         transition={
           reduced
             ? instant
@@ -1460,7 +1460,7 @@ export function AppWindowIcon({
       <motion.path
         d="M14 4v4"
         initial={false}
-        animate={{ x: active && !reduced ? -1.4 : 0 }}
+        animate={{ x: active && !reduced ? -1.9 : 0 }}
         transition={
           reduced ? instant : { duration: baseSec, ease: EASE_OUT_CURVE }
         }
@@ -1468,7 +1468,7 @@ export function AppWindowIcon({
       <motion.path
         d="M18 4v4"
         initial={false}
-        animate={{ x: active && !reduced ? -1.4 : 0 }}
+        animate={{ x: active && !reduced ? -1.9 : 0 }}
         transition={
           reduced
             ? instant
@@ -1505,8 +1505,8 @@ export function SplitIcon({
         d="M8 3H3v5"
         initial={false}
         animate={{
-          x: active && !reduced ? -1 : 0,
-          y: active && !reduced ? -1 : 0,
+          x: active && !reduced ? -1.9 : 0,
+          y: active && !reduced ? -1.9 : 0,
         }}
         transition={easeOut}
       />
@@ -1514,8 +1514,8 @@ export function SplitIcon({
         d="m15 9l6-6M16 3h5v5"
         initial={false}
         animate={{
-          x: active && !reduced ? 1 : 0,
-          y: active && !reduced ? -1 : 0,
+          x: active && !reduced ? 1.9 : 0,
+          y: active && !reduced ? -1.9 : 0,
         }}
         transition={easeOut}
       />
@@ -1545,9 +1545,9 @@ export function NavigationIcon({
         initial={false}
         style={pivot(12, 12)}
         animate={{
-          x: active && !reduced ? 1.1 : 0,
-          y: active && !reduced ? -1.1 : 0,
-          rotate: active && !reduced ? 10 : 0,
+          x: active && !reduced ? 2.1 : 0,
+          y: active && !reduced ? -2.1 : 0,
+          rotate: active && !reduced ? 18 : 0,
         }}
         transition={easeInOut}
       />
@@ -1675,7 +1675,7 @@ export function SignpostIcon({
         d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"
         initial={false}
         style={pivot(12, 9.5)}
-        animate={{ rotate: active && !reduced ? -6 : 0 }}
+        animate={{ rotate: active && !reduced ? -11 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1700,7 +1700,7 @@ export function FlagIcon({
         initial={false}
         style={pivot(4, 9)}
         animate={{
-          rotate: active && !reduced ? -4 : 0,
+          rotate: active && !reduced ? -7 : 0,
           skewY: active && !reduced ? -3 : 0,
         }}
         transition={easeInOut}
@@ -1724,7 +1724,7 @@ export function AnchorIcon({
       <motion.g
         initial={false}
         style={pivot(12, 4)}
-        animate={{ rotate: active && !reduced ? 9 : 0 }}
+        animate={{ rotate: active && !reduced ? 16 : 0 }}
         transition={easeInOut}
       >
         <path d="M12 6v16m7-9l2-1a9 9 0 0 1-18 0l2 1m4-2h6" />

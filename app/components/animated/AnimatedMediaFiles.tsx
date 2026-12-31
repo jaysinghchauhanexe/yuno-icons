@@ -43,7 +43,7 @@ export function PauseIcon({
         initial={false}
         style={pivot(7.5, 12)}
         animate={{
-          x: active && !reduced ? -0.9 : 0,
+          x: active && !reduced ? -1.7 : 0,
           scaleY: active && !reduced ? 0.94 : 1,
         }}
         transition={easeOut}
@@ -57,7 +57,7 @@ export function PauseIcon({
         initial={false}
         style={pivot(16.5, 12)}
         animate={{
-          x: active && !reduced ? 0.9 : 0,
+          x: active && !reduced ? 1.7 : 0,
           scaleY: active && !reduced ? 0.94 : 1,
         }}
         transition={easeOut}
@@ -305,13 +305,13 @@ export function ShuffleIcon({
       <motion.path
         d="m18 2l4 4l-4 4"
         initial={false}
-        animate={{ x: active && !reduced ? 1.2 : 0 }}
+        animate={{ x: active && !reduced ? 1.6 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="m18 14l4 4l-4 4"
         initial={false}
-        animate={{ x: active && !reduced ? 1.2 : 0 }}
+        animate={{ x: active && !reduced ? 1.6 : 0 }}
         transition={
           reduced
             ? INSTANT
@@ -340,7 +340,7 @@ export function RepeatIcon({
     <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
       <motion.g
         initial={false}
-        animate={{ x: active && !reduced ? 1.2 : 0 }}
+        animate={{ x: active && !reduced ? 1.6 : 0 }}
         transition={easeInOut}
       >
         <path d="m17 2l4 4l-4 4" />
@@ -348,7 +348,7 @@ export function RepeatIcon({
       </motion.g>
       <motion.g
         initial={false}
-        animate={{ x: active && !reduced ? -1.2 : 0 }}
+        animate={{ x: active && !reduced ? -1.6 : 0 }}
         transition={easeInOut}
       >
         <path d="M7 22l-4-4l4-4" />
@@ -376,7 +376,7 @@ export function Volume1Icon({
         initial={false}
         style={pivot(11, 12)}
         animate={{
-          x: active && !reduced ? 1.1 : 0,
+          x: active && !reduced ? 2.1 : 0,
           scale: active && !reduced ? 1.08 : 1,
           opacity: active ? 1 : 0.86,
         }}
@@ -401,7 +401,7 @@ export function VolumeXIcon({
       <motion.path
         d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"
         initial={false}
-        animate={{ x: active && !reduced ? -0.7 : 0 }}
+        animate={{ x: active && !reduced ? -1.3 : 0 }}
         transition={easeOut}
       />
       <motion.g
@@ -628,8 +628,8 @@ export function VideoIcon({
         initial={false}
         style={pivot(16, 12)}
         animate={{
-          rotate: active && !reduced ? -8 : 0,
-          x: active && !reduced ? 0.5 : 0,
+          rotate: active && !reduced ? -14 : 0,
+          x: active && !reduced ? 1 : 0,
         }}
         transition={easeOut}
       />
@@ -702,13 +702,13 @@ export function ImageIcon({
           cy="9"
           r="2"
           initial={false}
-          animate={{ y: active && !reduced ? -0.9 : 0 }}
+          animate={{ y: active && !reduced ? -1.7 : 0 }}
           transition={easeOut}
         />
         <motion.path
           d="m21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
           initial={false}
-          animate={{ y: active && !reduced ? -0.7 : 0 }}
+          animate={{ y: active && !reduced ? -1.3 : 0 }}
           transition={easeOut}
         />
       </g>
@@ -765,8 +765,8 @@ export function FocusIcon({
         d="M3 7V5a2 2 0 0 1 2-2h2"
         initial={false}
         animate={{
-          x: active && !reduced ? 1 : 0,
-          y: active && !reduced ? 1 : 0,
+          x: active && !reduced ? 1.9 : 0,
+          y: active && !reduced ? 1.9 : 0,
         }}
         transition={easeOut}
       />
@@ -774,8 +774,8 @@ export function FocusIcon({
         d="M17 3h2a2 2 0 0 1 2 2v2"
         initial={false}
         animate={{
-          x: active && !reduced ? -1 : 0,
-          y: active && !reduced ? 1 : 0,
+          x: active && !reduced ? -1.9 : 0,
+          y: active && !reduced ? 1.9 : 0,
         }}
         transition={easeOut}
       />
@@ -783,8 +783,8 @@ export function FocusIcon({
         d="M21 17v2a2 2 0 0 1-2 2h-2"
         initial={false}
         animate={{
-          x: active && !reduced ? -1 : 0,
-          y: active && !reduced ? -1 : 0,
+          x: active && !reduced ? -1.9 : 0,
+          y: active && !reduced ? -1.9 : 0,
         }}
         transition={easeOut}
       />
@@ -792,8 +792,8 @@ export function FocusIcon({
         d="M7 21H5a2 2 0 0 1-2-2v-2"
         initial={false}
         animate={{
-          x: active && !reduced ? 1 : 0,
-          y: active && !reduced ? -1 : 0,
+          x: active && !reduced ? 1.9 : 0,
+          y: active && !reduced ? -1.9 : 0,
         }}
         transition={easeOut}
       />
@@ -934,13 +934,13 @@ export function FileCodeIcon({
       <motion.path
         d="m10 12.5L8 15l2 2.5"
         initial={false}
-        animate={{ x: active && !reduced ? -0.8 : 0 }}
+        animate={{ x: active && !reduced ? -1.5 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="m14 12.5l2 2.5l-2 2.5"
         initial={false}
-        animate={{ x: active && !reduced ? 0.8 : 0 }}
+        animate={{ x: active && !reduced ? 1.5 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1089,16 +1089,16 @@ export function FilesIcon({
         d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"
         initial={false}
         animate={{
-          x: active && !reduced ? -0.9 : 0,
-          y: active && !reduced ? 0.8 : 0,
+          x: active && !reduced ? -1.7 : 0,
+          y: active && !reduced ? 1.5 : 0,
         }}
         transition={easeOut}
       />
       <motion.g
         initial={false}
         animate={{
-          x: active && !reduced ? 0.9 : 0,
-          y: active && !reduced ? -0.8 : 0,
+          x: active && !reduced ? 1.7 : 0,
+          y: active && !reduced ? -1.5 : 0,
         }}
         transition={easeOut}
       >
@@ -1130,7 +1130,7 @@ export function ArchiveIcon({
         initial={false}
         style={pivot(12, 5.5)}
         animate={{
-          y: active && !reduced ? -1.4 : 0,
+          y: active && !reduced ? -1.9 : 0,
         }}
         transition={easeOut}
       />
@@ -1138,14 +1138,14 @@ export function ArchiveIcon({
       <motion.path
         d="M10 12h4"
         initial={false}
-        animate={{ y: active && !reduced ? 0.6 : 0 }}
+        animate={{ y: active && !reduced ? 1.1 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
   );
 }
 
-/* 31. BookOpen — BookOpenLu: spine stays grounded as covers open slightly */
+/* 31. BookOpen — BookOpenLu: pages visibly turn open around the spine */
 export function BookOpenIcon({
   active = false,
   size = 28,
@@ -1153,36 +1153,38 @@ export function BookOpenIcon({
   duration = DEFAULT_DURATION_MS,
   className,
 }: AnimatedIconProps) {
-  const { reduced, easeOut } = useMotionTokens(duration);
+  const { reduced, easeOut, baseSec } = useMotionTokens(duration);
 
   return (
-    <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
+    <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
       <path d="M12 5v16" />
       <motion.path
         d="M12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2"
         initial={false}
         style={pivot(12, 13)}
-        animate={{
-          scaleX: active && !reduced ? 1.04 : 1,
-          y: active && !reduced ? -0.5 : 0,
-        }}
-        transition={easeOut}
+        animate={
+          active && !reduced
+            ? { rotate: [0, -9, -4], scaleX: [1, 0.88, 1], y: [0, -1.4, -0.5] }
+            : { rotate: 0, scaleX: 1, y: 0 }
+        }
+        transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_OUT_CURVE }}
       />
       <motion.path
         d="M12 21a5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5"
         initial={false}
         style={pivot(12, 13)}
-        animate={{
-          scaleX: active && !reduced ? 1.04 : 1,
-          y: active && !reduced ? -0.5 : 0,
-        }}
-        transition={easeOut}
+        animate={
+          active && !reduced
+            ? { rotate: [0, 9, 4], scaleX: [1, 0.88, 1], y: [0, -1.4, -0.5] }
+            : { rotate: 0, scaleX: 1, y: 0 }
+        }
+        transition={reduced ? INSTANT : easeOut}
       />
     </IconSvg>
   );
 }
 
-/* 32. Notebook — NotebookLu: binding rings nudge in sequence */
+/* 32. Notebook — NotebookLu: pure silhouette gently tilts from its spiral spine */
 export function NotebookIcon({
   active = false,
   size = 28,
@@ -1190,23 +1192,37 @@ export function NotebookIcon({
   duration = DEFAULT_DURATION_MS,
   className,
 }: AnimatedIconProps) {
-  const { reduced, easeOut } = useMotionTokens(duration);
+  const { reduced, baseSec } = useMotionTokens(duration);
+  const ringYs = [6, 10, 14, 18];
 
   return (
-    <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
-      <rect width="16" height="20" x="4" y="2" rx="2" />
-      <motion.path
-        d="M16 2v20"
+    <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
+      <motion.g
         initial={false}
-        animate={{ x: active && !reduced ? -0.7 : 0 }}
-        transition={easeOut}
-      />
-      <motion.path
-        d="M2 6h4m-4 4h4m-4 4h4m-4 4h4"
-        initial={false}
-        animate={{ x: active && !reduced ? -0.9 : 0 }}
-        transition={easeOut}
-      />
+        style={pivot(4, 12)}
+        animate={active && !reduced ? { rotate: -6, y: -0.8 } : { rotate: 0, y: 0 }}
+        transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_OUT_CURVE }}
+      >
+        <rect width="16" height="20" x="4" y="2" rx="2" />
+        <path d="M16 2v20" />
+        {ringYs.map((y, idx) => (
+          <motion.path
+            key={y}
+            d={`M2 ${y}h4`}
+            initial={false}
+            animate={active && !reduced ? { x: [0, -1.2, 0] } : { x: 0 }}
+            transition={
+              reduced
+                ? INSTANT
+                : {
+                    duration: baseSec * 0.65,
+                    delay: active ? baseSec * (idx * 0.07) : 0,
+                    ease: EASE_IN_OUT_CURVE,
+                  }
+            }
+          />
+        ))}
+      </motion.g>
     </IconSvg>
   );
 }
@@ -1232,7 +1248,7 @@ export function ClipboardIcon({
         rx="1"
         ry="1"
         initial={false}
-        animate={{ y: active && !reduced ? -0.9 : 0 }}
+        animate={{ y: active && !reduced ? -1.7 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1260,7 +1276,7 @@ export function ClipboardCheckIcon({
         rx="1"
         ry="1"
         initial={false}
-        animate={{ y: active && !reduced ? -0.8 : 0 }}
+        animate={{ y: active && !reduced ? -1.5 : 0 }}
         transition={easeOut}
       />
       <motion.path
@@ -1313,7 +1329,7 @@ export function PrinterIcon({
   );
 }
 
-/* 36. Save — SaveLu: floppy shutter slides down briefly into latch */
+/* 36. Save — SaveLu: top shutter commits down, label card draws cleanly */
 export function SaveIcon({
   active = false,
   size = 28,
@@ -1321,22 +1337,31 @@ export function SaveIcon({
   duration = DEFAULT_DURATION_MS,
   className,
 }: AnimatedIconProps) {
-  const { reduced, easeOut } = useMotionTokens(duration);
+  const { reduced, baseSec } = useMotionTokens(duration);
 
   return (
-    <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
-      <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+    <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
+      <motion.path
+        d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+        initial={false}
+        animate={active && !reduced ? { y: [0, 1.4, 0] } : { y: 0 }}
+        transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_OUT_CURVE }}
+      />
       <motion.path
         d="M7 3v4a1 1 0 0 0 1 1h7"
         initial={false}
-        animate={{ y: active && !reduced ? 0.9 : 0 }}
-        transition={easeOut}
+        animate={active && !reduced ? { y: 2.2 } : { y: 0 }}
+        transition={reduced ? INSTANT : { duration: baseSec * 0.85, ease: EASE_OUT_CURVE }}
       />
       <motion.path
         d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"
         initial={false}
-        animate={{ y: active && !reduced ? -0.6 : 0 }}
-        transition={easeOut}
+        animate={
+          active && !reduced
+            ? { pathLength: [1, 0.25, 1], y: -1.4 }
+            : { pathLength: 1, y: 0 }
+        }
+        transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_OUT_CURVE }}
       />
     </IconSvg>
   );
@@ -1357,13 +1382,13 @@ export function CodeIcon({
       <motion.path
         d="m8 6l-6 6l6 6"
         initial={false}
-        animate={{ x: active && !reduced ? -1.4 : 0 }}
+        animate={{ x: active && !reduced ? -1.9 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="m16 18l6-6l-6-6"
         initial={false}
-        animate={{ x: active && !reduced ? 1.4 : 0 }}
+        animate={{ x: active && !reduced ? 1.9 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1385,20 +1410,20 @@ export function Code2Icon({
       <motion.path
         d="m6 8l-4 4l4 4"
         initial={false}
-        animate={{ x: active && !reduced ? -1.2 : 0 }}
+        animate={{ x: active && !reduced ? -1.6 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="m18 16l4-4l-4-4"
         initial={false}
-        animate={{ x: active && !reduced ? 1.2 : 0 }}
+        animate={{ x: active && !reduced ? 1.6 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="m14.5 4l-5 16"
         initial={false}
         style={pivot(12, 12)}
-        animate={{ rotate: active && !reduced ? -6 : 0 }}
+        animate={{ rotate: active && !reduced ? -11 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1420,13 +1445,13 @@ export function BracesIcon({
       <motion.path
         d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"
         initial={false}
-        animate={{ x: active && !reduced ? -1.3 : 0 }}
+        animate={{ x: active && !reduced ? -1.8 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"
         initial={false}
-        animate={{ x: active && !reduced ? 1.3 : 0 }}
+        animate={{ x: active && !reduced ? 1.8 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1448,13 +1473,13 @@ export function BracketsIcon({
       <motion.path
         d="M8 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3"
         initial={false}
-        animate={{ x: active && !reduced ? -1.3 : 0 }}
+        animate={{ x: active && !reduced ? -1.8 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="M16 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3"
         initial={false}
-        animate={{ x: active && !reduced ? 1.3 : 0 }}
+        animate={{ x: active && !reduced ? 1.8 : 0 }}
         transition={easeOut}
       />
     </IconSvg>
@@ -1603,13 +1628,13 @@ export function DatabaseIcon({
         rx="9"
         ry="3"
         initial={false}
-        animate={{ y: active && !reduced ? -0.6 : 0 }}
+        animate={{ y: active && !reduced ? -1.1 : 0 }}
         transition={easeOut}
       />
       <motion.path
         d="M3 12a9 3 0 0 0 18 0"
         initial={false}
-        animate={{ y: active && !reduced ? 0.9 : 0 }}
+        animate={{ y: active && !reduced ? 1.7 : 0 }}
         transition={
           reduced
             ? INSTANT
@@ -1634,7 +1659,7 @@ export function ServerIcon({
     <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
       <motion.g
         initial={false}
-        animate={{ y: active && !reduced ? -0.6 : 0 }}
+        animate={{ y: active && !reduced ? -1.1 : 0 }}
         transition={easeOut}
       >
         <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
@@ -1642,7 +1667,7 @@ export function ServerIcon({
       </motion.g>
       <motion.g
         initial={false}
-        animate={{ y: active && !reduced ? 0.6 : 0 }}
+        animate={{ y: active && !reduced ? 1.1 : 0 }}
         transition={easeOut}
       >
         <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
