@@ -72,7 +72,6 @@ import {
   SlidersIcon,
   SparklesIcon,
   StarIcon,
-  SunMoonIcon,
   TerminalIcon,
   TrashIcon,
   UploadIcon,
@@ -173,7 +172,6 @@ interface AnimatedIconEntry {
 }
 
 const CORE_ANIMATED_ICONS: Omit<AnimatedIconEntry, "category">[] = [
-  { id: "sun-moon", label: "Sun / Moon", componentName: "SunMoonIcon", motionSpec: "Rays contract, crescent fades in", Icon: SunMoonIcon },
   { id: "folder", label: "Folder", componentName: "FolderIcon", motionSpec: "Opens cleanly to FolderOpen", Icon: FolderIcon },
   { id: "trash", label: "Trash", componentName: "TrashIcon", motionSpec: "Lid pivots on left pin", Icon: TrashIcon },
   { id: "copy", label: "Copy", componentName: "CopyIcon", motionSpec: "Sheets separate on diagonal", Icon: CopyIcon },
@@ -554,7 +552,7 @@ export default function AnimatedIconsPage() {
     >
       <SiteHeader isDarkMode={isDarkMode} onToggleTheme={toggleTheme} />
 
-      <h1 className="sr-only">2,200 Animated Yuno icons</h1>
+      <h1 className="sr-only">2,199 Animated Yuno icons</h1>
 
       <div className="mx-auto mt-10 max-w-[86.25rem]">
         {/* Filter & Search Toolbar — mirrors /explore */}

@@ -76,58 +76,6 @@ export function IconSvg({
   );
 }
 
-/* 1. SunMoon — real SunLu & MoonLu crossfade with contracting rays */
-export function SunMoonIcon({
-  active = false,
-  size = 28,
-  strokeWidth = 1.75,
-  duration = DEFAULT_DURATION_MS,
-  className,
-}: AnimatedIconProps) {
-  const { reduced, easeOut, easeInOut } = useMotionTokens(duration);
-
-  return (
-    <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
-      {/* SunLu */}
-      <motion.g
-        initial={false}
-        style={pivot(12, 12)}
-        animate={{
-          opacity: active ? 0 : 1,
-          scale: active ? 0.55 : 1,
-        }}
-        transition={easeOut}
-      >
-        <circle cx="12" cy="12" r="4" />
-      </motion.g>
-      <motion.path
-        d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-        initial={false}
-        style={pivot(12, 12)}
-        animate={{
-          opacity: active ? 0 : 1,
-          scale: active ? 0.45 : 1,
-          rotate: active && !reduced ? -18 : 0,
-        }}
-        transition={easeInOut}
-      />
-
-      {/* MoonLu */}
-      <motion.path
-        d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
-        initial={false}
-        style={pivot(12, 12)}
-        animate={{
-          opacity: active ? 1 : 0,
-          scale: active ? 1 : 0.72,
-          rotate: active ? 0 : -14,
-        }}
-        transition={easeOut}
-      />
-    </IconSvg>
-  );
-}
-
 /* 2. Folder — real FolderLu -> FolderOpenLu transition */
 export function FolderIcon({
   active = false,
