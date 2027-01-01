@@ -84,6 +84,7 @@ import {
 } from "../components/AnimatedIcons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { StepperInput } from "../components/StepperInput";
 import { useYunoTheme } from "../components/ThemeProvider";
 import {
   ICON_CATEGORIES,
@@ -91,9 +92,7 @@ import {
   type IconCategory as HubIconCategory,
 } from "../data/icons";
 
-type PreviewMode = "hover" | "click" | "loop";
-type IconSize = 16 | 24 | 32;
-type StrokeWidth = 1.5 | 1.75 | 2;
+type PreviewMode = "hover" | "loop";
 type IconCategory = "All" | HubIconCategory;
 
 const CATEGORY_ORDER: HubIconCategory[] = ICON_CATEGORIES.filter(
@@ -213,21 +212,16 @@ const ANIMATED_ICONS: AnimatedIconEntry[] = RAW_ANIMATED_ICONS.map((item) => ({
 
 const PREVIEW_MODES: { value: PreviewMode; label: string }[] = [
   { value: "hover", label: "Hover" },
-  { value: "click", label: "Click" },
   { value: "loop", label: "Loop" },
 ];
-
-const ICON_SIZES: IconSize[] = [16, 24, 32];
-const STROKE_WIDTHS: StrokeWidth[] = [1.5, 1.75, 2];
-const DURATION_PRESETS = [200, 420, 600, 900] as const;
 
 export default function AnimatedIconsPage() {
   const { isDarkMode, toggleTheme } = useYunoTheme();
   const prefersReduced = Boolean(useReducedMotion());
   const [mode, setMode] = useState<PreviewMode>("hover");
-  const [size, setSize] = useState<IconSize>(24);
-  const [strokeWidth, setStrokeWidth] = useState<StrokeWidth>(1.75);
-  const [durationMs, setDurationMs] = useState<number>(420);
+  const [size, setSize] = useState<number>(24);
+  const [strokeWidth, setStrokeWidth] = useState<number>(1.75);
+  const [durationMs, setDurationMs] = useState<number>(300);
   const [activeState, setActiveState] = useState<Record<string, boolean>>({});
   const [loopPulse, setLoopPulse] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -356,14 +350,14 @@ export default function AnimatedIconsPage() {
     mode !== "hover" ||
     size !== 24 ||
     strokeWidth !== 1.75 ||
-    durationMs !== 420;
+    durationMs !== 300;
 
   const handleResetFilters = () => {
     setSelectedCategory("All");
     setMode("hover");
     setSize(24);
     setStrokeWidth(1.75);
-    setDurationMs(420);
+    setDurationMs(300);
     setActiveState({});
     setVisibleCategoryLimits({});
     setVisibleSearchLimit(INITIAL_SEARCH_LIMIT);
@@ -429,17 +423,9 @@ export default function AnimatedIconsPage() {
         onBlur={() => {
           if (mode === "hover") setCardActive(id, false);
         }}
-        onClick={() => {
-          if (mode === "click") toggleCard(id);
-          else copySnippet(item);
-        }}
+        onClick={() => copySnippet(item)}
         title={`${componentName} — ${motionSpec}`}
-        aria-pressed={mode === "click" ? isActive : undefined}
-        aria-label={
-          mode === "click"
-            ? `${label} — ${isActive ? "active" : "resting"}`
-            : `Copy ${componentName} JSX`
-        }
+        aria-label={`Copy ${componentName} JSX`}
         className={`group relative flex h-[126px] cursor-pointer flex-col items-center justify-center gap-3 rounded-[10px] border px-2 transition active:scale-[0.97] ${
           isDarkMode
             ? isActive
@@ -611,77 +597,38 @@ export default function AnimatedIconsPage() {
             <span className="hidden h-5 w-px bg-white/10 sm:block" />
 
             {/* Size */}
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-medium tracking-wider text-white/40 uppercase">
-                Size
-              </span>
-              <div className="flex items-center rounded-[8px] border border-white/10 bg-[#1a1a1a] p-0.5">
-                {ICON_SIZES.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setSize(opt)}
-                    className={`cursor-pointer rounded-[6px] px-2 py-1 font-mono text-[11px] transition ${
-                      size === opt
-                        ? "bg-white text-[#101010]"
-                        : "text-white/60 hover:text-white"
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <StepperInput
+              label="Size"
+              value={size}
+              min={12}
+              max={64}
+              step={2}
+              onChange={setSize}
+            />
 
             <span className="hidden h-5 w-px bg-white/10 sm:block" />
 
             {/* Stroke */}
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-medium tracking-wider text-white/40 uppercase">
-                Stroke
-              </span>
-              <div className="flex items-center rounded-[8px] border border-white/10 bg-[#1a1a1a] p-0.5">
-                {STROKE_WIDTHS.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setStrokeWidth(opt)}
-                    className={`cursor-pointer rounded-[6px] px-2 py-1 font-mono text-[11px] transition ${
-                      strokeWidth === opt
-                        ? "bg-white text-[#101010]"
-                        : "text-white/60 hover:text-white"
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <StepperInput
+              label="Stroke"
+              value={strokeWidth}
+              min={1}
+              max={3}
+              step={0.25}
+              onChange={setStrokeWidth}
+            />
 
             <span className="hidden h-5 w-px bg-white/10 sm:block" />
 
-            {/* Speed */}
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-medium tracking-wider text-white/40 uppercase">
-                Speed
-              </span>
-              <div className="flex items-center rounded-[8px] border border-white/10 bg-[#1a1a1a] p-0.5">
-                {DURATION_PRESETS.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setDurationMs(opt)}
-                    className={`cursor-pointer rounded-[6px] px-2 py-1 font-mono text-[11px] transition ${
-                      durationMs === opt
-                        ? "bg-white text-[#101010]"
-                        : "text-white/60 hover:text-white"
-                    }`}
-                  >
-                    {opt}ms
-                  </button>
-                ))}
-              </div>
-            </div>
+            {/* Duration */}
+            <StepperInput
+              label="Duration"
+              value={durationMs}
+              min={100}
+              max={1500}
+              step={50}
+              onChange={setDurationMs}
+            />
 
             <span className="hidden h-5 w-px bg-white/10 sm:block" />
 
@@ -862,69 +809,36 @@ export default function AnimatedIconsPage() {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className={`text-[11px] font-medium tracking-wider uppercase ${isDarkMode ? "text-white/45" : "text-black/45"}`}>
-                      Size
-                    </span>
-                    <div className={`flex items-center rounded-[8px] border p-0.5 ${isDarkMode ? "border-white/10 bg-[#1a1a1a]" : "border-black/10 bg-[#f4f4f5]"}`}>
-                      {ICON_SIZES.map((opt) => (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() => setSize(opt)}
-                          className={`cursor-pointer rounded-[6px] px-2.5 py-1 font-mono text-[11px] ${
-                            size === opt
-                              ? isDarkMode ? "bg-white text-[#101010]" : "bg-[#171717] text-white"
-                              : isDarkMode ? "text-white/60" : "text-black/55"
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
+                    <StepperInput
+                      label="Size"
+                      value={size}
+                      min={12}
+                      max={64}
+                      step={2}
+                      onChange={setSize}
+                    />
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className={`text-[11px] font-medium tracking-wider uppercase ${isDarkMode ? "text-white/45" : "text-black/45"}`}>
-                      Stroke
-                    </span>
-                    <div className={`flex items-center rounded-[8px] border p-0.5 ${isDarkMode ? "border-white/10 bg-[#1a1a1a]" : "border-black/10 bg-[#f4f4f5]"}`}>
-                      {STROKE_WIDTHS.map((opt) => (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() => setStrokeWidth(opt)}
-                          className={`cursor-pointer rounded-[6px] px-2.5 py-1 font-mono text-[11px] ${
-                            strokeWidth === opt
-                              ? isDarkMode ? "bg-white text-[#101010]" : "bg-[#171717] text-white"
-                              : isDarkMode ? "text-white/60" : "text-black/55"
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
+                    <StepperInput
+                      label="Stroke"
+                      value={strokeWidth}
+                      min={1}
+                      max={3}
+                      step={0.25}
+                      onChange={setStrokeWidth}
+                    />
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className={`text-[11px] font-medium tracking-wider uppercase ${isDarkMode ? "text-white/45" : "text-black/45"}`}>
-                      Speed
-                    </span>
-                    <div className={`flex items-center rounded-[8px] border p-0.5 ${isDarkMode ? "border-white/10 bg-[#1a1a1a]" : "border-black/10 bg-[#f4f4f5]"}`}>
-                      {DURATION_PRESETS.map((opt) => (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() => setDurationMs(opt)}
-                          className={`cursor-pointer rounded-[6px] px-2 py-1 font-mono text-[10px] ${
-                            durationMs === opt
-                              ? isDarkMode ? "bg-white text-[#101010]" : "bg-[#171717] text-white"
-                              : isDarkMode ? "text-white/60" : "text-black/55"
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
+                    <StepperInput
+                      label="Duration"
+                      value={durationMs}
+                      min={100}
+                      max={1500}
+                      step={50}
+                      onChange={setDurationMs}
+                    />
                   </div>
                 </div>
 
@@ -1000,11 +914,9 @@ export default function AnimatedIconsPage() {
           <p className={`text-[12px] ${isDarkMode ? "text-white/45" : "text-black/45"}`}>
             {mode === "hover"
               ? "Hover to preview · Click to copy JSX"
-              : mode === "click"
-                ? "Click any icon to toggle state"
-                : prefersReduced
-                  ? "Loop paused (reduced motion)"
-                  : "Looping all visible icons"}
+              : prefersReduced
+                ? "Loop paused (reduced motion)"
+                : "Looping all visible icons"}
           </p>
         </div>
 

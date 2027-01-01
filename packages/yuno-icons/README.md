@@ -88,7 +88,7 @@ export function Example() {
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}
     >
-      <FolderIcon active={active} size={28} strokeWidth={1.75} duration={420} />
+      <FolderIcon active={active} size={28} strokeWidth={1.75} duration={300} />
       <SparklesIcon active={active} size={28} />
     </button>
   );
@@ -102,7 +102,7 @@ export function Example() {
 | `active` | `boolean` | `false` | Plays the semantic animation when `true`. |
 | `size` | `number` | `28` | Icon size in pixels. |
 | `strokeWidth` | `number` | `1.75` | Uniform stroke thickness. |
-| `duration` | `number` | `420` | Base animation duration in milliseconds. |
+| `duration` | `number` | `300` | Base animation duration in milliseconds. |
 | `className` | `string` | `undefined` | Extra CSS classes applied to the SVG. |
 
 ---

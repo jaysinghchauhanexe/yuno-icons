@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useId, type CSSProperties, type ReactNode } from "react";
 
-export const DEFAULT_DURATION_MS = 420;
+export const DEFAULT_DURATION_MS = 300;
 
 export interface AnimatedIconProps {
   active?: boolean;
