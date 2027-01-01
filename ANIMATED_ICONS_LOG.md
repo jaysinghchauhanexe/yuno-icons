@@ -1,6 +1,6 @@
 # Yuno Animated Icons — Choreography & Style Registry
 
-> Living record of every animated icon in `yuno-icons` (`2,199` total Lucide-derived icons): which batches are thoughtfully hand-choreographed vs. pending decomposition, what style archetype each icon uses, and exactly how each part moves.
+> Living record of every animated icon in `yuno-icons` (`2,248` total icons (`2,199` Lucide-derived + `49` Tabler Brand & Social)): which batches are thoughtfully hand-choreographed vs. pending decomposition, what style archetype each icon uses, and exactly how each part moves.
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 2. Category Summary
 
-**Total Animated Icons:** **2199 / 2,199** (categorized using inferCategory from pp/data/icons.ts)
+**Total Animated Icons:** **2,248 / 2,248** (categorized using inferCategory from pp/data/icons.ts)
 
 | Category | Icons | Share |
 | :--- | ---: | ---: |
@@ -50,6 +50,7 @@
 | **Weather & Nature** | 38 | 1.7% |
 | **Maps & Travel** | 17 | 0.8% |
 | **Shapes** | 249 | 11.3% |
+| **Brand & Social** | 49 | 2.2% |
 
 ---
 
@@ -2318,3 +2319,57 @@
 | 247 | Vector Polygon | `VectorPolygonIcon` | stagger-draw | All four anchor vertices stay grounded as the four connecting polygon edges trace clockwise |
 | 248 | Vector Square | `VectorSquareIcon` | stagger-draw | Four corner control points stay fixed while the four curved bezier sides draw clockwise |
 | 249 | X Line Top | `XLineTopIcon` | path-draw | Top boundary bar anchors while both upright X strokes draw cleanly underneath in sequence |
+
+### Brand & Social (49 Icons)
+
+| # | Icon | Component | Style Pattern | How It Is Animated |
+| ---: | :--- | :--- | :--- | :--- |
+| 1 | Amazon | `BrandAmazonIcon` | Brand / Tabler | Smile curve draws left-to-right into arrow tip |
+| 2 | Android | `BrandAndroidIcon` | Brand / Tabler | Body anchors; both arms wave softly from shoulders |
+| 3 | Anthropic | `BrandAnthropicIcon` | Brand / Tabler | A and diagonal stroke trace sequentially |
+| 4 | Apple | `BrandAppleIcon` | Brand / Tabler | Anchored apple body; stem leaf sways at (12, 4) |
+| 5 | Behance | `BrandBehanceIcon` | Brand / Tabler | Wordmark anchors; accent overbar draws cleanly |
+| 6 | Bluesky | `BrandBlueskyIcon` | Brand / Tabler | Butterfly wings flap subtly while rising -1px |
+| 7 | Chrome | `BrandChromeIcon` | Brand / Tabler | Lens segments turn 60° detent around (12, 12) |
+| 8 | Discord | `BrandDiscordIcon` | Brand / Tabler | Headset rocks ±7° while eyes blink together |
+| 9 | Docker | `BrandDockerIcon` | Brand / Tabler | Whale and containers glide +1.3px forward calmly |
+| 10 | Dribbble | `BrandDribbbleIcon` | Brand / Tabler | Basketball rotates 36° detent around (12, 12) |
+| 11 | Facebook | `BrandFacebookIcon` | Brand / Tabler | Draws F silhouette with slight lift |
+| 12 | Figma | `BrandFigmaIcon` | Brand / Tabler | Left shapes anchor; right circle pops at (15, 12) |
+| 13 | Firefox | `BrandFirefoxIcon` | Brand / Tabler | Fox tail swirls gently around (12, 12) |
+| 14 | Framer | `BrandFramerIcon` | Brand / Tabler | Geometric mark traces smoothly with pathLength |
+| 15 | GitHub | `BrandGithubIcon` | Brand / Tabler | Tail wags from (9, 19); body traces |
+| 16 | GitLab | `BrandGitlabIcon` | Brand / Tabler | Continuous fox silhouette pathLength trace |
+| 17 | Google | `BrandGoogleIcon` | Brand / Tabler | G arc traces smoothly with pathLength |
+| 18 | Instagram | `BrandInstagramIcon` | Brand / Tabler | Anchored frame; lens pulses, flash dot pops |
+| 19 | JavaScript | `BrandJavascriptIcon` | Brand / Tabler | Anchored shield; J and S draw sequentially |
+| 20 | LinkedIn | `BrandLinkedinIcon` | Brand / Tabler | Anchored box; i-dot pops, in-glyph draws sequentially |
+| 21 | Medium | `BrandMediumIcon` | Brand / Tabler | Anchored frame; M glyph traces smoothly |
+| 22 | Meta | `BrandMetaIcon` | Brand / Tabler | Infinity loop traces smoothly with pathLength |
+| 23 | Next.js | `BrandNextjsIcon` | Brand / Tabler | Circle and N trace sequentially with pathLength |
+| 24 | Node.js | `BrandNodejsIcon` | Brand / Tabler | Hexagon anchors; inner S stroke draws cleanly |
+| 25 | Notion | `BrandNotionIcon` | Brand / Tabler | Cube anchors; serif N traces cleanly with pathLength |
+| 26 | OpenAI | `BrandOpenaiIcon` | Brand / Tabler | Hexagonal blossom turns 60° detent around (12, 12) |
+| 27 | PayPal | `BrandPaypalIcon` | Brand / Tabler | Twin layered P strokes separate subtly and settle |
+| 28 | Pinterest | `BrandPinterestIcon` | Brand / Tabler | Anchored disc; pin stem and loop trace in sequence |
+| 29 | Python | `BrandPythonIcon` | Brand / Tabler | Both interlocking snakes trace in sequence |
+| 30 | React | `BrandReactIcon` | Brand / Tabler | Orbits turn 60° detent around (12, 12); nucleus pulses |
+| 31 | Reddit | `BrandRedditIcon` | Brand / Tabler | Head anchors; antenna swings gently around (12, 8) |
+| 32 | Safari | `BrandSafariIcon` | Brand / Tabler | Compass bezel anchors; needle seeks around (12, 12) |
+| 33 | Slack | `BrandSlackIcon` | Brand / Tabler | Hash rotates one crisp 90° detent around (12, 12) |
+| 34 | Snapchat | `BrandSnapchatIcon` | Brand / Tabler | Ghost silhouette floats softly -1.4px and settles |
+| 35 | Spotify | `BrandSpotifyIcon` | Brand / Tabler | Anchored disc; 3 sound waves ripple bottom-to-top |
+| 36 | Stripe | `BrandStripeIcon` | Brand / Tabler | S contour traces cleanly with pathLength |
+| 37 | Tailwind | `BrandTailwindIcon` | Brand / Tabler | Twin wind curves glide ±1.3px in opposing phase |
+| 38 | Telegram | `BrandTelegramIcon` | Brand / Tabler | Paper plane glides upper-right and settles back |
+| 39 | Threads | `BrandThreadsIcon` | Brand / Tabler | Continuous spiral traces smoothly with pathLength |
+| 40 | TikTok | `BrandTiktokIcon` | Brand / Tabler | Music note rocks gently from lower base (12, 19) |
+| 41 | Twitch | `BrandTwitchIcon` | Brand / Tabler | Bubble anchors; both eye bars blink vertically |
+| 42 | Twitter | `BrandTwitterIcon` | Brand / Tabler | Bird lifts -1.6px with gentle -6° tilt |
+| 43 | TypeScript | `BrandTypescriptIcon` | Brand / Tabler | Anchored tile; T and S draw sequentially |
+| 44 | Vercel | `BrandVercelIcon` | Brand / Tabler | Triangle traces with subtle upward settle |
+| 45 | VS Code | `BrandVscodeIcon` | Brand / Tabler | Right spine anchors; ribbon wings trace sequentially |
+| 46 | WhatsApp | `BrandWhatsappIcon` | Brand / Tabler | Speech bubble anchors; handset rings subtly inside |
+| 47 | Windows | `BrandWindowsIcon` | Brand / Tabler | Pane outline anchors; crossbars trace sequentially |
+| 48 | X | `BrandXIcon` | Brand / Tabler | Ribbon and split diagonal strokes draw sequentially |
+| 49 | YouTube | `BrandYoutubeIcon` | Brand / Tabler | Anchored screen; play button nudges +0.9px and pulses |

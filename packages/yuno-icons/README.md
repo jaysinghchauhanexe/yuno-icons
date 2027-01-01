@@ -1,6 +1,6 @@
 # yuno-icons
 
-**15,098 consistent 24px React icons with 7 tree-shakable signature styles and 2,199 animated icons.**
+**15,098 consistent 24px React icons with 7 tree-shakable signature styles and 2,248 animated icons.**
 
 [![npm version](https://img.shields.io/npm/v/yuno-icons?style=flat-square&color=f2561d)](https://www.npmjs.com/package/yuno-icons)
 [![license](https://img.shields.io/npm/l/yuno-icons?style=flat-square&color=171717)](https://github.com/jaysinghchauhanexe/yuno-icons/blob/main/LICENSE)
@@ -66,9 +66,9 @@ Import any style individually from `yuno-icons/styles`:
 
 ---
 
-## 2,199 Animated Icons (`yuno-icons/animated`)
+## 2,248 Animated Icons (`yuno-icons/animated`)
 
-Optional smooth, semantic animated SVG icons powered by `framer-motion`. Install `framer-motion` only if you import from `yuno-icons/animated` — static imports from `yuno-icons` stay zero-dependency.
+Optional smooth, semantic animated SVG icons powered by `framer-motion` — **2,199 Lucide-derived UI icons + 49 Tabler Brand & Social icons** (`BrandFacebookIcon`, `BrandGithubIcon`, `BrandInstagramIcon`, `BrandXIcon`, `BrandYoutubeIcon`, etc.). Install `framer-motion` only if you import from `yuno-icons/animated` — static imports from `yuno-icons` stay zero-dependency.
 
 ```bash
 npm add framer-motion

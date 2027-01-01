@@ -1,7 +1,7 @@
 {
   "name": "yuno-icons",
   "version": "0.2.0",
-  "description": "15,098 consistent 24px React icons with 7 tree-shakable signature styles (Plain, Pastel, Obsidian, Diamond, Spotlight, Metallic, Droplet) and 2,199 animated icons.",
+  "description": "15,098 consistent 24px React icons with 7 tree-shakable signature styles (Plain, Pastel, Obsidian, Diamond, Spotlight, Metallic, Droplet) and 2,248 animated icons (including 49 Brand & Social icons).",
   "license": "MIT",
   "homepage": "https://yuno-icons.vercel.app",
   "repository": {

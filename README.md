@@ -6,9 +6,10 @@
 
 **The only tool you will ever need for your icons.**
 
-15,000+ free open-source icons normalized to a consistent `24×24` grid with 7 signature styles, live customization, and zero-bloat tree-shakable React exports.
+15,000+ free open-source icons normalized to a consistent `24×24` grid with 7 signature styles, **2,248 animated icons**, live customization, and zero-bloat tree-shakable React exports.
 
 ![Icons](https://img.shields.io/badge/Icons-15%2C000%2B-f2561d?style=flat-square)
+![Animated](https://img.shields.io/badge/Animated-2%2C248-6366f1?style=flat-square)
 ![Styles](https://img.shields.io/badge/Styles-7-cc17bf?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js)
@@ -51,6 +52,8 @@ export function App() {
 Most icon libraries either lack the icons you need or force you to mix different packs with mismatched sizes, stroke weights, and styles. **Yuno icons** solves both:
 
 - **One Hub, 15,000+ Free Icons** — Self-contained MIT/Apache 24px stroke icons (`*Lu`, `*Ta`, `*Fe`, `*Ic`, `*Hi`, `*My`) served locally with batched loading.
+- **Per-Icon Consistent Mode** — Keeps exactly 1 icon per concept across priority order (`Lu → Ta → My → Ic → Hi → Fe`), giving you **8,967** unique outline icons including Tabler brand icons (`BrandFacebookTa`, `BrandGithubTa`, etc.).
+- **2,248 Animated Icons (`yuno-icons/animated`)** — Optional `framer-motion` animated React icons (2,199 UI + 49 Brand & Social), synced across the site and npm package.
 - **Strict Design-System Consistency** — Tune **Size** (`16` / `20` / `24` / `32`), **Stroke** (`1`–`3`), **Variant** (`Outline` / `Filled`), **Color**, **Border Radius**, and **Bg Color** across every icon.
 - **Dark & Light Themes** — Powered by global CSS design tokens (`--yuno-*`) with an instant header toggle.
 - **One-Click Styled Export** — Click any icon to copy its complete standalone styled `<svg>` (or download SVG / PNG).

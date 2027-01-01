@@ -483,7 +483,7 @@ export default function AnimatedIconsPage() {
     >
       <SiteHeader isDarkMode={isDarkMode} onToggleTheme={toggleTheme} />
 
-      <h1 className="sr-only">2,199 Animated Yuno icons</h1>
+      <h1 className="sr-only">2,248 Animated Yuno icons</h1>
 
       <div className="mx-auto mt-10 max-w-[86.25rem]">
         {/* Filter & Search Toolbar — mirrors /explore */}
