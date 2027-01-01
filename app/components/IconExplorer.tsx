@@ -277,24 +277,37 @@ export function IconExplorer({
       return { filteredPool: byVariant, activeConsistentPack: null };
     }
 
-    // Consistent mode: pick the highest-priority pack for the active variant
-    // (Outline: Lucide first; Filled: Tabler first since Lucide has only 1 filled-named icon).
+    // Consistent mode: keep exactly 1 icon per canonical concept, choosing the
+    // highest-priority pack available for that concept (e.g. Bell -> BellLu,
+    // Facebook -> BrandFacebookTa when absent from Lucide).
     const priority = isFilled ? FILLED_PACK_PRIORITY : OUTLINE_PACK_PRIORITY;
+    const toCanonicalKey = (iconId: string) =>
+      iconId
+        .replace(/(Lu|Ta|My|Ic|Hi|Fe)$/, "")
+        .replace(/(Fill|Filled|Solid)$/, "")
+        .replace(/^Brand(?=[A-Z])/, "")
+        .toLowerCase();
+
+    const byConcept = new Map<string, string>();
+    const yunoBrand = byVariant.filter((iconId) => iconId === "YunoLogo");
     for (const pack of priority) {
-      const matches = byVariant.filter((iconId) => getIconPack(iconId) === pack);
-      if (matches.length > 0) {
-        const yunoBrand =
-          pack === priority[0]
-            ? byVariant.filter((iconId) => iconId === "YunoLogo")
-            : [];
-        return {
-          filteredPool: [...yunoBrand, ...matches],
-          activeConsistentPack: pack,
-        };
+      for (const iconId of byVariant) {
+        if (iconId === "YunoLogo" || getIconPack(iconId) !== pack) continue;
+        const key = toCanonicalKey(iconId);
+        if (!byConcept.has(key)) {
+          byConcept.set(key, iconId);
+        }
       }
     }
 
-    return { filteredPool: byVariant, activeConsistentPack: null };
+    const chosen = Array.from(byConcept.values());
+    const usedPacks = new Set(chosen.map((id) => getIconPack(id)).filter(Boolean));
+    const singlePack = usedPacks.size === 1 ? Array.from(usedPacks)[0] : null;
+
+    return {
+      filteredPool: [...yunoBrand, ...chosen],
+      activeConsistentPack: singlePack,
+    };
   }, [activeRemoteSource, isFilled, libraryMode]);
 
   const categoryCounts = useMemo(() => {

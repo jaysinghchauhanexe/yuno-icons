@@ -25,6 +25,7 @@ import { ANIMATED_BATCH_4D_ITEMS } from "../components/animated/AnimatedBatch4D"
 import { ANIMATED_BATCH_4E_ITEMS } from "../components/animated/AnimatedBatch4E";
 import { ANIMATED_BATCH_4F_ITEMS } from "../components/animated/AnimatedBatch4F";
 import { ANIMATED_BATCH_4G_ITEMS } from "../components/animated/AnimatedBatch4G";
+import { ANIMATED_BRAND_SOCIAL_ITEMS } from "../components/animated/AnimatedBrandSocial";
 import { ANIMATED_COMM_USERS_ITEMS } from "../components/animated/AnimatedCommUsers";
 import { ANIMATED_MEDIA_FILES_ITEMS } from "../components/animated/AnimatedMediaFiles";
 import { ANIMATED_NAVIGATION_ITEMS } from "../components/animated/AnimatedNavigation";
@@ -84,76 +85,27 @@ import {
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { useYunoTheme } from "../components/ThemeProvider";
+import {
+  ICON_CATEGORIES,
+  inferCategory,
+  type IconCategory as HubIconCategory,
+} from "../data/icons";
 
 type PreviewMode = "hover" | "click" | "loop";
 type IconSize = 16 | 24 | 32;
 type StrokeWidth = 1.5 | 1.75 | 2;
-type IconCategory =
-  | "All"
-  | "Core"
-  | "Navigation"
-  | "Media & Files"
-  | "Comm & Users"
-  | "UI & System"
-  | "Extended A"
-  | "Extended B"
-  | "Extended C"
-  | "Extended D"
-  | "Extended E"
-  | "Batch 3A"
-  | "Batch 3B"
-  | "Batch 3C"
-  | "Batch 3D"
-  | "Batch 3E"
-  | "Batch 3F"
-  | "Batch 3G"
-  | "Batch 3H"
-  | "Batch 3I"
-  | "Batch 3J"
-  | "Batch 4A"
-  | "Batch 4B"
-  | "Batch 4C"
-  | "Batch 4D"
-  | "Batch 4E"
-  | "Batch 4F"
-  | "Batch 4G";
+type IconCategory = "All" | HubIconCategory;
 
-const CATEGORY_ORDER: Exclude<IconCategory, "All">[] = [
-  "Core",
-  "Navigation",
-  "Media & Files",
-  "Comm & Users",
-  "UI & System",
-  "Extended A",
-  "Extended B",
-  "Extended C",
-  "Extended D",
-  "Extended E",
-  "Batch 3A",
-  "Batch 3B",
-  "Batch 3C",
-  "Batch 3D",
-  "Batch 3E",
-  "Batch 3F",
-  "Batch 3G",
-  "Batch 3H",
-  "Batch 3I",
-  "Batch 3J",
-  "Batch 4A",
-  "Batch 4B",
-  "Batch 4C",
-  "Batch 4D",
-  "Batch 4E",
-  "Batch 4F",
-  "Batch 4G",
-];
+const CATEGORY_ORDER: HubIconCategory[] = ICON_CATEGORIES.filter(
+  (c): c is HubIconCategory => c !== "All"
+);
 
 const INITIAL_CATEGORY_LIMIT = 24;
 const CATEGORY_LIMIT_STEP = 48;
 const INITIAL_SEARCH_LIMIT = 60;
 const SEARCH_LIMIT_STEP = 60;
 
-const ALL_CATEGORIES: IconCategory[] = ["All", ...CATEGORY_ORDER];
+const ALL_CATEGORIES: IconCategory[] = ICON_CATEGORIES;
 
 const HAPTIC_SPRING = {
   type: "spring" as const,
@@ -223,35 +175,41 @@ const CORE_ANIMATED_ICONS: Omit<AnimatedIconEntry, "category">[] = [
   { id: "wifi", label: "Wi-Fi", componentName: "WifiIcon", motionSpec: "Waves radiate sequentially", Icon: WifiIcon },
 ];
 
-const ANIMATED_ICONS: AnimatedIconEntry[] = [
-  ...CORE_ANIMATED_ICONS.map((item) => ({ ...item, category: "Core" as const })),
-  ...ANIMATED_NAVIGATION_ITEMS.map((item) => ({ ...item, category: "Navigation" as const })),
-  ...ANIMATED_MEDIA_FILES_ITEMS.map((item) => ({ ...item, category: "Media & Files" as const })),
-  ...ANIMATED_COMM_USERS_ITEMS.map((item) => ({ ...item, category: "Comm & Users" as const })),
-  ...ANIMATED_UI_SYSTEM_ITEMS.map((item) => ({ ...item, category: "UI & System" as const })),
-  ...ANIMATED_BATCH_2A_ITEMS.map((item) => ({ ...item, category: "Extended A" as const })),
-  ...ANIMATED_BATCH_2B_ITEMS.map((item) => ({ ...item, category: "Extended B" as const })),
-  ...ANIMATED_BATCH_2C_ITEMS.map((item) => ({ ...item, category: "Extended C" as const })),
-  ...ANIMATED_BATCH_2D_ITEMS.map((item) => ({ ...item, category: "Extended D" as const })),
-  ...ANIMATED_BATCH_2E_ITEMS.map((item) => ({ ...item, category: "Extended E" as const })),
-  ...ANIMATED_BATCH_3A_ITEMS.map((item) => ({ ...item, category: "Batch 3A" as const })),
-  ...ANIMATED_BATCH_3B_ITEMS.map((item) => ({ ...item, category: "Batch 3B" as const })),
-  ...ANIMATED_BATCH_3C_ITEMS.map((item) => ({ ...item, category: "Batch 3C" as const })),
-  ...ANIMATED_BATCH_3D_ITEMS.map((item) => ({ ...item, category: "Batch 3D" as const })),
-  ...ANIMATED_BATCH_3E_ITEMS.map((item) => ({ ...item, category: "Batch 3E" as const })),
-  ...ANIMATED_BATCH_3F_ITEMS.map((item) => ({ ...item, category: "Batch 3F" as const })),
-  ...ANIMATED_BATCH_3G_ITEMS.map((item) => ({ ...item, category: "Batch 3G" as const })),
-  ...ANIMATED_BATCH_3H_ITEMS.map((item) => ({ ...item, category: "Batch 3H" as const })),
-  ...ANIMATED_BATCH_3I_ITEMS.map((item) => ({ ...item, category: "Batch 3I" as const })),
-  ...ANIMATED_BATCH_3J_ITEMS.map((item) => ({ ...item, category: "Batch 3J" as const })),
-  ...ANIMATED_BATCH_4A_ITEMS.map((item) => ({ ...item, category: "Batch 4A" as const })),
-  ...ANIMATED_BATCH_4B_ITEMS.map((item) => ({ ...item, category: "Batch 4B" as const })),
-  ...ANIMATED_BATCH_4C_ITEMS.map((item) => ({ ...item, category: "Batch 4C" as const })),
-  ...ANIMATED_BATCH_4D_ITEMS.map((item) => ({ ...item, category: "Batch 4D" as const })),
-  ...ANIMATED_BATCH_4E_ITEMS.map((item) => ({ ...item, category: "Batch 4E" as const })),
-  ...ANIMATED_BATCH_4F_ITEMS.map((item) => ({ ...item, category: "Batch 4F" as const })),
-  ...ANIMATED_BATCH_4G_ITEMS.map((item) => ({ ...item, category: "Batch 4G" as const })),
+const RAW_ANIMATED_ICONS = [
+  ...CORE_ANIMATED_ICONS,
+  ...ANIMATED_NAVIGATION_ITEMS,
+  ...ANIMATED_MEDIA_FILES_ITEMS,
+  ...ANIMATED_COMM_USERS_ITEMS,
+  ...ANIMATED_UI_SYSTEM_ITEMS,
+  ...ANIMATED_BATCH_2A_ITEMS,
+  ...ANIMATED_BATCH_2B_ITEMS,
+  ...ANIMATED_BATCH_2C_ITEMS,
+  ...ANIMATED_BATCH_2D_ITEMS,
+  ...ANIMATED_BATCH_2E_ITEMS,
+  ...ANIMATED_BATCH_3A_ITEMS,
+  ...ANIMATED_BATCH_3B_ITEMS,
+  ...ANIMATED_BATCH_3C_ITEMS,
+  ...ANIMATED_BATCH_3D_ITEMS,
+  ...ANIMATED_BATCH_3E_ITEMS,
+  ...ANIMATED_BATCH_3F_ITEMS,
+  ...ANIMATED_BATCH_3G_ITEMS,
+  ...ANIMATED_BATCH_3H_ITEMS,
+  ...ANIMATED_BATCH_3I_ITEMS,
+  ...ANIMATED_BATCH_3J_ITEMS,
+  ...ANIMATED_BATCH_4A_ITEMS,
+  ...ANIMATED_BATCH_4B_ITEMS,
+  ...ANIMATED_BATCH_4C_ITEMS,
+  ...ANIMATED_BATCH_4D_ITEMS,
+  ...ANIMATED_BATCH_4E_ITEMS,
+  ...ANIMATED_BATCH_4F_ITEMS,
+  ...ANIMATED_BATCH_4G_ITEMS,
+  ...ANIMATED_BRAND_SOCIAL_ITEMS,
 ];
+
+const ANIMATED_ICONS: AnimatedIconEntry[] = RAW_ANIMATED_ICONS.map((item) => ({
+  ...item,
+  category: inferCategory(item.id),
+}));
 
 const PREVIEW_MODES: { value: PreviewMode; label: string }[] = [
   { value: "hover", label: "Hover" },
@@ -340,36 +298,9 @@ export default function AnimatedIconsPage() {
 
   const categoryCounts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const counts: Record<IconCategory, number> = {
-      All: 0,
-      Core: 0,
-      Navigation: 0,
-      "Media & Files": 0,
-      "Comm & Users": 0,
-      "UI & System": 0,
-      "Extended A": 0,
-      "Extended B": 0,
-      "Extended C": 0,
-      "Extended D": 0,
-      "Extended E": 0,
-      "Batch 3A": 0,
-      "Batch 3B": 0,
-      "Batch 3C": 0,
-      "Batch 3D": 0,
-      "Batch 3E": 0,
-      "Batch 3F": 0,
-      "Batch 3G": 0,
-      "Batch 3H": 0,
-      "Batch 3I": 0,
-      "Batch 3J": 0,
-      "Batch 4A": 0,
-      "Batch 4B": 0,
-      "Batch 4C": 0,
-      "Batch 4D": 0,
-      "Batch 4E": 0,
-      "Batch 4F": 0,
-      "Batch 4G": 0,
-    };
+    const counts = Object.fromEntries(
+      ALL_CATEGORIES.map((cat) => [cat, 0])
+    ) as Record<IconCategory, number>;
     for (const item of ANIMATED_ICONS) {
       if (
         q &&

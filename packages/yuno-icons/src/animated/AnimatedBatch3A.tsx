@@ -301,7 +301,7 @@ export function AlarmClockPlusIcon({
   duration = DEFAULT_DURATION_MS,
   className,
 }: AnimatedIconProps) {
-  const { reduced, easeOut, baseSec } = useMotionTokens(duration);
+  const { reduced, baseSec } = useMotionTokens(duration);
   return (
     <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
       <circle cx="12" cy="13" r="8" />
@@ -335,11 +335,33 @@ export function AlarmClockPlusIcon({
       <motion.g
         initial={false}
         style={pivot(12, 13)}
-        animate={active && !reduced ? { rotate: 90, scale: 1.08 } : { rotate: 0, scale: 1 }}
-        transition={easeOut}
+        animate={active && !reduced ? { scale: [1, 1.12, 1] } : { scale: 1 }}
+        transition={
+          reduced
+            ? INSTANT
+            : { duration: baseSec * 0.72, times: [0, 0.45, 1], ease: EASE_OUT_CURVE }
+        }
       >
-        <path d="M12 10v6" />
-        <path d="M9 13h6" />
+        <motion.path
+          d="M12 10v6"
+          initial={false}
+          animate={active && !reduced ? { pathLength: [0.2, 1] } : { pathLength: 1 }}
+          transition={
+            reduced
+              ? INSTANT
+              : { duration: baseSec * 0.55, ease: EASE_OUT_CURVE }
+          }
+        />
+        <motion.path
+          d="M9 13h6"
+          initial={false}
+          animate={active && !reduced ? { pathLength: [0.2, 1] } : { pathLength: 1 }}
+          transition={
+            reduced
+              ? INSTANT
+              : { duration: baseSec * 0.55, delay: active ? baseSec * 0.1 : 0, ease: EASE_OUT_CURVE }
+          }
+        />
       </motion.g>
     </IconSvg>
   );
@@ -3960,7 +3982,7 @@ export const ANIMATED_BATCH_3A_ITEMS: AnimatedBatch3AItem[] = [
   { id: "airplay", label: "Airplay", componentName: "AirplayIcon", motionSpec: "Screen fixed, triangle casts up", category: "Batch 3A", Icon: AirplayIcon },
   { id: "alarm-clock-check", label: "Alarm Clock Check", componentName: "AlarmClockCheckIcon", motionSpec: "Checkmark draws, bells tap", category: "Batch 3A", Icon: AlarmClockCheckIcon },
   { id: "alarm-clock-off", label: "Alarm Clock Off", componentName: "AlarmClockOffIcon", motionSpec: "Slash draws, clock dims", category: "Batch 3A", Icon: AlarmClockOffIcon },
-  { id: "alarm-clock-plus", label: "Alarm Clock Plus", componentName: "AlarmClockPlusIcon", motionSpec: "Plus 90° detent, bells tap", category: "Batch 3A", Icon: AlarmClockPlusIcon },
+  { id: "alarm-clock-plus", label: "Alarm Clock Plus", componentName: "AlarmClockPlusIcon", motionSpec: "Bells tap, upright + draws in", category: "Batch 3A", Icon: AlarmClockPlusIcon },
   { id: "alarm-smoke", label: "Alarm Smoke", componentName: "AlarmSmokeIcon", motionSpec: "Detector fixed, wisps rise in wave", category: "Batch 3A", Icon: AlarmSmokeIcon },
   { id: "align-center-horizontal", label: "Align Center Horizontal", componentName: "AlignCenterHorizontalIcon", motionSpec: "Halves converge to center axis", category: "Batch 3A", Icon: AlignCenterHorizontalIcon },
   { id: "align-center-vertical", label: "Align Center Vertical", componentName: "AlignCenterVerticalIcon", motionSpec: "Halves converge to center axis", category: "Batch 3A", Icon: AlignCenterVerticalIcon },
