@@ -331,7 +331,7 @@ export function PackagePlusIcon({
 
   return (
     <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
-      <path d="M12 22V12m2-2.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955" />
+      <path d="M12 22V12M21 10.535V8a2 2 0 0 0 -1 -1.73l-7 -4a2 2 0 0 0 -2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675 -.955" />
       <path d="M3.29 7L12 12l8.71-5M7.5 4.27l8.997 5.148" />
       <motion.path
         d="M16 17h6"
@@ -660,16 +660,20 @@ export function PlaneLandingIcon({
       <motion.path
         d="M3.77 10.77L2 9l2-4.5l1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6l1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38"
         initial={false}
-        style={pivot(12, 13)}
-        animate={{
-          x: active && !reduced ? [-2.2, 0] : 0,
-          y: active && !reduced ? [-2.2, 0] : 0,
-          rotate: active && !reduced ? [-8, 0] : 0,
-        }}
+        style={pivot(16, 17)}
+        animate={
+          active && !reduced
+            ? {
+                x: [0, 1.4, 0],
+                y: [0, 1.5, 0],
+                rotate: [0, 5, 0],
+              }
+            : { x: 0, y: 0, rotate: 0 }
+        }
         transition={
           reduced
             ? INSTANT
-            : { duration: baseSec * 1.15, ease: EASE_OUT_CURVE }
+            : { duration: baseSec * 1.15, times: [0, 0.48, 1], ease: EASE_IN_OUT_CURVE }
         }
       />
     </IconSvg>
@@ -997,7 +1001,7 @@ export function RotateCwFadingClockIcon({
   return (
     <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
       <motion.path
-        d="M12 3a9.75 9.75 0 0 1 6.74 2.74m0 0L21 8m0 0V3M7.5 19.794c-6-3.464-6-12.124 0-15.588m0 0A9 9 0 0 1 12 3m2 15.775A9 9 0 0 1 12 21m7-3.344a9 9 0 0 1-1.5 1.456M21 12a9 9 0 0 1-.228 2M21 8h-5"
+        d="M12 3a9.75 9.75 0 0 1 6.74 2.74M18.74 5.74L21 8M21 8V3M7.5 19.794c-6 -3.464 -6 -12.124 0 -15.588M7.5 4.206A9 9 0 0 1 12 3M14 20.775A9 9 0 0 1 12 21M19 17.656a9 9 0 0 1 -1.5 1.456M21 12a9 9 0 0 1 -.228 2M21 8h-5"
         initial={false}
         style={pivot(12, 12)}
         animate={{ rotate: active && !reduced ? 45 : 0 }}

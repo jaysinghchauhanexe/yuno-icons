@@ -1,7 +1,7 @@
 {
   "name": "yuno-icons",
-  "version": "0.1.4",
-  "description": "15,098 consistent 24px React icons with 7 tree-shakable signature styles (Plain, Pastel, Obsidian, Diamond, Spotlight, Metallic, Droplet).",
+  "version": "0.2.0",
+  "description": "15,098 consistent 24px React icons with 7 tree-shakable signature styles (Plain, Pastel, Obsidian, Diamond, Spotlight, Metallic, Droplet) and 2,199 animated icons.",
   "license": "MIT",
   "homepage": "https://yuno-icons.vercel.app",
   "repository": {
@@ -20,6 +20,9 @@
     "ui",
     "design-system",
     "tree-shakable",
+    "animated",
+    "animated-icons",
+    "framer-motion",
     "yuno-icons"
   ],
   "sideEffects": false,
@@ -34,6 +37,11 @@
       "types": "./dist/styles/index.d.ts",
       "import": "./dist/styles/index.js",
       "require": "./dist/styles/index.cjs"
+    },
+    "./animated": {
+      "types": "./dist/animated/index.d.ts",
+      "import": "./dist/animated/index.js",
+      "require": "./dist/animated/index.cjs"
     }
   },
   "files": [
@@ -42,11 +50,18 @@
   ],
   "scripts": {
     "generate": "node scripts/generate-icons.mjs",
-    "build": "tsup src/index.ts src/styles/index.tsx --format esm,cjs --dts --clean",
+    "sync:animated": "node scripts/sync-animated.mjs",
+    "build": "tsup src/index.ts src/styles/index.tsx src/animated/index.ts --format esm,cjs --dts --clean",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=18",
+    "framer-motion": ">=11"
+  },
+  "peerDependenciesMeta": {
+    "framer-motion": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/react": "^19",

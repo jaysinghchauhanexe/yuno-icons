@@ -1,6 +1,6 @@
 # yuno-icons
 
-**15,098 consistent 24px React icons with 7 tree-shakable signature styles.**
+**15,098 consistent 24px React icons with 7 tree-shakable signature styles and 2,199 animated icons.**
 
 [![npm version](https://img.shields.io/npm/v/yuno-icons?style=flat-square&color=f2561d)](https://www.npmjs.com/package/yuno-icons)
 [![license](https://img.shields.io/npm/l/yuno-icons?style=flat-square&color=171717)](https://github.com/jaysinghchauhanexe/yuno-icons/blob/main/LICENSE)
@@ -66,6 +66,47 @@ Import any style individually from `yuno-icons/styles`:
 
 ---
 
+## 2,199 Animated Icons (`yuno-icons/animated`)
+
+Optional smooth, semantic animated SVG icons powered by `framer-motion`. Install `framer-motion` only if you import from `yuno-icons/animated` — static imports from `yuno-icons` stay zero-dependency.
+
+```bash
+npm add framer-motion
+```
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { FolderIcon, SparklesIcon } from "yuno-icons/animated";
+
+export function Example() {
+  const [active, setActive] = useState(false);
+
+  return (
+    <button
+      onMouseEnter={() => setActive(true)}
+      onMouseLeave={() => setActive(false)}
+    >
+      <FolderIcon active={active} size={28} strokeWidth={1.75} duration={420} />
+      <SparklesIcon active={active} size={28} />
+    </button>
+  );
+}
+```
+
+### Animated Icon Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `active` | `boolean` | `false` | Plays the semantic animation when `true`. |
+| `size` | `number` | `28` | Icon size in pixels. |
+| `strokeWidth` | `number` | `1.75` | Uniform stroke thickness. |
+| `duration` | `number` | `420` | Base animation duration in milliseconds. |
+| `className` | `string` | `undefined` | Extra CSS classes applied to the SVG. |
+
+---
+
 ## Icon Packs Included
 
 Every icon is normalized to a consistent `24×24` grid with a suffix indicating its source pack:
@@ -91,7 +132,7 @@ Every icon component accepts these optional props:
 | :--- | :--- | :--- | :--- |
 | `variant` | `YunoStyleVariant` | `plain` | Optional style imported from `yuno-icons/styles`. |
 | `size` | `number` | `24` | Glyph size in pixels (boxed styles scale proportionally). |
-| `strokeWidth` | `number` | `2` | Stroke thickness for outline icons. |
+| `strokeWidth` | `number` | `1.75` | Stroke thickness for outline icons. |
 | `color` | `string` | `"currentColor"` | Icon glyph color. |
 | `theme` | `"dark" \| "light"` | `"dark"` | Adapts styles like Obsidian and Spotlight. |
 | `className` | `string` | `undefined` | Extra CSS classes applied to the wrapper or SVG. |

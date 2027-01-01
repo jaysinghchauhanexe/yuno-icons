@@ -145,7 +145,7 @@ export function CircleDashedCheckIcon({
   return (
     <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
       <motion.path
-        d="M10.1 2.182a10 10 0 0 1 3.8 0m0 19.636a10 10 0 0 1-3.8 0m5.809-20.097a10 10 0 0 1 2.69 2.7M2.182 13.9a10 10 0 0 1 0-3.8m18.097 7.509a10 10 0 0 1-2.7 2.69M21.818 10.1a10 10 0 0 1 0 3.8M3.721 6.391a10 10 0 0 1 2.7-2.69m-.03 16.578a10 10 0 0 1-2.69-2.7"
+        d="M10.1 2.182a10 10 0 0 1 3.8 0M13.9 21.818a10 10 0 0 1 -3.8 0M17.609 3.721a10 10 0 0 1 2.69 2.7M2.182 13.9a10 10 0 0 1 0 -3.8M20.279 17.609a10 10 0 0 1 -2.7 2.69M21.818 10.1a10 10 0 0 1 0 3.8M3.721 6.391a10 10 0 0 1 2.7 -2.69M6.391 20.279a10 10 0 0 1 -2.69 -2.7"
         initial={false}
         style={pivot(12, 12)}
         animate={{ rotate: active && !reduced ? 45 : 0 }}
@@ -682,7 +682,7 @@ export function Columns2PlusRightIcon({
 
   return (
     <IconSvg size={size} strokeWidth={strokeWidth} className={className}>
-      <path d="M12 3v18m9-12.464V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-.535" />
+      <path d="M12 3v18M21 5.536V5a2 2 0 0 0 -2 -2H5a2 2 0 0 0 -2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2 -2v-.535" />
       <motion.path
         d="M16 12h6m-3 3V9"
         initial={false}

@@ -446,17 +446,32 @@ export function IterationCwIcon({
   duration = DEFAULT_DURATION_MS,
   className,
 }: AnimatedIconProps) {
-  const { reduced, baseSec } = useMotionTokens(duration);
+  const { reduced, baseSec, quick } = useMotionTokens(duration);
   return (
     <IconSvg size={size} strokeWidth={strokeWidth} className={className} overflow="visible">
-      <motion.g
+      <motion.path
+        d="M4 10a8 8 0 1 1 8 8H4"
         initial={false}
-        style={pivot(12, 12)}
-        animate={active && !reduced ? { rotate: 30 } : { rotate: 0 }}
+        animate={active && !reduced ? { pathLength: [0.18, 1] } : { pathLength: 1 }}
         transition={reduced ? INSTANT : { duration: baseSec, ease: EASE_IN_OUT_CURVE }}
-      >
-        <path d="M4 10a8 8 0 1 1 8 8H4" /><path d="m8 22l-4-4l4-4" />
-      </motion.g>
+      />
+      <motion.path
+        d="m8 22l-4-4l4-4"
+        initial={false}
+        style={pivot(6, 18)}
+        animate={
+          active && !reduced
+            ? { pathLength: [0.25, 1], scale: [1, 1.08, 1] }
+            : { pathLength: 1, scale: 1 }
+        }
+        transition={
+          reduced
+            ? INSTANT
+            : active
+              ? { duration: baseSec * 0.65, delay: baseSec * 0.22, ease: EASE_OUT_CURVE }
+              : quick
+        }
+      />
     </IconSvg>
   );
 }
