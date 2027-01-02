@@ -367,10 +367,6 @@ export default function AnimatedIconsPage() {
     setActiveState((prev) => (prev[id] === value ? prev : { ...prev, [id]: value }));
   };
 
-  const toggleCard = (id: string) => {
-    setActiveState((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   const copySnippet = (item: AnimatedIconEntry) => {
     const code = `<${item.componentName} active={active} size={${size}} strokeWidth={${strokeWidth}} duration={${durationMs}} />`;
     navigator.clipboard?.writeText(code).catch(() => {});
@@ -523,7 +519,7 @@ export default function AnimatedIconsPage() {
                     exit={{ opacity: 0, y: -6, scale: 0.96 }}
                     transition={HAPTIC_SPRING}
                     role="listbox"
-                    className={`absolute left-16 top-10 z-30 min-w-[200px] rounded-[10px] border p-1 shadow-[0_12px_32px_rgba(0,0,0,0.65)] ${
+                    className={`absolute left-16 top-10 z-30 max-h-[260px] min-w-[200px] overflow-y-auto rounded-[10px] border p-1 shadow-[0_12px_32px_rgba(0,0,0,0.65)] ${
                       isDarkMode
                         ? "border-white/15 bg-[#181818]"
                         : "border-black/10 bg-white shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
